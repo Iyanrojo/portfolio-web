@@ -188,6 +188,12 @@ var ES = {
     "Las fotografías de esta serie están disponibles como copias impresas. Escríbeme y te enviaré los tamaños, papeles y precios disponibles.",
 
   // Regards
+  "2020 · Video portrait · Barcelona":
+    "2020 · Videorretrato · Barcelona",
+  "← All portraits":
+    "← Todos los retratos",
+  "All portraits":
+    "Todos los retratos",
   "35 mm photographs":
     "Fotografías en 35 mm",
   "Ahmed is Moroccan. He lives with schizophrenia and travelled across Europe until he found his place in Barcelona.":

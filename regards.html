@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Hanken+Grotesk:wght@500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=f529cda2">
+<link rel="stylesheet" href="css/site.css?v=cb0af738">
 <script>(function(){try{var t=localStorage.getItem("site-theme")}catch(e){}if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t==="dark")document.documentElement.setAttribute("data-theme","dark")})();</script>
 <script src="js/stats.js?v=03ef04e0"></script>
 </head>
@@ -49,7 +49,7 @@
 <main class="case-page rg-page">
   <!-- PROJECT: Regards (2020, Barcelona). Video portraits of people around Iyán, with 35 mm photographs.
        One <section class="rg-person"> per person: name, video (YouTube, plays in the site), photos reg-<name>-NN.jpg.
-       Still to add: Rebeca, Amanda. Ahmed: video link pending. -->
+       Each person has a page: regards-<name>.html. Still to add: Rebeca, Amanda. Ahmed: video pending. -->
   <div class="wrap">
     <a class="back small" href="films.html">← Films</a>
 
@@ -59,46 +59,11 @@
       <p class="case-lede">In 2020 I approached people around me in Barcelona and offered them a platform to say what they felt. People from culture and from the street, the different realities of the city, each with a moment to give their view of the contemporary world.</p>
     </header>
 
-    <section class="rg-person" id="wimi">
-      <div class="rg-name-row"><span class="rg-n small">01</span><h2 class="rg-name">Wimi</h2></div>
-      <div class="rg-grid">
-        <a class="ph player rg-video" href="https://www.youtube.com/watch?v=cUrrxTSb4hE" target="_blank" rel="noopener" aria-label="Play: Regards, Wimi"><img src="photos/reg-wimi-01.jpg" alt="Wimi, portrait in front of silver foil, pink hair and make-up"><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><span>Play</span></span></a>
-        <figure class="ph rg-p"><img src="photos/reg-wimi-02.jpg" alt="Wimi, close-up of the eyes and pink-tipped hair" loading="lazy"></figure>
-        <figure class="ph rg-p"><img src="photos/reg-wimi-05.jpg" alt="Wimi in a red T-shirt and silver chains, against black" loading="lazy"></figure>
-        <figure class="ph rg-p"><img src="photos/reg-wimi-03.jpg" alt="Wimi framing the face with both hands" loading="lazy"></figure>
-        <figure class="ph rg-p"><img src="photos/reg-wimi-04.jpg" alt="Wimi, close-up of the hair and the eyes" loading="lazy"></figure>
-      </div>
-      <p class="small rg-cap">Video portrait and 35 mm photographs</p>
-    </section>
-
-    <section class="rg-person" id="sasha">
-      <div class="rg-name-row"><span class="rg-n small">02</span><h2 class="rg-name">Sasha</h2></div>
-      <div class="rg-bio">
-        <p>Sasha Asensio, street photographer of the Raval. Born in Brazil to Asturian parents, he started photographing at seventeen in São Paulo and settled in the Raval, drawn by the most multicultural neighbourhood in Spain. His portraits look at the people the city tends not to see, with dignity and tenderness.</p>
-        <div class="rg-links small"><a href="https://sasha.click/" target="_blank" rel="noopener">sasha.click ↗</a><a href="https://www.instagram.com/sasha.click/" target="_blank" rel="noopener">@sasha.click ↗</a></div>
-      </div>
-      <div class="rg-embed"><video src="photos/reg-sasha.mp4" poster="photos/reg-sasha-04.jpg" controls playsinline preload="metadata" aria-label="Regards, Sasha"></video></div>
-      <div class="rg-free">
-        <figure class="ph rg-f"><img src="photos/reg-sasha-01.jpg" alt="Sasha, seated with arms crossed, smiling, on an APS film frame" loading="lazy"></figure>
-        <figure class="ph rg-f"><img src="photos/reg-sasha-02.jpg" alt="Sasha on a stool in front of a white curtain, APS film frame" loading="lazy"></figure>
-        <figure class="ph rg-f"><img src="photos/reg-sasha-04.jpg" alt="Sasha laughing, APS film frame" loading="lazy"></figure>
-        <figure class="ph rg-f rg-wide"><img src="photos/reg-sasha-03.jpg" alt="A foot in a black sandal on a step, APS film frame" loading="lazy"></figure>
-      </div>
-      <p class="small rg-cap">Video portrait and APS photographs</p>
-    </section>
-
-    <section class="rg-person" id="ahmed">
-      <div class="rg-name-row"><span class="rg-n small">03</span><h2 class="rg-name">Ahmed</h2></div>
-      <div class="rg-bio">
-        <p>Ahmed is Moroccan. He lives with schizophrenia and travelled across Europe until he found his place in Barcelona.</p>
-      </div>
-      <div class="rg-free">
-        <figure class="ph rg-f"><img src="photos/reg-ahmed-01.jpg" alt="Ahmed laughing with his hands on his head, in a striped T-shirt" loading="lazy"></figure>
-        <figure class="ph rg-f"><img src="photos/reg-ahmed-02.jpg" alt="Ahmed with his arms crossed, looking away" loading="lazy"></figure>
-        <figure class="ph rg-f rg-wide"><img src="photos/reg-ahmed-03.jpg" alt="Ahmed looking at the camera, a cigarette in his mouth" loading="lazy"></figure>
-      </div>
-      <p class="small rg-cap">35 mm photographs</p>
-    </section>
+    <div class="rg-cards">
+      <a class="rg-card" href="regards-wimi.html"><span class="rg-card-img"><img src="photos/reg-wimi-05.jpg" alt="Wimi" loading="lazy"></span><span class="rg-card-n small">01</span><span class="rg-card-t">Wimi</span></a>
+      <a class="rg-card" href="regards-sasha.html"><span class="rg-card-img"><img src="photos/reg-sasha-02.jpg" alt="Sasha" loading="lazy"></span><span class="rg-card-n small">02</span><span class="rg-card-t">Sasha</span></a>
+      <a class="rg-card" href="regards-ahmed.html"><span class="rg-card-img"><img src="photos/reg-ahmed-01.jpg" alt="Ahmed" loading="lazy"></span><span class="rg-card-n small">03</span><span class="rg-card-t">Ahmed</span></a>
+    </div>
 
     <div class="case-credits small">
       <span>Idea, camera and edit: Iyán Rojo</span>
