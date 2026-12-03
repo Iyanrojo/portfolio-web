@@ -187,7 +187,27 @@ var ES = {
   "Photographs from this series are available as prints. Write to me and I will send you the sizes, paper and prices available.":
     "Las fotografías de esta serie están disponibles como copias impresas. Escríbeme y te enviaré los tamaños, papeles y precios disponibles.",
 
-  // Birle Cup (v2) + Álabe
+  // Work index (grid)
+  "Filter":
+    "Filtrar",
+  "All":
+    "Todo",
+  "Third sector":
+    "Tercer sector",
+  "Brands":
+    "Marcas",
+  "Cooperation":
+    "Cooperación",
+  "Documentary and campaigns · 2023–present":
+    "Documental y campañas · 2023–actualidad",
+  "Solidarity videos · 2025":
+    "Vídeos solidarios · 2025",
+  "European Union · 2022":
+    "Unión Europea · 2022",
+  "<b>6M+</b> views on content for Nueva Vida · <b>20+</b> brands and organisations":
+    "<b>6M+</b> visualizaciones en contenidos para Nueva Vida · <b>20+</b> marcas y organizaciones",
+
+  // Birle Cup (v2)
   "With <b>Benzi</b>, Cantabrian luggage brand":
     "Con <b>Benzi</b>, marca cántabra de maletas",
   "With <b>Leche El Buen Pastor</b>":

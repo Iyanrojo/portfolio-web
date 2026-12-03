@@ -27,7 +27,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&amp;family=Hanken+Grotesk:wght@500;600&amp;family=Cormorant+Garamond:ital,wght@1,400;1,500&amp;display=swap" rel="stylesheet"/>
-<link href="../css/site.css?v=922629aa" rel="stylesheet"/>
+<link href="../css/site.css?v=765f2f7b" rel="stylesheet"/>
 <script>(function(){try{var t=localStorage.getItem("site-theme")}catch(e){}if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t==="dark")document.documentElement.setAttribute("data-theme","dark")})();</script>
 <script src="../js/stats.js?v=03ef04e0"></script>
 <script defer="" src="../js/newsletter.js?v=94e73c86"></script>
@@ -49,113 +49,67 @@
 </div>
 </header>
 <main>
-<!-- WORK (commissioned): one <article class="case"> per project. Stills: photos/film-01.jpg … film-07.jpg (16:9).
-       When a video link arrives, turn the still into <a class="ph r-w player" href="…"> with the Play badge, like EUROsociAL+. -->
+<!-- WORK (commissioned): minimal index grid. One <a class="wk" data-cat="ngo|brand|coop"> per project:
+       still (shown 3:2), number + category, title, one meta line. A YouTube href plays in the site overlay. -->
 <div class="wrap">
 <div class="sec-top" style="border-top:0;padding-top:0"><h1>Encargos</h1><p>Encargos para ONG, cooperación internacional y marcas</p></div>
-<div class="figures work-figures">
-<div><b>6M+</b>reproducciones de contenido para Nueva Vida</div>
-<div><b>20+</b>marcas y organizaciones</div>
+<div class="wk-bar">
+<p class="wk-figs small"><b>6M+</b> visualizaciones en contenidos para Nueva Vida · <b>20+</b> marcas y organizaciones</p>
+<div aria-label="Filter" class="wk-filter small" role="group">
+<button class="on" data-f="all" type="button">Todo</button>
+<button data-f="ngo" type="button">Tercer sector</button>
+<button data-f="brand" type="button">Marcas</button>
+<button data-f="coop" type="button">Cooperación</button>
 </div>
-<div class="cases">
-<article class="case">
-<a aria-label="Read the case: Asociación Nueva Vida" class="ph r-w linked" href="nueva-vida.html"><img alt="" src="../photos/film-09.jpg"/><span class="n">Fotograma</span></a>
-<div class="case-txt">
-<div class="idx">1_</div>
-<div class="caption">Asociación Nueva Vida</div>
-<div class="small meta">Colaboración continuada · 2023–</div>
-<dl>
-<dt>Encargo</dt><dd>Documentar el trabajo diario de una entidad con personas en los márgenes y convertirlo en campañas que la gente se para a ver.</dd>
-<dt>Mi papel</dt><dd>Realizador documental: registrar las historias de las personas usuarias y de los programas. También campañas, del guion al montaje.</dd>
-<dt>Resultado</dt><dd>Más de tres años de campañas y más de 6 millones de visualizaciones.</dd>
-</dl>
-<a class="more" href="nueva-vida.html">Leer el caso →</a>
 </div>
-</article>
-<article class="case">
-<a aria-label="Read the case: Bienvenido al futuro" class="ph r-w linked" href="bienvenido-al-futuro.html"><img alt="" src="../photos/film-08.jpg"/><span class="n">Fotograma</span></a>
-<div class="case-txt">
-<div class="idx">2_</div>
-<div class="caption">Bienvenido al futuro</div>
-<div class="small meta">Calidad Rural · 2026</div>
-<dl>
-<dt>Encargo</dt><dd>Campaña para dar visibilidad a lo rural e incentivar el consumo de productos y servicios del medio rural. Calidad Rural es la marca de calidad territorial europea para lo que se produce en el campo con respeto por el medio ambiente.</dd>
-<dt>Mi papel</dt><dd>Grabación y montaje.</dd>
-<dt>Resultado</dt><dd>Más de 300.000 visualizaciones orgánicas.</dd>
-</dl>
-<a class="more" href="bienvenido-al-futuro.html">Leer el caso →</a>
+<div class="wk-grid">
+<a class="wk" data-cat="ngo" href="nueva-vida.html">
+<span class="wk-img"><img alt="A woman speaking at a rally, from the Nueva Vida films" loading="lazy" src="../photos/film-09.jpg"/></span>
+<span class="wk-top small"><span class="wk-n">01</span><span class="wk-cat">Tercer sector</span></span>
+<span class="wk-t">Asociación Nueva Vida</span>
+<span class="wk-s small">Documental y campañas · 2023–actualidad</span>
+</a>
+<a class="wk" data-cat="brand" href="bienvenido-al-futuro.html">
+<span class="wk-img"><img alt="Still from Bienvenido al futuro" loading="lazy" src="../photos/film-08.jpg"/></span>
+<span class="wk-top small"><span class="wk-n">02</span><span class="wk-cat">Marcas</span></span>
+<span class="wk-t">Bienvenido al futuro</span>
+<span class="wk-s small">Calidad Rural · 2026</span>
+</a>
+<a class="wk" data-cat="ngo" href="free-tour.html">
+<span class="wk-img"><img alt="Still from El Free Tour de la Trata" loading="lazy" src="../photos/film-01.jpg"/></span>
+<span class="wk-top small"><span class="wk-n">03</span><span class="wk-cat">Tercer sector</span></span>
+<span class="wk-t">El Free Tour de la Trata</span>
+<span class="wk-s small">NO.MAS.TRATA · 2025</span>
+</a>
+<a class="wk" data-cat="ngo" href="birle-cup.html">
+<span class="wk-img"><img alt="Three black-and-white portraits of men smiling" loading="lazy" src="../photos/bc-card.jpg"/></span>
+<span class="wk-top small"><span class="wk-n">04</span><span class="wk-cat">Tercer sector</span></span>
+<span class="wk-t">Birle Cup</span>
+<span class="wk-s small">Vídeos solidarios · 2025</span>
+</a>
+<a class="wk" data-cat="coop" href="eurosocial.html">
+<span class="wk-img"><img alt="Title card over an empty set with two chairs" loading="lazy" src="../photos/film-03.jpg"/></span>
+<span class="wk-top small"><span class="wk-n">05</span><span class="wk-cat">Cooperación</span></span>
+<span class="wk-t">EUROsociAL+</span>
+<span class="wk-s small">Unión Europea · 2022</span>
+</a>
+<a class="wk" data-cat="coop" href="https://www.youtube.com/watch?v=UtJjfvGtz64" rel="noopener" target="_blank">
+<span class="wk-img"><img alt="A trainer speaking to camera in front of a colourful mural, Honduras" loading="lazy" src="../photos/film-04.jpg"/><span aria-hidden="true" class="wk-play">▶</span></span>
+<span class="wk-top small"><span class="wk-n">06</span><span class="wk-cat">Cooperación</span></span>
+<span class="wk-t">Serie de formación técnica, Honduras</span>
+<span class="wk-s small">GIZ / INBAS · 2020–21</span>
+</a>
 </div>
-</article>
-<article class="case">
-<a aria-label="Read the case: El Free Tour de la Trata" class="ph r-w linked" href="free-tour.html"><img alt="Still from El Free Tour de la Trata" src="../photos/film-01.jpg"/><span class="n">Fotograma</span></a>
-<div class="case-txt">
-<div class="idx">3_</div>
-<div class="caption">El Free Tour de la Trata</div>
-<div class="small meta">NO.MAS.TRATA · 2025</div>
-<dl>
-<dt>Encargo</dt><dd>Campaña de sensibilización sobre la trata de personas, planteada como un tour guiado por la ciudad.</dd>
-<dt>Mi papel</dt><dd>Idea, dirección, producción y montaje, de principio a fin.</dd>
-<dt>Resultado</dt><dd>Más de 4 millones de reproducciones y amplia repercusión en medios.</dd>
-</dl>
-<a class="more" href="free-tour.html">Leer el caso →</a>
-</div>
-</article>
-<article class="case">
-<a aria-label="Read the case: Birle Cup" class="ph r-w linked" href="birle-cup.html"><img alt="Three black-and-white portraits of men smiling" src="../photos/bc-card.jpg"/></a>
-<div class="case-txt">
-<div class="idx">4_</div>
-<div class="caption">Birle Cup · Vídeos solidarios</div>
-<div class="small meta">Postureo Cántabro · 2025</div>
-<dl>
-<dt>Encargo</dt><dd>Vídeos para el apartado solidario de la Birle Cup, en el que marcas patrocinaban a asociaciones de Cantabria para que llegaran a más gente.</dd>
-<dt>Mi papel</dt><dd>Guion, realización y montaje.</dd>
-<dt>Resultado</dt><dd>Tres piezas: ASCASAM (salud mental), ASPROAN (protectora de animales) y Apapachando (niños con enfermedades raras).</dd>
-</dl>
-<a class="more" href="birle-cup.html">Leer el caso →</a>
-</div>
-</article>
-<article class="case">
-<a aria-label="Read the case: Centro de Yoga Álabe" class="ph r-w linked" href="alabe.html"><video aria-hidden="true" autoplay="" loop="" muted="" playsinline="" poster="../photos/alabe-poster.jpg" preload="metadata" src="../photos/alabe.mp4"></video></a>
-<div class="case-txt">
-<div class="idx">5_</div>
-<div class="caption">Álabe · Centro de yoga</div>
-<div class="small meta">Centro de Yoga Álabe · 2023</div>
-<dl>
-<dt>Encargo</dt><dd>Un vídeo breve para un centro de yoga de Santander que transmite la calma de su sala y su forma de enseñar.</dd>
-<dt>Mi papel</dt><dd>Grabación y montaje.</dd>
-</dl>
-<a class="more" href="alabe.html">Leer el caso →</a>
-</div>
-</article>
-<article class="case">
-<a aria-label="Read the case: EUROsociAL+" class="ph r-w linked" href="eurosocial.html"><img alt="" src="../photos/film-03.jpg"/><span class="n">Fotograma</span></a>
-<div class="case-txt">
-<div class="idx">6_</div>
-<div class="caption">EUROsociAL+ · UE–Centroamérica</div>
-<div class="small meta">EUROsociAL+ · 2022</div>
-<dl>
-<dt>Encargo</dt><dd>Dos campañas en vídeo sobre los hitos del marco de cooperación de la UE con Centroamérica.</dd>
-<dt>Mi papel</dt><dd>Dirección.</dd>
-<dt>Resultado</dt><dd>Dos campañas entregadas, construidas en torno a una conversación entre dos consultores del programa.</dd>
-</dl>
-<a class="more" href="eurosocial.html">Leer el caso →</a>
-</div>
-</article>
-<article class="case">
-<a aria-label="Play: technical training series, Honduras" class="ph r-w player" href="https://www.youtube.com/watch?v=UtJjfvGtz64" rel="noopener" target="_blank"><img alt="A trainer speaking to camera in front of a colourful mural, Honduras" src="../photos/film-04.jpg"/><span class="play"><svg aria-hidden="true" height="22" viewbox="0 0 24 24" width="22"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"></path></svg><span>Ver</span></span></a>
-<div class="case-txt">
-<div class="idx">7_</div>
-<div class="caption">Serie de formación técnica, Honduras</div>
-<div class="small meta">GIZ / INBAS · 2020–21</div>
-<dl>
-<dt>Encargo</dt><dd>Vídeos formativos sobre procesado de productos hortofrutícolas para la formación profesional no formal.</dd>
-<dt>Mi papel</dt><dd>Coordinación audiovisual entre los expertos técnicos y un equipo de cineastas locales.</dd>
-<dt>Resultado</dt><dd>15 vídeos formativos incorporados a la plataforma nacional CADERH.</dd>
-</dl>
-<a class="more" href="https://www.youtube.com/watch?v=UtJjfvGtz64" rel="noopener" target="_blank">Ver el vídeo</a>
-</div>
-</article>
-</div>
+<script>
+    (function(){
+      var bs=document.querySelectorAll('.wk-filter button'), cs=document.querySelectorAll('.wk');
+      bs.forEach(function(b){ b.addEventListener('click',function(){
+        var f=b.getAttribute('data-f');
+        bs.forEach(function(x){ x.classList.toggle('on', x===b); });
+        cs.forEach(function(c){ c.hidden = !(f==='all' || c.getAttribute('data-cat')===f); });
+      }); });
+    })();
+    </script>
 <p class="also">Algunos encargos con un enfoque más personal están en Films: <a class="u" href="films.html#lefeu">LeFeu, 2021 →</a></p>
 <div class="work-cta">
 <p class="work-cta-q">¿Trabajamos juntos?</p>
