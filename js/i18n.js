@@ -188,27 +188,116 @@ var ES = {
     "Las fotografías de esta serie están disponibles como copias impresas. Escríbeme y te enviaré los tamaños, papeles y precios disponibles.",
 
   // ARBÓREA (private draft)
-  "2026 · Santander · Collective project · Campo Visible": "2026 · Santander · Proyecto colectivo · Campo Visible",
-  "A visual cartography of the trees of Santander. Twenty-five participants, twenty-five singular trees and one map, made together.":
-    "Una cartografía visual de los árboles de Santander. Veinticinco participantes, veinticinco árboles singulares y un mapa hecho entre todos.",
+  "Collective project · Santander · 2026":
+    "Proyecto colectivo · Santander · 2026",
+  "A visual cartography of the trees of Santander":
+    "Cartografía visual de los árboles de Santander",
+  "Organised by":
+    "Organiza",
+  "Idea":
+    "Idea",
+  "Support":
+    "Con el apoyo de",
+  "My contribution":
+    "Mi aportación",
+  "One photograph":
+    "Una fotografía",
+  "Miriam Mora &amp; Pablo López":
+    "Miriam Mora y Pablo López",
+  "árbol singular <span>(n.)</span>":
+    "árbol singular <span>(m.)</span>",
+  "a tree that stands out for its size, its age or its beauty. also for the stories it gathers, and for the place it holds in its neighbourhood.":
+    "el que destaca por su tamaño, su edad o su belleza. también por las historias que reúne y por el lugar que ocupa en su barrio.",
+  "singular trees":
+    "árboles singulares",
+  "photographs on show":
+    "fotografías expuestas",
+  "map, given away for free":
+    "mapa de reparto gratuito",
+  "Twenty-five singular trees, each one assigned to a participant, and one map made together.":
+    "Veinticinco árboles singulares, cada uno asignado a un participante, y un mapa hecho entre todos.",
   "ARBÓREA is a collective photography workshop organised by Campo Visible, a documentary photography platform, with the support of the Fundación Santander Creativa. It was conceived by the photographers, teachers and cultural managers Miriam Mora and Pablo López.":
     "ARBÓREA es un taller de fotografía de creación colectiva organizado por Campo Visible, plataforma de fotografía documental, con el apoyo de la Fundación Santander Creativa. Lo han ideado los fotógrafos, docentes y gestores culturales Miriam Mora y Pablo López.",
-  "A singular tree stands out for its size, its age or its beauty, but also for the stories it gathers and the place it holds in its neighbourhood. Each participant was assigned one of these trees in Santander and set out to photograph it.":
-    "Un árbol singular destaca por su tamaño, su edad o su belleza, pero también por las historias que reúne y por el lugar que ocupa en su barrio. A cada participante se le asignó uno de estos árboles de Santander para fotografiarlo.",
-  "The process combined theory sessions at the Archivo del Puerto (photographic language, documentary narratives, the tree in the history of photography, visual cartographies), a conversation with the writer Menchu Gutiérrez on the tree in literature, fieldwork, and the collective editing and selection of the final images.":
-    "El proceso combinó sesiones teóricas en el Archivo del Puerto (lenguaje fotográfico, narrativas documentales, el árbol en la historia de la fotografía, cartografías visuales), un encuentro con la escritora Menchu Gutiérrez sobre el árbol en la literatura, trabajo de campo y la edición y selección colectiva de las imágenes finales.",
-  "My photograph": "Mi fotografía",
-  "My contribution is a single image: a man, seen from behind, wraps his tattooed arm around the trunk. Skin against bark.":
-    "Mi aportación es una sola imagen: un hombre de espaldas rodea el tronco con su brazo tatuado. Piel contra corteza.",
-  "The map": "El mapa",
-  "Instead of a conventional street plan, the map is a drawing by the artist Guillermo de Foucault, designed by the studio Arriba! (Almudena la Torre and Juan Aguirre). The front locates the 25 trees across the city’s neighbourhoods. The back gathers one photograph per participant with a short caption, an unpublished text by Menchu Gutiérrez and a blank space where readers can add trees of their own.":
-    "En lugar de un plano convencional, el mapa es un dibujo del artista Guillermo de Foucault, con diseño del estudio Arriba! (Almudena la Torre y Juan Aguirre). El anverso sitúa los 25 árboles en los distintos barrios de la ciudad. El reverso reúne una fotografía de cada participante con un breve pie, un texto inédito de Menchu Gutiérrez y un espacio en blanco para que quien lo lea anote sus propios árboles.",
-  "The map is given away free of charge in civic centres, libraries, museums and state secondary schools in Santander.":
-    "El mapa se reparte gratis en centros cívicos, bibliotecas, museos e institutos públicos de Santander.",
-  "The 25 selected photographs are shown in a group exhibition at Candela Fotolab, Santander, together with an audiovisual piece made from other images of the fieldwork. Opening and presentation of the map: 4 December 2026. That afternoon, the participants walk through the city handing out the map to passers-by.":
-    "Las 25 fotografías seleccionadas se exponen en una muestra colectiva en Candela Fotolab (Santander), junto a una pieza audiovisual con otras imágenes del trabajo de campo. Inauguración y presentación del mapa: 4 de diciembre de 2026. Esa tarde, los participantes recorren la ciudad repartiendo el mapa a los viandantes.",
-  "The project on Campo Visible →": "El proyecto en Campo Visible →",
-  "ARBÓREA <span class=\"owner-tag\">private</span>": "ARBÓREA <span class=\"owner-tag\">privado</span>",
+  "Each participant was assigned one of these trees in Santander and set out to photograph it. Together, the images draw a different map of the city: one that is read through its trees.":
+    "A cada participante se le asignó uno de estos árboles de Santander para fotografiarlo. Juntas, las imágenes dibujan otro mapa de la ciudad: uno que se lee a través de sus árboles.",
+  "The process":
+    "El proceso",
+  "15–16 Oct":
+    "15–16 oct",
+  "22 Oct":
+    "22 oct",
+  "October":
+    "Octubre",
+  "23 Oct":
+    "23 oct",
+  "30 Oct":
+    "30 oct",
+  "4 Dec":
+    "4 dic",
+  "Theory sessions":
+    "Sesiones teóricas",
+  "The tree in literature, with Menchu Gutiérrez":
+    "El árbol en la literatura, con Menchu Gutiérrez",
+  "Fieldwork":
+    "Trabajo de campo",
+  "Each participant, with their tree":
+    "Cada participante, con su árbol",
+  "Collective editing":
+    "Edición colectiva",
+  "Selection of the final images":
+    "Selección de las imágenes finales",
+  "Exhibition and map":
+    "Exposición y mapa",
+  "Photographic language, documentary narratives, the tree in the history of photography and visual cartographies: the theory that came before going out to meet the trees.":
+    "Lenguaje fotográfico, narrativas documentales, el árbol en la historia de la fotografía y cartografías visuales: la teoría antes de salir al encuentro de los árboles.",
+  "My photograph":
+    "Mi fotografía",
+  "Skin against bark.":
+    "Piel contra corteza.",
+  "My contribution is a single image: a man, seen from behind, wraps his tattooed arm around the trunk.":
+    "Mi aportación es una sola imagen: un hombre de espaldas rodea el tronco con su brazo tatuado.",
+  "The map":
+    "El mapa",
+  "Instead of a conventional street plan, the map is a drawing by the artist Guillermo de Foucault, designed by the studio Arriba! (Almudena la Torre and Juan Aguirre). It is given away free of charge in civic centres, libraries, museums and state secondary schools in Santander.":
+    "En lugar de un plano convencional, el mapa es un dibujo del artista Guillermo de Foucault, con diseño del estudio Arriba! (Almudena la Torre y Juan Aguirre). Se reparte gratis en centros cívicos, bibliotecas, museos e institutos públicos de Santander.",
+  "Front":
+    "Anverso",
+  "The 25 trees, located across the city’s neighbourhoods.":
+    "Los 25 árboles, situados en los distintos barrios de la ciudad.",
+  "Back":
+    "Reverso",
+  "One photograph per participant with a short caption, an unpublished text by Menchu Gutiérrez and a blank space to add new trees.":
+    "Una fotografía de cada participante con un breve pie, un texto inédito de Menchu Gutiérrez y un espacio en blanco para anotar nuevos árboles.",
+  "your tree here":
+    "tu árbol aquí",
+  "Diagram for reference, not the printed map.":
+    "Esquema orientativo, no es el mapa impreso.",
+  "The 25 selected photographs are shown in a group exhibition, together with an audiovisual piece made from other images of the fieldwork.":
+    "Las 25 fotografías seleccionadas se exponen en una muestra colectiva, junto a una pieza audiovisual con otras imágenes del trabajo de campo.",
+  "Walk through the city handing out the map to passers-by. Starting point: the door of the CDIS, calle Magallanes 30.":
+    "Recorrido por la ciudad repartiendo el mapa a los viandantes. Salida: puerta del CDIS, calle Magallanes 30.",
+  "Opening and presentation of the map. Candela Fotolab, calle Juan XXIII 5.":
+    "Inauguración y presentación del mapa. Candela Fotolab, calle Juan XXIII 5.",
+  "Free entry until full":
+    "Entrada libre hasta completar aforo",
+  "Credits":
+    "Créditos",
+  "Idea and direction":
+    "Idea y dirección",
+  "Map drawing":
+    "Dibujo del mapa",
+  "Map design":
+    "Diseño del mapa",
+  "Text":
+    "Texto",
+  "Photographs":
+    "Fotografías",
+  "The workshop participants":
+    "Los participantes del taller",
+  "The project on Campo Visible →":
+    "El proyecto en Campo Visible →",
+  "ARBÓREA <span class=\"owner-tag\">private</span>":
+    "ARBÓREA <span class=\"owner-tag\">privado</span>",
 
   // Photography side index
   "All photographs are shot on film, in 35&nbsp;mm and medium format.": "Todas las fotografías están hechas en analógico, en 35&nbsp;mm y medio formato.",
