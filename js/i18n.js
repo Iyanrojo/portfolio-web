@@ -188,6 +188,7 @@ var ES = {
     "Las fotografías de esta serie están disponibles como copias impresas. Escríbeme y te enviaré los tamaños, papeles y precios disponibles.",
 
   // Regards
+  "Full interview on YouTube ↗": "Entrevista completa en YouTube ↗",
   "Rebeca Monasterio, flamenco dancer and teacher. Born in Barcelona in 1988, she started dancing at seven and trained with Farruquito, Antonio Canales, Juan de Juan and Paca García. With some twenty years on stage, she is one of the best-known flamenco artists in Catalonia and a regular at the Tarantos tablao in Plaça Reial.": "Rebeca Monasterio, bailaora y maestra de flamenco. Nació en Barcelona en 1988, empezó a bailar a los siete años y se formó con Farruquito, Antonio Canales, Juan de Juan y Paca García. Con unos veinte años sobre el escenario, es una de las artistas flamencas más reconocidas de Cataluña y habitual del tablao Tarantos, en la Plaça Reial.",
   "Video portrait and medium-format photographs": "Videorretrato y fotografías de medio formato",
   "2020 · Video portrait · Barcelona":

@@ -30,7 +30,7 @@
   }
   document.addEventListener("click", function (e) {
     var a = e.target.closest("a[href]");
-    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (!a || a.hasAttribute("data-out") || e.metaKey || e.ctrlKey || e.shiftKey) return;
     var src = embed(a.getAttribute("href"));
     if (!src) return;
     frame.classList.toggle("v", /\/shorts\//.test(a.getAttribute("href")));
