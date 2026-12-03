@@ -187,6 +187,23 @@ var ES = {
   "Photographs from this series are available as prints. Write to me and I will send you the sizes, paper and prices available.":
     "Las fotografías de esta serie están disponibles como copias impresas. Escríbeme y te enviaré los tamaños, papeles y precios disponibles.",
 
+  // Somos Voces
+  "Short documentary · Barcelona · 2020": "Corto documental · Barcelona · 2020",
+  "A sound collage, a concert of voices. A collective portrait of women who answered three questions: who am I? What moves me? What holds me back?": "Collage sonoro, concierto de voces. Retrato colectivo de diferentes mujeres que respondieron a tres preguntas: ¿quién soy? ¿Qué me mueve? ¿Qué me frena?",
+  "and MiniDV": "y MiniDV",
+  "awards": "premios",
+  "Frames from the film, shot on 16 mm": "Fotogramas de la película, rodada en 16 mm",
+  "Women of different ages answer the same three questions, and their voices overlap into a single piece of music. I was the director of photography.": "Mujeres de distintas edades responden a las mismas tres preguntas y sus voces se superponen hasta formar una sola pieza musical. Fui el director de fotografía.",
+  "We shot on film with a Krasnogorsk 16 mm camera and on a MiniDV camcorder, both provided by ESCAC as part of the One Year Filmmaking master’s programme.": "Rodamos en analógico con una cámara Krasnogorsk de 16 mm y con una videocámara MiniDV, facilitadas por la ESCAC en el marco del Máster One Year Filmmaking.",
+  "Awards": "Premios",
+  "Winner, The Close:Up Edinburgh Docufest 2022": "Ganador, The Close:Up Edinburgh Docufest 2022",
+  "Best Super Short Film, 8 &amp; HalFilm Awards": "Mejor cortometraje breve, 8 &amp; HalFilm Awards",
+  "Watch the film →": "Ver la película →",
+  "<span class=\"small\">Research and script</span>Paola Carrillo and Rebeca Saavedra": "<span class=\"small\">Investigación y guion</span>Paola Carrillo y Rebeca Saavedra",
+  "<span class=\"small\">Production, direction and editing</span>Rebeca Saavedra": "<span class=\"small\">Producción, dirección y montaje</span>Rebeca Saavedra",
+  "<span class=\"small\">Director of photography</span>Iyán Rojo": "<span class=\"small\">Dirección de fotografía</span>Iyán Rojo",
+  "2020 · Short documentary · Director of photography": "2020 · Corto documental · Dirección de fotografía",
+  "A collective portrait of women answering: who am I? What moves me? What holds me back? Winner of The Close:Up Edinburgh Docufest 2022.": "Retrato colectivo de mujeres que responden: ¿quién soy? ¿Qué me mueve? ¿Qué me frena? Ganador de The Close:Up Edinburgh Docufest 2022.",
   // Regards
   "Full interview on YouTube ↗": "Entrevista completa en YouTube ↗",
   "Rebeca Monasterio, flamenco dancer and teacher. Born in Barcelona in 1988, she started dancing at seven and trained with Farruquito, Antonio Canales, Juan de Juan and Paca García. With some twenty years on stage, she is one of the best-known flamenco artists in Catalonia and a regular at the Tarantos tablao in Plaça Reial.": "Rebeca Monasterio, bailaora y maestra de flamenco. Nació en Barcelona en 1988, empezó a bailar a los siete años y se formó con Farruquito, Antonio Canales, Juan de Juan y Paca García. Con unos veinte años sobre el escenario, es una de las artistas flamencas más reconocidas de Cataluña y habitual del tablao Tarantos, en la Plaça Reial.",
