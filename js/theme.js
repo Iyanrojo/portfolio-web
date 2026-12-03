@@ -2,9 +2,10 @@
    without a choice the page follows the system setting. The early part runs inline in <head>. */
 (function () {
   var root = document.documentElement, es = root.lang === 'es';
-  var ul = document.querySelector('header nav ul');
+  /* Lives in the footer (next to ES/EN and Instagram), not in the header. */
+  var ul = document.querySelector('footer .foot-links');
   if (!ul) return;
-  var li = document.createElement('li');
+  var li = document.createElement('span');
   var b = document.createElement('button');
   b.type = 'button'; b.className = 'theme-t';
   b.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>';
