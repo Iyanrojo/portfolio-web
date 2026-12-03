@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 
 # page: (EN title, EN description, ES title, ES description, share image)
-HIDDEN = {"cookies.html"}  # built in both languages but kept out of the sitemap (and noindex in the page)
+HIDDEN = {"cookies.html", "arborea.html"}  # built in both languages but kept out of the sitemap (and noindex in the page)
 
 SEO = {
  "index.html": ("Iyán Rojo · Photographer and filmmaker in Cantabria, Spain",
@@ -49,6 +49,11 @@ SEO = {
    "Tierra de nadie · Fotopoemario · Iyán Rojo",
    "Tierra de nadie: fotopoemario de Iyán Rojo inspirado en Tierra de Campos, con fotografías analógicas en blanco y negro en medio formato 6×6.",
    "photos/tdn-cover.jpg"),
+ "arborea.html": ("ARBÓREA · Collective photography project · Iyán Rojo",
+   "ARBÓREA: a visual cartography of the singular trees of Santander, a collective photography workshop by Campo Visible in which Iyán Rojo took part.",
+   "ARBÓREA · Proyecto fotográfico colectivo · Iyán Rojo",
+   "ARBÓREA: cartografía visual de los árboles singulares de Santander, taller de fotografía colectiva de Campo Visible en el que participa Iyán Rojo.",
+   "photos/50.jpg"),
  "films.html": ("Films and documentaries · Iyán Rojo, filmmaker",
    "Documentaries, video portraits and personal films by Iyán Rojo, filmmaker based in Cantabria: TIERRA, Skateboard Diaries, LeFeu the music video AGUA for Leapoldo and book trailers for Carolina Sarmiento.",
    "Documentales y películas · Iyán Rojo, realizador audiovisual",

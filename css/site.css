@@ -737,3 +737,4 @@ html.nlp-on{overflow:hidden}
 .nl-dp{margin:0;color:var(--muted);line-height:1.5;font-size:14px;word-break:break-word}
 .nl-dp b{color:var(--ink);font-weight:500}
 .nlp .nl-done{margin-top:16px;max-width:none}
+.owner-tag{font-family:var(--sans,inherit);font-style:normal;font-size:10px;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;margin-left:6px;padding:2px 5px;border:1px solid currentColor;opacity:.6}

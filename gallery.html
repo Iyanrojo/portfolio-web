@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Hanken+Grotesk:wght@500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=c2aaad6b">
+<link rel="stylesheet" href="css/site.css?v=5c004642">
 <script>(function(){try{var t=localStorage.getItem("site-theme")}catch(e){}if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t==="dark")document.documentElement.setAttribute("data-theme","dark")})();</script>
 <script src="js/stats.js?v=03ef04e0"></script>
 <script src="js/newsletter.js?v=94e73c86" defer></script>
@@ -62,6 +62,7 @@
             <li><a href="dos-amigos.html" data-cover="photos/2a-cover.jpg"><span class="proj-name">2 Amigos</span></a></li>
             <li><a href="tierra-de-nadie.html" data-cover="photos/tdn-cover.jpg"><span class="proj-name">Tierra de Nadie</span></a></li>
             <li><a href="calima.html" data-cover="photos/cal-cover.jpg"><span class="proj-name">Calima</span></a></li>
+            <li class="owner-only" hidden><a href="arborea.html" data-cover="photos/50.jpg"><span class="proj-name">ARBÓREA <span class="owner-tag">private</span></span></a></li>
           </ul>
         </div>
         <div class="side-block side-prints">
@@ -202,6 +203,10 @@ document.addEventListener('keydown', function (e) {
   if (!lb.classList.contains('open')) return;
   if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowRight') openAt(cur+1); if (e.key === 'ArrowLeft') openAt(cur-1);
 });
+</script>
+<script>
+// Private drafts (class owner-only) only show in browsers marked as the owner (ir-owner, set by stats.html or ?yo).
+try { if (localStorage.getItem('ir-owner')) document.querySelectorAll('.owner-only').forEach(function(el){ el.hidden = false; }); } catch (e) {}
 </script>
 <div class="proj-preview" id="proj-preview" aria-hidden="true"><img alt=""></div>
 <script>
