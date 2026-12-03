@@ -822,4 +822,11 @@ body.arborea-page{--bg:#1c261d;--ink:#efe9dc;--ink-2:#ddd6c6;--ink-3:#c9c2b1;--m
   .arb-map{margin-top:0}
 }
 @media (max-width:560px){.arb-figs{grid-template-columns:1fr}.arb-figs div+div{border-left:0;border-top:1px solid var(--rule)}.arb-credits,.arb-ficha{grid-template-columns:1fr}}
+.arb-series{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(10px,1.4vw,18px);max-width:1200px;margin-top:clamp(40px,6vw,70px)}
+.arb-s{margin:0}
+.arb-s img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.arb-s-a,.arb-s-b{grid-column:span 3}
+.arb-s-c,.arb-s-d,.arb-s-e{grid-column:span 2}
+.arb-series-cap{max-width:1200px;margin-top:16px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;text-align:center}
+@media (max-width:560px){.arb-series{grid-template-columns:1fr 1fr}.arb-s-a,.arb-s-b,.arb-s-c,.arb-s-d,.arb-s-e{grid-column:span 1}.arb-s-a{grid-column:span 2}}
 @media (prefers-reduced-motion:reduce){.arb-rings{animation:none}}

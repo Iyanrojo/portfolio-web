@@ -188,6 +188,16 @@ var ES = {
     "Las fotografías de esta serie están disponibles como copias impresas. Escríbeme y te enviaré los tamaños, papeles y precios disponibles.",
 
   // ARBÓREA (private draft)
+  "My tree":
+    "Mi árbol",
+  "A white poplar in the parque de La Vaca.":
+    "Un álamo blanco en el parque de La Vaca.",
+  "A man, seen from behind, wraps his tattooed arm around the trunk. Around that image, the rest of what I photographed during the project: the crown from below, the bark up close, the park, its graffiti and the park’s cow.":
+    "Un hombre de espaldas rodea el tronco con su brazo tatuado. Alrededor de esa imagen, el resto de lo que fotografié durante el proyecto: la copa desde abajo, la corteza de cerca, el parque, sus grafitis y la vaca del parque.",
+  "White poplar, parque de La Vaca":
+    "Álamo blanco, parque de La Vaca",
+  "White poplar · parque de La Vaca, Santander · Medium format, black-and-white film":
+    "Álamo blanco · parque de La Vaca, Santander · Formato medio, película en blanco y negro",
   "Collective project · Santander · 2026":
     "Proyecto colectivo · Santander · 2026",
   "A visual cartography of the trees of Santander":
