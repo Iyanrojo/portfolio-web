@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Hanken+Grotesk:wght@500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=cb0af738">
+<link rel="stylesheet" href="css/site.css?v=ccff948f">
 <script>(function(){try{var t=localStorage.getItem("site-theme")}catch(e){}if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t==="dark")document.documentElement.setAttribute("data-theme","dark")})();</script>
 <script src="js/stats.js?v=03ef04e0"></script>
 </head>
@@ -49,7 +49,7 @@
 <main class="case-page rg-page">
   <!-- PROJECT: Regards (2020, Barcelona). Video portraits of people around Iyán, with 35 mm photographs.
        One <section class="rg-person"> per person: name, video (YouTube, plays in the site), photos reg-<name>-NN.jpg.
-       Each person has a page: regards-<name>.html. Still to add: Rebeca, Amanda. -->
+       Amanda: interview link pending. -->
   <div class="wrap">
     <a class="back small" href="films.html">← Films</a>
 
@@ -59,11 +59,71 @@
       <p class="case-lede">In 2020 I approached people around me in Barcelona and offered them a platform to say what they felt. People from culture and from the street, the different realities of the city, each with a moment to give their view of the contemporary world.</p>
     </header>
 
-    <div class="rg-cards">
-      <a class="rg-card" href="regards-wimi.html"><span class="rg-card-img"><img src="photos/reg-wimi-05.jpg" alt="Wimi" loading="lazy"></span><span class="rg-card-n small">01</span><span class="rg-card-t">Wimi</span></a>
-      <a class="rg-card" href="regards-sasha.html"><span class="rg-card-img"><img src="photos/reg-sasha-02.jpg" alt="Sasha" loading="lazy"></span><span class="rg-card-n small">02</span><span class="rg-card-t">Sasha</span></a>
-      <a class="rg-card" href="regards-ahmed.html"><span class="rg-card-img"><img src="photos/reg-ahmed-01.jpg" alt="Ahmed" loading="lazy"></span><span class="rg-card-n small">03</span><span class="rg-card-t">Ahmed</span></a>
-    </div>
+    <section class="rg-person" id="wimi">
+      <div class="rg-name-row"><span class="rg-n small">01</span><h2 class="rg-name">Wimi</h2></div>
+      <div class="rg-grid">
+        <a class="ph player rg-video" href="https://www.youtube.com/watch?v=cUrrxTSb4hE" target="_blank" rel="noopener" aria-label="Play: Regards, Wimi"><img src="photos/reg-wimi-01.jpg" alt="Wimi, portrait in front of silver foil, pink hair and make-up"><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><span>Play</span></span></a>
+        <figure class="ph rg-p"><img src="photos/reg-wimi-02.jpg" alt="Wimi, close-up of the eyes and pink-tipped hair" loading="lazy"></figure>
+        <figure class="ph rg-p"><img src="photos/reg-wimi-05.jpg" alt="Wimi in a red T-shirt and silver chains, against black" loading="lazy"></figure>
+        <figure class="ph rg-p"><img src="photos/reg-wimi-03.jpg" alt="Wimi framing the face with both hands" loading="lazy"></figure>
+        <figure class="ph rg-p"><img src="photos/reg-wimi-04.jpg" alt="Wimi, close-up of the hair and the eyes" loading="lazy"></figure>
+      </div>
+      <p class="small rg-cap">Video portrait and 35 mm photographs</p>
+    </section>
+
+    <section class="rg-person" id="sasha">
+      <div class="rg-name-row"><span class="rg-n small">02</span><h2 class="rg-name">Sasha</h2></div>
+      <div class="rg-bio">
+        <p>Sasha Asensio, street photographer of the Raval. Born in Brazil to Asturian parents, he started photographing at seventeen in São Paulo and settled in the Raval, drawn by the most multicultural neighbourhood in Spain. His portraits look at the people the city tends not to see, with dignity and tenderness.</p>
+        <div class="rg-links small"><a href="https://sasha.click/" target="_blank" rel="noopener">sasha.click ↗</a><a href="https://www.instagram.com/sasha.click/" target="_blank" rel="noopener">@sasha.click ↗</a></div>
+      </div>
+      <div class="rg-free">
+        <a class="ph player rg-f rg-play" href="photos/reg-sasha.mp4" target="_blank" rel="noopener" aria-label="Play: Regards, Sasha"><img src="photos/reg-sasha-cover.jpg" alt="Sasha speaking to camera, still from the video"><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><span>Play</span></span></a>
+        <figure class="ph rg-f"><img src="photos/reg-sasha-01.jpg" alt="Sasha, seated with arms crossed, smiling, on an APS film frame" loading="lazy"></figure>
+        <figure class="ph rg-f"><img src="photos/reg-sasha-02.jpg" alt="Sasha on a stool in front of a white curtain, APS film frame" loading="lazy"></figure>
+        <figure class="ph rg-f"><img src="photos/reg-sasha-04.jpg" alt="Sasha laughing, APS film frame" loading="lazy"></figure>
+        <figure class="ph rg-f rg-wide"><img src="photos/reg-sasha-03.jpg" alt="A foot in a black sandal on a step, APS film frame" loading="lazy"></figure>
+      </div>
+      <p class="small rg-cap">Video portrait and APS photographs</p>
+    </section>
+
+    <section class="rg-person" id="ahmed">
+      <div class="rg-name-row"><span class="rg-n small">03</span><h2 class="rg-name">Ahmed</h2></div>
+      <div class="rg-bio">
+        <p>Ahmed is Moroccan. He lives with schizophrenia and travelled across Europe until he found his place in Barcelona.</p>
+      </div>
+      <div class="rg-free">
+        <a class="ph player rg-f rg-play" href="https://www.youtube.com/watch?v=uuPpSrmrOdI" target="_blank" rel="noopener" aria-label="Play: Regards, Ahmed"><img src="photos/reg-ahmed-cover.jpg" alt="Ahmed lighting a cigarette, still from the interview"><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><span>Play</span></span></a>
+        <figure class="ph rg-f"><img src="photos/reg-ahmed-01.jpg" alt="Ahmed laughing with his hands on his head, in a striped T-shirt" loading="lazy"></figure>
+        <figure class="ph rg-f"><img src="photos/reg-ahmed-02.jpg" alt="Ahmed with his arms crossed, looking away" loading="lazy"></figure>
+        <figure class="ph rg-f rg-wide"><img src="photos/reg-ahmed-03.jpg" alt="Ahmed looking at the camera, a cigarette in his mouth" loading="lazy"></figure>
+      </div>
+      <p class="small rg-cap">Video portrait and 35 mm photographs</p>
+    </section>
+
+    <section class="rg-person" id="rebeca">
+      <div class="rg-name-row"><span class="rg-n small">04</span><h2 class="rg-name">Rebeca</h2></div>
+      <div class="rg-bio">
+        <p>Rebeca Monasterio, flamenco dancer and teacher. Born in Barcelona in 1988, she started dancing at seven and trained with Farruquito, Antonio Canales, Juan de Juan and Paca García. With some twenty years on stage, she is one of the best-known flamenco artists in Catalonia and a regular at the Tarantos tablao in Plaça Reial.</p>
+      </div>
+      <div class="rg-free">
+        <a class="ph player rg-f rg-play" href="https://www.youtube.com/watch?v=t8fbjzf-xaI" target="_blank" rel="noopener" aria-label="Play: Regards, Rebeca"><img src="photos/reg-rebeca-cover.jpg" alt="Rebeca with her eyes lowered, still from the video"><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><span>Play</span></span></a>
+        <figure class="ph rg-f rg-wide"><img src="photos/reg-rebeca-01.jpg" alt="Rebeca Monasterio looking at the camera, palms together, medium-format frame" loading="lazy"></figure>
+        <figure class="ph rg-f rg-wide"><img src="photos/reg-rebeca-02.jpg" alt="Rebeca's hands interlaced, close-up, medium-format frame" loading="lazy"></figure>
+        <figure class="ph rg-f rg-wide"><img src="photos/reg-rebeca-03.jpg" alt="Rebeca's eye between the shadows of her fingers" loading="lazy"></figure>
+      </div>
+      <p class="small rg-cap">Video portrait and medium-format photographs</p>
+    </section>
+
+    <section class="rg-person" id="amanda">
+      <div class="rg-name-row"><span class="rg-n small">05</span><h2 class="rg-name">Amanda</h2></div>
+      <div class="rg-free">
+        <figure class="ph rg-f"><img src="photos/reg-amanda-01.jpg" alt="Amanda with green hair, arms raised behind the head, against black" loading="lazy"></figure>
+        <figure class="ph rg-f"><img src="photos/reg-amanda-02.jpg" alt="Amanda looking over the shoulder, hair clips and beaded bracelets" loading="lazy"></figure>
+        <figure class="ph rg-f"><img src="photos/reg-amanda-03.jpg" alt="Amanda in pink sunglasses and pearl necklaces" loading="lazy"></figure>
+      </div>
+      <p class="small rg-cap">35 mm photographs</p>
+    </section>
 
     <div class="case-credits small">
       <span>Idea, camera and edit: Iyán Rojo</span>
@@ -85,7 +145,7 @@ document.querySelectorAll('.ph img').forEach(function (img) {
   else { img.addEventListener('load', ok); img.addEventListener('error', fail); }
 });
 </script>
-<script src="js/player.js?v=9f25ec93"></script>
+<script src="js/player.js?v=16aad945"></script>
 <script src="js/lang.js?v=3cbe3ab6"></script>
 <script src="js/theme.js?v=0c2b6db9"></script>
 </body>

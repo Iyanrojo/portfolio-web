@@ -1,4 +1,4 @@
-/* Plays YouTube and Vimeo links inside the site, in a dark overlay,
+/* Plays YouTube, Vimeo and self-hosted .mp4 links inside the site, in a dark overlay,
    instead of sending visitors to the platform. Instagram links still open outside. */
 (function () {
   function embed(href) {
@@ -6,6 +6,7 @@
     if (m) return "https://www.youtube-nocookie.com/embed/" + m[1] + "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
     m = href.match(/vimeo\.com\/(?:video\/)?(\d+)/);
     if (m) return "https://player.vimeo.com/video/" + m[1] + "?autoplay=1&title=0&byline=0&portrait=0&dnt=1";
+    if (/\.mp4(\?|$)/i.test(href)) return "file:" + href;
     return null;
   }
   var es = document.documentElement.lang === "es";
@@ -16,7 +17,9 @@
   var frame = box.querySelector(".vp-frame"), last = null;
   function open(src) {
     last = document.activeElement;
-    frame.innerHTML = '<iframe src="' + src + '" title="Video" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>';
+    frame.innerHTML = src.indexOf("file:") === 0
+      ? '<video src="' + src.slice(5) + '" controls autoplay playsinline></video>'
+      : '<iframe src="' + src + '" title="Video" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>';
     box.classList.add("open"); document.documentElement.style.overflow = "hidden";
     box.querySelector(".vp-close").focus();
   }
