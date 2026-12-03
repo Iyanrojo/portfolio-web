@@ -187,6 +187,20 @@ var ES = {
   "Photographs from this series are available as prints. Write to me and I will send you the sizes, paper and prices available.":
     "Las fotografías de esta serie están disponibles como copias impresas. Escríbeme y te enviaré los tamaños, papeles y precios disponibles.",
 
+  // Regards
+  "Video portraits · Barcelona · 2020":
+    "Videorretratos · Barcelona · 2020",
+  "In 2020 I approached people around me in Barcelona and offered them a platform to say what they felt. People from culture and from the street, the different realities of the city, each with a moment to give their view of the contemporary world.":
+    "En 2020, en Barcelona, me acerqué a personas de mi entorno para ofrecerles una plataforma donde expresar lo que sentían. Gente de la cultura y de la calle, las distintas realidades de la ciudad, cada una con un momento para dar su visión del mundo contemporáneo.",
+  "Video portrait and 35 mm photographs":
+    "Videorretrato y fotografías en 35 mm",
+  "Idea, camera and edit: Iyán Rojo":
+    "Idea, cámara y montaje: Iyán Rojo",
+  "2020 · Video portraits · Barcelona":
+    "2020 · Videorretratos · Barcelona",
+  "People from culture and from the street in Barcelona, each given a platform to say what they feel about the world around them.":
+    "Personas de la cultura y de la calle en Barcelona, con una plataforma para expresar lo que sienten sobre el mundo que las rodea.",
+
   // FCCE festival
   "<em>De aquí</em>, Bárbara Valderrama and Yara Jordán":
     "<em>De aquí</em>, Bárbara Valderrama y Yara Jordán",
