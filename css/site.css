@@ -933,7 +933,9 @@ html.rv .reveal.in{opacity:1;transform:none}
 }
 
 /* Work index: image-only tiles. Title shows over the image on hover; a small arrow marks every tile as clickable. */
-.wk-top,.wk-t,.wk-s{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wk-top,.wk-s{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wk-t{margin-top:10px}
+.wk-t:after{display:none}
 .wk-grid{gap:clamp(10px,1.4vw,20px)}
 .wk-img img{filter:none}
 .wk-ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(12px,1.6vw,22px);background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,0) 60%);color:#fff;opacity:0;transition:opacity .45s ease}
@@ -943,6 +945,12 @@ html.rv .reveal.in{opacity:1;transform:none}
 .wk-go{position:absolute;right:10px;bottom:10px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;background:rgba(17,17,16,.42);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.55);transition:background .3s,transform .3s}
 .wk:hover .wk-go{background:rgba(17,17,16,.75);transform:translateX(2px)}
 @media (hover:none){.wk-ov{display:none}}
-@media (max-width:600px){.wk-go{width:24px;height:24px;font-size:11px;right:7px;bottom:7px}}
+@media (max-width:600px){.wk-t{font-size:16px;margin-top:7px;line-height:1.2}.wk-grid{gap:20px 10px}.wk-go{width:24px;height:24px;font-size:11px;right:7px;bottom:7px}}
 /* Films on mobile: image only, at its own proportions */
-@media (max-width:600px){.piece-txt{display:none}.piece:not(:first-child) .ph.has-img{aspect-ratio:16/9}.pieces{gap:10px}}
+/* Films: image + title only, to keep some intrigue */
+.pieces-min .piece-txt .meta,.pieces-min .piece-txt p,.pieces-min .piece-txt .more,.pieces-min .piece-txt .link-row{display:none}
+.pieces-min .piece-txt{margin-top:12px}
+.pieces-min .piece-txt .caption{font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.8vw,26px)}
+.pieces-min .piece .ph img{filter:saturate(.85) brightness(.92);transition:filter .8s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.pieces-min .piece:hover .ph img{filter:none;transform:scale(1.02)}
+@media (max-width:600px){.pieces-min .piece:not(:first-child) .ph.has-img{aspect-ratio:16/9}.pieces-min{gap:22px 10px}.pieces-min .piece-txt{margin-top:8px}.pieces-min .piece-txt .caption{font-size:16px;line-height:1.2}}
