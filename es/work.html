@@ -27,7 +27,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&amp;family=Hanken+Grotesk:wght@500;600&amp;family=Cormorant+Garamond:ital,wght@1,400;1,500&amp;display=swap" rel="stylesheet"/>
-<link href="../css/site.css?v=50c96379" rel="stylesheet"/>
+<link href="../css/site.css?v=24688810" rel="stylesheet"/>
 <script>(function(){try{var t=localStorage.getItem("site-theme")}catch(e){}if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t==="dark")document.documentElement.setAttribute("data-theme","dark")})();</script>
 <script src="../js/stats.js?v=03ef04e0"></script>
 <script defer="" src="../js/newsletter.js?v=94e73c86"></script>
@@ -49,7 +49,7 @@
 </div>
 </header>
 <main>
-<!-- WORK (commissioned): minimal index grid. One <a class="wk" data-cat="ngo|brand|coop"> per project:
+<!-- WORK (commissioned): minimal index grid. One <a class="wk reveal" data-cat="ngo|brand|coop"> per project:
        still (shown 3:2), number + category, title, one meta line. A YouTube href plays in the site overlay. -->
 <div class="wrap">
 <div class="sec-top" style="border-top:0;padding-top:0"><h1>Encargos</h1><p>Encargos para ONG, cooperación internacional y marcas</p></div>
@@ -63,43 +63,53 @@
 </div>
 </div>
 <div class="wk-grid">
-<a class="wk" data-cat="ngo" href="nueva-vida.html">
+<a class="wk reveal" data-cat="ngo" href="nueva-vida.html">
 <span class="wk-img"><img alt="A woman speaking at a rally, from the Nueva Vida films" loading="lazy" src="../photos/film-09.jpg"/></span>
 <span class="wk-top small"><span class="wk-n">01</span><span class="wk-cat">Tercer sector</span></span>
 <span class="wk-t">Asociación Nueva Vida</span>
 <span class="wk-s small">Documental · 2023–actualidad</span>
 </a>
-<a class="wk" data-cat="brand" href="bienvenido-al-futuro.html">
+<a class="wk reveal" data-cat="brand" href="bienvenido-al-futuro.html">
 <span class="wk-img"><img alt="Still from Bienvenido al futuro" loading="lazy" src="../photos/film-08.jpg"/></span>
 <span class="wk-top small"><span class="wk-n">02</span><span class="wk-cat">Marcas</span></span>
 <span class="wk-t">Bienvenido al futuro</span>
 <span class="wk-s small">Calidad Rural · 2026</span>
 </a>
-<a class="wk" data-cat="ngo" href="free-tour.html">
+<a class="wk reveal" data-cat="ngo" href="free-tour.html">
 <span class="wk-img"><img alt="Still from El Free Tour de la Trata" loading="lazy" src="../photos/film-01.jpg"/></span>
 <span class="wk-top small"><span class="wk-n">03</span><span class="wk-cat">Tercer sector</span></span>
 <span class="wk-t">El Free Tour de la Trata</span>
 <span class="wk-s small">NO.MAS.TRATA · 2025</span>
 </a>
-<a class="wk" data-cat="ngo" href="birle-cup.html">
+<a class="wk reveal" data-cat="ngo" href="birle-cup.html">
 <span class="wk-img"><img alt="Three black-and-white portraits of men smiling" loading="lazy" src="../photos/bc-card.jpg"/></span>
 <span class="wk-top small"><span class="wk-n">04</span><span class="wk-cat">Tercer sector</span></span>
 <span class="wk-t">Birle Cup</span>
 <span class="wk-s small">Postureo Cántabro · 2025</span>
 </a>
-<a class="wk" data-cat="coop" href="eurosocial.html">
+<a class="wk reveal" data-cat="coop" href="eurosocial.html">
 <span class="wk-img"><img alt="Title card over an empty set with two chairs" loading="lazy" src="../photos/film-03.jpg"/></span>
 <span class="wk-top small"><span class="wk-n">05</span><span class="wk-cat">Cooperación</span></span>
 <span class="wk-t">EUROsociAL+</span>
 <span class="wk-s small">Unión Europea · 2022</span>
 </a>
-<a class="wk" data-cat="coop" href="https://www.youtube.com/watch?v=UtJjfvGtz64" rel="noopener" target="_blank">
+<a class="wk reveal" data-cat="coop" href="https://www.youtube.com/watch?v=UtJjfvGtz64" rel="noopener" target="_blank">
 <span class="wk-img"><img alt="A trainer speaking to camera in front of a colourful mural, Honduras" loading="lazy" src="../photos/film-04.jpg"/><span aria-hidden="true" class="wk-play">▶</span></span>
 <span class="wk-top small"><span class="wk-n">06</span><span class="wk-cat">Cooperación</span></span>
 <span class="wk-t">Serie de formación técnica, Honduras</span>
 <span class="wk-s small">GIZ / INBAS · 2020–21</span>
 </a>
 </div>
+<script>
+    /* Organic reveal: cards fade and rise in as they enter the viewport. */
+    (function(){
+      var els=document.querySelectorAll('.reveal');
+      if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return;}
+      document.documentElement.classList.add('rv');
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ var el=e.target; var d=(parseInt(el.getAttribute('data-i')||0,10)%2)*120; setTimeout(function(){el.classList.add('in')},d); io.unobserve(el);} });},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+      els.forEach(function(e,i){e.setAttribute('data-i',i);io.observe(e)});
+    })();
+    </script>
 <script>
     (function(){
       var bs=document.querySelectorAll('.wk-filter button'), cs=document.querySelectorAll('.wk');

@@ -27,7 +27,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&amp;family=Hanken+Grotesk:wght@500;600&amp;family=Cormorant+Garamond:ital,wght@1,400;1,500&amp;display=swap" rel="stylesheet"/>
-<link href="../css/site.css?v=50c96379" rel="stylesheet"/>
+<link href="../css/site.css?v=24688810" rel="stylesheet"/>
 <script>(function(){try{var t=localStorage.getItem("site-theme")}catch(e){}if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t==="dark")document.documentElement.setAttribute("data-theme","dark")})();</script>
 <script src="../js/stats.js?v=03ef04e0"></script>
 <script defer="" src="../js/newsletter.js?v=94e73c86"></script>
@@ -49,13 +49,13 @@
 </div>
 </header>
 <main>
-<!-- FILMS (personal work): one <article class="piece"> per film.
+<!-- FILMS (personal work): one <article class="piece reveal"> per film.
        Still: photos/art-01.jpg, art-02.jpg … (16:9). Replace [bracketed] text with the real details.
        To add the link, swap the "Link soon" span for <a class="more" href="…" target="_blank" rel="noopener">Watch</a>. -->
 <div class="wrap">
 <div class="sec-top" style="border-top:0;padding-top:0"><h1>Films</h1><p>Videorretratos, piezas experimentales y documentales</p></div>
 <div class="pieces">
-<article class="piece">
+<article class="piece reveal">
 <!-- Still: photos/art-01.jpg. The still and the Play button open the video where it is hosted. -->
 <a aria-label="Play Skateboard Diaries on Vimeo" class="ph r-w frame player" href="https://vimeo.com/341890221" rel="noopener" target="_blank">
 <img alt="Still from Skateboard Diaries" src="../photos/art-01.jpg"/>
@@ -68,7 +68,17 @@
 <a class="more" href="https://vimeo.com/341890221" rel="noopener" target="_blank">Ver en Vimeo</a>
 </div>
 </article>
-<article class="piece" id="lefeu">
+<article class="piece reveal" id="fcce">
+<!-- Still: photos/fcce-01.jpg (16:9). Links to the festival page. -->
+<a aria-label="Festival Confinado de Cinema Experimental" class="ph r-w frame linked" href="fcce.html"><img alt="Two people kissing in warm sunlight, a film from the festival" src="../photos/fcce-01.jpg"/></a>
+<div class="piece-txt">
+<div class="caption">Festival Confinado de Cinema Experimental</div>
+<div class="small meta">2020 · Festival de cine · Idea y dirección</div>
+<p>Un festival de cortos experimentales de un minuto hechos durante el confinamiento. Unos 300 cortos y un jurado con Pucho (Vetusta Morla), Mauro Herce y Carolina Astudillo. El ganador, <em>Ara crema</em> de Núria Gascón, llegó a Filmin.</p>
+<a class="more" href="fcce.html">Leer más →</a>
+</div>
+</article>
+<article class="piece reveal" id="lefeu">
 <a aria-label="Play LeFeu on Vimeo" class="ph r-w frame player" href="https://vimeo.com/527723680" rel="noopener" target="_blank">
 <img alt="Still from LeFeu" src="../photos/art-02.jpg"/>
 <span class="play"><svg aria-hidden="true" height="22" viewbox="0 0 24 24" width="22"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"></path></svg><span>Ver</span></span>
@@ -80,7 +90,7 @@
 <a class="more" href="https://vimeo.com/527723680" rel="noopener" target="_blank">Ver en Vimeo</a>
 </div>
 </article>
-<article class="piece" id="tierra">
+<article class="piece reveal" id="tierra">
 <a aria-label="Play TIERRA on YouTube" class="ph r-w frame player" href="https://www.youtube.com/watch?v=FFCa6GAHRDk" rel="noopener" target="_blank"><img alt="A swallow on a wire against a grey sky" src="../photos/art-03.jpg"/><span class="play"><svg aria-hidden="true" height="22" viewbox="0 0 24 24" width="22"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"></path></svg><span>Ver</span></span></a>
 <div class="piece-txt">
 <div class="caption">TIERRA</div>
@@ -89,17 +99,7 @@
 <div class="link-row" style="display:flex;gap:28px;flex-wrap:wrap"><a class="more" href="tierra.html">Leer más →</a><a class="more" href="https://www.youtube.com/watch?v=FFCa6GAHRDk" rel="noopener" target="_blank">Ver en YouTube</a></div>
 </div>
 </article>
-<article class="piece" id="fcce">
-<!-- Still: photos/fcce-01.jpg (16:9). Links to the festival page. -->
-<a aria-label="Festival Confinado de Cinema Experimental" class="ph r-w frame linked" href="fcce.html"><img alt="Two people kissing in warm sunlight, a film from the festival" src="../photos/fcce-01.jpg"/></a>
-<div class="piece-txt">
-<div class="caption">Festival Confinado de Cinema Experimental</div>
-<div class="small meta">2020 · Festival de cine · Idea y dirección</div>
-<p>Un festival de cortos experimentales de un minuto hechos durante el confinamiento. Unos 300 cortos y un jurado con Pucho (Vetusta Morla), Mauro Herce y Carolina Astudillo. El ganador, <em>Ara crema</em> de Núria Gascón, llegó a Filmin.</p>
-<a class="more" href="fcce.html">Leer más →</a>
-</div>
-</article>
-<article class="piece" id="agua">
+<article class="piece reveal" id="agua">
 <!-- Still: photos/art-04.jpg (16:9) -->
 <a aria-label="Play AGUA by Leapoldo" class="ph r-w frame player" href="https://www.youtube.com/watch?v=dflXLeWEyoY" rel="noopener" target="_blank"><img alt="Still from AGUA, music video for Leapoldo" src="../photos/art-04.jpg"/><span class="play"><svg aria-hidden="true" height="22" viewbox="0 0 24 24" width="22"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"></path></svg><span>Ver</span></span></a>
 <div class="piece-txt">
@@ -109,7 +109,7 @@
 <a class="more" href="https://www.youtube.com/watch?v=dflXLeWEyoY" rel="noopener" target="_blank">Ver el vídeo</a>
 </div>
 </article>
-<article class="piece" id="vresno">
+<article class="piece reveal" id="vresno">
 <!-- Still: photos/art-05.jpg (16:9: film strip with black side bars) -->
 <a aria-label="Play the book trailer for Vrësno" class="ph r-w frame player" href="https://www.youtube.com/watch?v=-RJgK19w_dI" rel="noopener" target="_blank"><img alt="Snowy mountains on a strip of 35 mm black-and-white film" src="../photos/art-05.jpg"/><span class="play"><svg aria-hidden="true" height="22" viewbox="0 0 24 24" width="22"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"></path></svg><span>Ver</span></span></a>
 <div class="piece-txt">
@@ -119,7 +119,7 @@
 <div class="link-row" style="display:flex;gap:28px;flex-wrap:wrap"><a class="more" href="https://www.youtube.com/watch?v=-RJgK19w_dI" rel="noopener" target="_blank">Ver el tráiler</a><a class="more" href="https://www.youtube.com/watch?v=qhRSEq3knAk" rel="noopener" target="_blank">Versión corta</a></div>
 </div>
 </article>
-<article class="piece" id="cinco-mujeres">
+<article class="piece reveal" id="cinco-mujeres">
 <!-- Still: photos/art-06.jpg (16:9 crop of the portrait). Vertical video (YouTube Short). -->
 <a aria-label="Play Five women, five portraits" class="ph r-w frame player" href="https://www.youtube.com/shorts/Y2JbU7RIQf4" rel="noopener" target="_blank"><img alt="A young woman half hidden behind a soft white blur, black-and-white portrait" src="../photos/art-06.jpg"/><span class="play"><svg aria-hidden="true" height="22" viewbox="0 0 24 24" width="22"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"></path></svg><span>Ver</span></span></a>
 <div class="piece-txt">
@@ -131,6 +131,16 @@
 </article>
 </div>
 </div>
+<script>
+/* Organic reveal: cards fade and rise in as they enter the viewport. */
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return;}
+  document.documentElement.classList.add('rv');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ var el=e.target; var d=(parseInt(el.getAttribute('data-i')||0,10)%2)*120; setTimeout(function(){el.classList.add('in')},d); io.unobserve(el);} });},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  els.forEach(function(e,i){e.setAttribute('data-i',i);io.observe(e)});
+})();
+</script>
 </main>
 <footer>
 <div class="wrap small"><span>© 2026 Iyán Rojo Greciet · Fotógrafo y realizador audiovisual · Cantabria</span><a href="#top" style="text-decoration:none">Volver arriba ↑</a></div>

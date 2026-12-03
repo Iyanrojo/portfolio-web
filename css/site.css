@@ -403,7 +403,7 @@ a.lang{text-decoration:none;display:inline-block}
 
 /* Films: soft fade-in on arrival */
 @keyframes softIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.pieces>.piece{animation:softIn .9s ease both}
+.pieces>.piece{animation:none}
 .pieces>.piece:nth-child(2){animation-delay:.12s}
 .pieces>.piece:nth-child(3){animation-delay:.24s}
 .pieces>.piece:nth-child(n+4){animation-delay:.36s}
@@ -917,3 +917,17 @@ body.arborea-page{--bg:#1c261d;--ink:#efe9dc;--ink-2:#ddd6c6;--ink-3:#c9c2b1;--m
 .fc-poster img{display:block;width:100%;height:auto;box-shadow:0 30px 60px -34px rgba(0,0,0,.45)}
 .fc-links{display:flex;justify-content:center;margin:20px 0 8px}
 @media (max-width:860px){.fc-head,.fc-row,.fc-winner{grid-template-columns:1fr}.fc-figs{justify-content:flex-start}.fc-jury{grid-template-columns:1fr}.fc-mosaic{grid-template-columns:1fr 1fr}.fc-s5,.fc-s8{grid-column:span 2;grid-row:auto}.fc-mosaic .fc-s5{aspect-ratio:16/9}.fc-cover img{aspect-ratio:16/9}}
+
+/* Organic reveal on scroll (Films, Work) */
+html.rv .reveal{opacity:0;transform:translateY(22px);transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+html.rv .reveal.in{opacity:1;transform:none}
+/* Films on mobile: two-column gallery, title + meta only */
+@media (max-width:600px){
+  .pieces{grid-template-columns:1fr 1fr;gap:26px 12px}
+  .piece:first-child{grid-column:1 / -1}
+  .piece-txt{margin-top:9px}
+  .piece-txt .caption{font-size:18px;line-height:1.15}
+  .piece-txt .meta{font-size:10px;letter-spacing:.06em;margin-top:3px}
+  .piece-txt p,.piece-txt .more,.piece-txt .link-row{display:none}
+  .piece:not(:first-child) .ph.has-img{aspect-ratio:4/3}
+}
