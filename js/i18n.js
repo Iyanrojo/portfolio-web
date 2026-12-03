@@ -188,6 +188,18 @@ var ES = {
     "Las fotografías de esta serie están disponibles como copias impresas. Escríbeme y te enviaré los tamaños, papeles y precios disponibles.",
 
   // FCCE festival
+  "Around 300 films arrived. The finalists were published by Cultura Inquieta, and the prizes were run together with the streaming platform Filmin.":
+    "Llegaron unos 300 cortos. Cultura Inquieta publicó los finalistas y los premios se hicieron con la plataforma Filmin.",
+  "Núria Gascón · 2020 · Documentary · 1 min":
+    "Núria Gascón · 2020 · Documental · 1 min",
+  "The sofa, the fire, the silhouette: a home that disappears into ashes. Núria Gascón edited it in quarantine in April 2020, from family photographs from the nineties and noughties and her own footage shot on 16 mm and MiniDV.":
+    "El sofá, el fuego, la silueta: un hogar que desaparece en cenizas. Núria Gascón lo montó en cuarentena, en abril de 2020, a partir de fotografías familiares de los noventa y los dos mil y de su propio material rodado en 16 mm y MiniDV.",
+  "The award came with distribution on Filmin, where the film can still be watched. A year later it also won the Premi Fada a la Cultura 2021.":
+    "El premio incluía la distribución en Filmin, donde todavía se puede ver. Un año después ganó también el Premi Fada a la Cultura 2021.",
+  "Watch on Filmin ↗":
+    "Ver en Filmin ↗",
+  "A festival of one-minute experimental films made during the lockdown. Around 300 entries and a jury with Pucho (Vetusta Morla), Mauro Herce and Carolina Astudillo. The winner, <em>Ara crema</em> by Núria Gascón, went on to Filmin.":
+    "Un festival de cortos experimentales de un minuto hechos durante el confinamiento. Unos 300 cortos y un jurado con Pucho (Vetusta Morla), Mauro Herce y Carolina Astudillo. El ganador, <em>Ara crema</em> de Núria Gascón, llegó a Filmin.",
   "Film festival · Pescaíto Films · 2020":
     "Festival de cine · Pescaíto Films · 2020",
   "A festival of one-minute experimental films, made at home during the 2020 lockdown. I came up with it and ran it from start to finish.":
@@ -230,6 +242,8 @@ var ES = {
     "Un festival de cortos experimentales de un minuto hechos durante el confinamiento. Unos 300 cortos, un jurado con Pucho (Vetusta Morla), Mauro Herce y Carolina Astudillo, y premios con Filmin.",
 
   // Work index (grid)
+  "Documentary · 2023–present":
+    "Documental · 2023–actualidad",
   "Filter":
     "Filtrar",
   "All":
