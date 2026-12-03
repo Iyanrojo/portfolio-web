@@ -187,6 +187,44 @@ var ES = {
   "Photographs from this series are available as prints. Write to me and I will send you the sizes, paper and prices available.":
     "Las fotografías de esta serie están disponibles como copias impresas. Escríbeme y te enviaré los tamaños, papeles y precios disponibles.",
 
+  // Birle Cup (v2) + Álabe
+  "Three associations, three brands, three stories.":
+    "Tres asociaciones, tres marcas, tres historias.",
+  "This page is also a way to spread the word: next to each film you will find the association’s website and Instagram.":
+    "Esta página también sirve para darlas a conocer: junto a cada vídeo encontrarás la web y el Instagram de la asociación.",
+  "Children with rare diseases":
+    "Niños con enfermedades raras",
+  "Sound on":
+    "Activar sonido",
+  "Video · Centro de Yoga Álabe · 2023":
+    "Vídeo · Centro de Yoga Álabe · 2023",
+  "A short piece for a yoga centre in Santander: the calm of the room, the light from the garden and a practice without hurry.":
+    "Una pieza breve para un centro de yoga en Santander: la calma de la sala, la luz del jardín y una práctica sin prisa.",
+  "Promotional video":
+    "Vídeo promocional",
+  "The centre":
+    "El centro",
+  "Álabe is a yoga centre in Santander that brings yoga closer in a natural, progressive way, respecting each person’s pace and beliefs. It offers traditional Hatha yoga classes, for beginners and for experienced practitioners, and Japanese acupuncture sessions.":
+    "Álabe es un centro de yoga en Santander que acerca el yoga de manera natural y progresiva, respetando los tiempos y las creencias de cada persona. Ofrece clases de Hatha yoga tradicional, para principiantes y para practicantes con experiencia, y sesiones de acupuntura japonesa.",
+  "The room was designed by an architect, with radiant wooden floors and views of a garden. The space can also be rented for other meditation and wellbeing activities.":
+    "La sala está diseñada por un arquitecto, con suelo de tarima radiante y vistas a un jardín. El espacio también se alquila para otras actividades de meditación y bienestar.",
+  "Find it":
+    "Dónde encontrarlo",
+  "Address":
+    "Dirección",
+  "Hours":
+    "Horario",
+  "Monday to Friday, 9:00–15:00 and 17:30–21:45 (depending on groups)":
+    "De lunes a viernes, 9:00–15:00 y 17:30–21:45 (según grupos)",
+  "Open in Google Maps ↗":
+    "Abrir en Google Maps ↗",
+  "Filming and edit: Iyán Rojo":
+    "Grabación y montaje: Iyán Rojo",
+  "Álabe · Yoga centre":
+    "Álabe · Centro de yoga",
+  "A short video for a yoga centre in Santander that conveys the calm of its room and its way of teaching.":
+    "Un vídeo breve para un centro de yoga de Santander que transmite la calma de su sala y su forma de enseñar.",
+
   // Birle Cup
   "Solidarity videos · Birle Cup · 2025":
     "Vídeos solidarios · Birle Cup · 2025",

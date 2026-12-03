@@ -837,8 +837,37 @@ body.arborea-page{--bg:#1c261d;--ink:#efe9dc;--ink-2:#ddd6c6;--ink-3:#c9c2b1;--m
 .arb-main img{display:block;width:100%;height:auto}
 .arb-main+.arb-series{margin-top:clamp(10px,1.4vw,18px)}
 
-/* Birle Cup case: square B/W portraits and association links */
-.bc-portraits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.2vw,14px);max-width:1240px;margin:0 auto clamp(40px,5vw,64px)}
+/* Birle Cup case: B/W portrait band, numbered chapters (text + video, alternating) */
+.bc-portraits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(4px,.6vw,8px);margin:clamp(10px,2vw,24px) 0 clamp(28px,4vw,48px)}
 .bc-portraits .ph{aspect-ratio:1;cursor:default}
 .bc-portraits img{width:100%;height:100%;object-fit:cover;display:block}
-.bc-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:4px 0 0;letter-spacing:.08em;text-transform:uppercase}
+.bc-intro{max-width:760px;margin:clamp(40px,6vw,80px) auto clamp(50px,7vw,100px);text-align:center}
+.bc-intro-lead{font-family:var(--serif);font-style:italic;font-size:clamp(28px,3.2vw,44px);line-height:1.15;margin:0 0 22px;color:var(--ink)}
+.bc-intro p:not(.bc-intro-lead){font-size:17px;line-height:1.7;color:var(--ink-2);margin:0 0 14px}
+.bc-ch{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center;max-width:1240px;margin:0 auto clamp(64px,9vw,120px)}
+.bc-rev .bc-ch-txt{order:2}
+.bc-num{font-family:var(--serif);font-style:italic;font-size:clamp(56px,6vw,96px);line-height:.9;color:var(--muted)}
+.bc-name{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(34px,3.6vw,54px);line-height:1.05;margin:10px 0 8px}
+.bc-full{letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.bc-ch-txt p{font-size:16px;line-height:1.7;color:var(--ink-2);margin:0 0 22px;max-width:44ch}
+.bc-links{display:flex;flex-wrap:wrap;gap:10px}
+.bc-links a{font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--ink);border:1px solid var(--rule);padding:10px 14px;transition:background .2s,color .2s,border-color .2s}
+.bc-links a:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (max-width:860px){.bc-ch{grid-template-columns:1fr}.bc-rev .bc-ch-txt{order:0}.bc-ch-vid{order:-1}}
+
+/* Álabe case: autoplaying video hero + contact card */
+.al-hero{position:relative;max-width:1640px;margin:18px auto 0;padding:0 clamp(14px,2vw,28px)}
+.al-hero video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--slot)}
+.al-sound{position:absolute;right:calc(clamp(14px,2vw,28px) + 16px);bottom:16px;font:inherit;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:rgba(17,17,16,.55);color:#fff;border:1px solid rgba(255,255,255,.5);padding:9px 14px;cursor:pointer;backdrop-filter:blur(4px)}
+.al-sound:hover{background:rgba(17,17,16,.8)}
+.al-head{margin-top:clamp(30px,4vw,50px)}
+.al-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);max-width:1100px;margin:clamp(30px,4vw,50px) auto 30px;align-items:start}
+.al-about p{font-size:17px;line-height:1.7;color:var(--ink-2);margin:0 0 14px}
+.al-card{border:1px solid var(--rule);padding:clamp(20px,2.4vw,32px)}
+.al-card dl{margin:0 0 20px}
+.al-card dl div{padding:12px 0;border-top:1px solid var(--rule)}
+.al-card dl div:first-child{border-top:0;padding-top:0}
+.al-card dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.al-card dd{margin:0;font-size:15px;line-height:1.5}
+.case .ph video{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:860px){.al-grid{grid-template-columns:1fr}}
