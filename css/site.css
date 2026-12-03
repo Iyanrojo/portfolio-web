@@ -960,3 +960,14 @@ html.rv .reveal.in{opacity:1;transform:none}
 .wk-t{font-size:clamp(24px,2.2vw,32px);margin-top:12px}
 .wk-s{display:block;margin-top:5px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;font-size:11px}
 @media (max-width:700px){.wk-grid{grid-template-columns:1fr;gap:34px}.wk-t{font-size:24px}}
+
+.fc-prizes{list-style:none;margin:0 0 30px;padding:0}
+.fc-prizes li{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:14px 0;border-top:1px solid var(--rule)}
+.fc-prizes li:last-child{border-bottom:1px solid var(--rule)}
+.fc-prizes .small{letter-spacing:.12em;text-transform:uppercase;color:#c8302a}
+.fc-prizes b{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2vw,28px)}
+.fc-prizes li>span:last-child{color:var(--ink-3)}
+.fc-col .fc-fin-h{font-size:11px!important;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px!important}
+.fc-fin{list-style:none;margin:0;padding:0;columns:2;column-gap:30px}
+.fc-fin li{font-size:15px;line-height:1.6;color:var(--ink-2);break-inside:avoid;padding:3px 0}
+@media (max-width:600px){.fc-prizes li{grid-template-columns:1fr;gap:2px}.fc-fin{columns:1}}

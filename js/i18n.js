@@ -188,6 +188,12 @@ var ES = {
     "Las fotografías de esta serie están disponibles como copias impresas. Escríbeme y te enviaré los tamaños, papeles y precios disponibles.",
 
   // FCCE festival
+  "<em>De aquí</em>, Bárbara Valderrama and Yara Jordán":
+    "<em>De aquí</em>, Bárbara Valderrama y Yara Jordán",
+  "Finalists":
+    "Finalistas",
+  "Palmarès":
+    "Palmarés",
   "Around 300 films arrived. The finalists were published by Cultura Inquieta, and the prizes were run together with the streaming platform Filmin.":
     "Llegaron unos 300 cortos. Cultura Inquieta publicó los finalistas y los premios se hicieron con la plataforma Filmin.",
   "Núria Gascón · 2020 · Documentary · 1 min":
