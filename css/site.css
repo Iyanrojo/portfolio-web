@@ -836,3 +836,9 @@ body.arborea-page{--bg:#1c261d;--ink:#efe9dc;--ink-2:#ddd6c6;--ink-3:#c9c2b1;--m
 .arb-main{margin:clamp(36px,5vw,60px) auto 0;max-width:980px}
 .arb-main img{display:block;width:100%;height:auto}
 .arb-main+.arb-series{margin-top:clamp(10px,1.4vw,18px)}
+
+/* Birle Cup case: square B/W portraits and association links */
+.bc-portraits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.2vw,14px);max-width:1240px;margin:0 auto clamp(40px,5vw,64px)}
+.bc-portraits .ph{aspect-ratio:1;cursor:default}
+.bc-portraits img{width:100%;height:100%;object-fit:cover;display:block}
+.bc-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:4px 0 0;letter-spacing:.08em;text-transform:uppercase}

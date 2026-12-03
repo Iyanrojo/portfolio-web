@@ -187,6 +187,42 @@ var ES = {
   "Photographs from this series are available as prints. Write to me and I will send you the sizes, paper and prices available.":
     "Las fotografías de esta serie están disponibles como copias impresas. Escríbeme y te enviaré los tamaños, papeles y precios disponibles.",
 
+  // Birle Cup
+  "Solidarity videos · Birle Cup · 2025":
+    "Vídeos solidarios · Birle Cup · 2025",
+  "Three short films for the solidarity side of the Birle Cup 2025, in which brands teamed up with associations from Cantabria to help them reach more people.":
+    "Tres piezas para el apartado solidario de la Birle Cup 2025, en el que marcas y asociaciones de Cantabria se unieron para llegar a más gente.",
+  "Script, direction and edit":
+    "Guion, realización y montaje",
+  "Three solidarity videos":
+    "Tres vídeos solidarios",
+  "The project":
+    "El proyecto",
+  "The Birle Cup is a project by Postureo Cántabro, the social media account that follows everything happening in Cantabria. In 2025 it had a solidarity section: brands sponsored associations during the event, so that their work could reach more people. I made a video for three of them.":
+    "La Birle Cup es un proyecto de Postureo Cántabro, la cuenta de redes sociales que sigue toda la actualidad de Cantabria. En 2025 tuvo un apartado solidario: marcas que patrocinaban a asociaciones durante el evento para que su trabajo llegara a más gente. Hice un vídeo para tres de ellas.",
+  "This page is also a way to spread the word: below each film you will find the association’s website and Instagram.":
+    "Esta página también sirve para darlas a conocer: junto a cada vídeo encontrarás la web y el Instagram de la asociación.",
+  "A non-profit founded in 1990 to improve the quality of life and defend the rights of people with mental health problems and their families in Cantabria.":
+    "Asociación sin ánimo de lucro fundada en 1990 para mejorar la calidad de vida y defender los derechos de las personas con problemas de salud mental y sus familias en Cantabria.",
+  "Website":
+    "Web",
+  "Solidarity video · Birle Cup 2025":
+    "Vídeo solidario · Birle Cup 2025",
+  "A dog shelter in Santander that, with the help of members, sponsors, volunteers and donors, gives shelter and a decent life to nearly 300 dogs.":
+    "Refugio canino de Santander que, con la ayuda de socios, padrinos, voluntarios y donantes, da cobijo y una vida digna a casi 300 perros.",
+  "An association of families of children with rare and undiagnosed diseases in Cantabria, founded in 2022.":
+    "Asociación de familias de niños con enfermedades raras y sin diagnóstico en Cantabria, nacida en 2022.",
+  "Script, direction and edit: Iyán Rojo":
+    "Guion, realización y montaje: Iyán Rojo",
+  "Birle Cup · Solidarity videos":
+    "Birle Cup · Vídeos solidarios",
+  "Videos for the solidarity side of the Birle Cup, where brands sponsored associations from Cantabria to help them reach more people.":
+    "Vídeos para el apartado solidario de la Birle Cup, en el que marcas patrocinaban a asociaciones de Cantabria para que llegaran a más gente.",
+  "Script, direction and edit.":
+    "Guion, realización y montaje.",
+  "Three films: ASCASAM (mental health), ASPROAN (animal shelter) and Apapachando (children with rare diseases).":
+    "Tres piezas: ASCASAM (salud mental), ASPROAN (protectora de animales) y Apapachando (niños con enfermedades raras).",
+
   // ARBÓREA (private draft)
   "My tree":
     "Mi árbol",
