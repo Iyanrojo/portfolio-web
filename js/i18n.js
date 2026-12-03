@@ -188,6 +188,10 @@ var ES = {
     "Las fotografías de esta serie están disponibles como copias impresas. Escríbeme y te enviaré los tamaños, papeles y precios disponibles.",
 
   // Regards
+  "35 mm photographs":
+    "Fotografías en 35 mm",
+  "Ahmed is Moroccan. He lives with schizophrenia and travelled across Europe until he found his place in Barcelona.":
+    "Ahmed es marroquí. Convive con la esquizofrenia y recorrió toda Europa hasta encontrar su sitio en Barcelona.",
   "Video portrait and APS photographs":
     "Videorretrato y fotografías en película APS",
   "Sasha Asensio, street photographer of the Raval. Born in Brazil to Asturian parents, he started photographing at seventeen in São Paulo and settled in the Raval, drawn by the most multicultural neighbourhood in Spain. His portraits look at the people the city tends not to see, with dignity and tenderness.":
