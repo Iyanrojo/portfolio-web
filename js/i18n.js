@@ -242,6 +242,10 @@ var ES = {
     "Un festival de cortos experimentales de un minuto hechos durante el confinamiento. Unos 300 cortos, un jurado con Pucho (Vetusta Morla), Mauro Herce y Carolina Astudillo, y premios con Filmin.",
 
   // Work index (grid)
+  "EUROsociAL+ · European Union · 2022":
+    "EUROsociAL+ · Unión Europea · 2022",
+  "Asociación Nueva Vida · 2023–present":
+    "Asociación Nueva Vida · 2023–actualidad",
   "Documentary · 2023–present":
     "Documental · 2023–actualidad",
   "Filter":
