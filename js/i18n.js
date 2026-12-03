@@ -188,6 +188,10 @@ var ES = {
     "Las fotografías de esta serie están disponibles como copias impresas. Escríbeme y te enviaré los tamaños, papeles y precios disponibles.",
 
   // Regards
+  "Video portrait and APS photographs":
+    "Videorretrato y fotografías en película APS",
+  "Sasha Asensio, street photographer of the Raval. Born in Brazil to Asturian parents, he started photographing at seventeen in São Paulo and settled in the Raval, drawn by the most multicultural neighbourhood in Spain. His portraits look at the people the city tends not to see, with dignity and tenderness.":
+    "Sasha Asensio, fotógrafo callejero del Raval. Brasileño, hijo de asturianos, empezó a fotografiar a los diecisiete años en São Paulo y se instaló en el Raval, atraído por el barrio más multicultural de España. Sus retratos miran con dignidad y ternura a la gente que la ciudad no suele ver.",
   "Video portraits · Barcelona · 2020":
     "Videorretratos · Barcelona · 2020",
   "In 2020 I approached people around me in Barcelona and offered them a platform to say what they felt. People from culture and from the street, the different realities of the city, each with a moment to give their view of the contemporary world.":

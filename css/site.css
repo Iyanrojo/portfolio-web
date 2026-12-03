@@ -1033,3 +1033,15 @@ footer .wrap{flex-wrap:wrap;gap:12px 24px}
 .rg-video{grid-column:span 2;grid-row:span 2;cursor:pointer!important}
 .rg-cap{margin:12px 0 0;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
 @media (max-width:700px){.rg-grid{grid-template-columns:1fr 1fr}.rg-video{grid-column:span 2;grid-row:auto}}
+
+.rg-bio{max-width:62ch;margin:0 0 20px}
+.rg-bio p{font-size:16px;line-height:1.7;color:var(--ink-2);margin:0 0 12px}
+.rg-links{display:flex;gap:22px;flex-wrap:wrap;letter-spacing:.1em;text-transform:uppercase}
+.rg-links a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:2px}
+.rg-links a:hover{border-color:var(--ink)}
+/* film frames at their own proportions (keeps the APS borders), in rows of equal height */
+.rg-free{display:flex;flex-wrap:wrap;gap:clamp(6px,.8vw,12px);align-items:flex-start}
+.rg-free .rg-f{margin:0;flex:0 0 auto;height:clamp(220px,26vw,380px);aspect-ratio:auto!important;background:#000;cursor:default;width:auto}
+.rg-free .rg-f img{height:100%;width:auto;display:block;object-fit:contain}
+.rg-free .rg-video{cursor:pointer}
+@media (max-width:700px){.rg-free .rg-f{height:auto;width:calc(50% - 4px)}.rg-free .rg-f img{width:100%;height:auto}.rg-free .rg-wide{width:100%}}
