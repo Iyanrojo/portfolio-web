@@ -881,3 +881,27 @@ body.arborea-page{--bg:#1c261d;--ink:#efe9dc;--ink-2:#ddd6c6;--ink-3:#c9c2b1;--m
 .wk-s{display:block;margin-top:5px;color:var(--ink-3)}
 @media (max-width:1000px){.wk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.wk-grid{grid-template-columns:1fr}.wk-bar{align-items:flex-start;flex-direction:column}}
+
+/* FCCE (festival) page */
+.fc-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,80px);align-items:center;max-width:1240px;margin:26px auto clamp(60px,8vw,110px)}
+.fc-poster{margin:0}
+.fc-poster img{display:block;width:100%;height:auto;box-shadow:0 30px 60px -34px rgba(0,0,0,.45)}
+.fc-title{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(40px,4.6vw,72px);line-height:1;margin:10px 0 18px}
+.fc-hero-txt .case-lede{max-width:46ch}
+.fc-figs{display:flex;gap:clamp(20px,3vw,44px);margin-top:28px;padding-top:20px;border-top:1px solid var(--rule)}
+.fc-figs div{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.fc-figs b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(36px,3.6vw,52px);line-height:1;color:#c8302a;letter-spacing:0;margin-bottom:6px}
+.fc-row{display:grid;grid-template-columns:minmax(160px,1fr) minmax(0,2.4fr);gap:clamp(20px,4vw,60px);max-width:1100px;margin:0 auto clamp(48px,6vw,84px)}
+.fc-h{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:6px 0 0;color:#c8302a}
+.fc-col p{font-size:17px;line-height:1.7;margin:0 0 14px;color:var(--ink-2)}
+.fc-lead{font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.3vw,30px)!important;line-height:1.3!important;color:var(--ink)!important}
+.fc-jury{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.fc-jury div{border-top:1px solid var(--rule);padding-top:14px}
+.fc-name{display:block;font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.2vw,30px);line-height:1.1;margin-bottom:8px}
+.fc-jury .small{display:block;color:var(--ink-3);line-height:1.5}
+.fc-stills{max-width:1400px;margin:0 auto 18px}
+.fc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,.8vw,12px)}
+.fc-grid .ph{cursor:default;background:#000}
+.fc-cap{margin:12px 0 0;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;text-align:center}
+.fc-links{display:flex;justify-content:center;margin:36px 0 8px}
+@media (max-width:860px){.fc-hero,.fc-row{grid-template-columns:1fr}.fc-jury{grid-template-columns:1fr}.fc-grid{grid-template-columns:1fr 1fr}}

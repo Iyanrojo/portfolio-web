@@ -187,6 +187,48 @@ var ES = {
   "Photographs from this series are available as prints. Write to me and I will send you the sizes, paper and prices available.":
     "Las fotografías de esta serie están disponibles como copias impresas. Escríbeme y te enviaré los tamaños, papeles y precios disponibles.",
 
+  // FCCE festival
+  "Film festival · Pescaíto Films · 2020":
+    "Festival de cine · Pescaíto Films · 2020",
+  "A festival of one-minute experimental films, made at home during the 2020 lockdown. I came up with it and ran it from start to finish.":
+    "Un festival de cortos experimentales de un minuto, hechos en casa durante el confinamiento de 2020. Lo ideé y lo dirigí de principio a fin.",
+  "films received":
+    "cortos recibidos",
+  "maximum length":
+    "de duración máxima",
+  "entry fee":
+    "de inscripción",
+  "The festival":
+    "El festival",
+  "While everyone was shut in, cinema kept being made.":
+    "Mientras todos estábamos encerrados, el cine siguió haciéndose.",
+  "During the lockdown of spring 2020 I launched the Festival Confinado de Cinema Experimental (FCCE) with Pescaíto Films: an open call for filmmakers anywhere in the world to send an experimental piece of no more than one minute, made in confinement. Free theme, free entry.":
+    "Durante el confinamiento de la primavera de 2020 puse en marcha con Pescaíto Films el Festival Confinado de Cinema Experimental (FCCE): una convocatoria abierta a cineastas de cualquier parte del mundo para enviar una pieza experimental de un minuto como máximo, rodada en confinamiento. Tema libre e inscripción gratuita.",
+  "Around 300 films arrived. Love stories shot through a window, drawings, glitches, rooms turned into sets. The finalists were published by Cultura Inquieta, and the prizes were run together with the streaming platform Filmin.":
+    "Llegaron unos 300 cortos. Historias de amor, dibujos, glitches, habitaciones convertidas en platós. Cultura Inquieta publicó los finalistas y los premios se hicieron con la plataforma Filmin.",
+  "The jury":
+    "El jurado",
+  "Singer of Vetusta Morla":
+    "Cantante de Vetusta Morla",
+  "Director of photography, Goya for Best Cinematography for <em>O que arde</em>":
+    "Director de fotografía, Goya a la mejor dirección de fotografía por <em>O que arde</em>",
+  "Documentary filmmaker, internationally awarded for her documentary self-fictions":
+    "Documentalista premiada internacionalmente por sus autoficciones documentales",
+  "Prizes":
+    "Premios",
+  "Three awards, the Pescaíto de Oro, de Plata and de Bronce, with Filmin. The ten finalists were brought together in a ten-minute collective film.":
+    "Tres galardones, el Pescaíto de Oro, de Plata y de Bronce, con Filmin. Los diez finalistas se reunieron en una película colectiva de diez minutos.",
+  "Frames from films in competition":
+    "Fotogramas de cortos a concurso",
+  "The finalists on Cultura Inquieta ↗":
+    "Los finalistas en Cultura Inquieta ↗",
+  "Idea and direction of the festival: Iyán Rojo · Pescaíto Films":
+    "Idea y dirección del festival: Iyán Rojo · Pescaíto Films",
+  "2020 · Film festival · Idea &amp; direction":
+    "2020 · Festival de cine · Idea y dirección",
+  "A festival of one-minute experimental films made during the lockdown. Around 300 entries, a jury with Pucho (Vetusta Morla), Mauro Herce and Carolina Astudillo, and prizes with Filmin.":
+    "Un festival de cortos experimentales de un minuto hechos durante el confinamiento. Unos 300 cortos, un jurado con Pucho (Vetusta Morla), Mauro Herce y Carolina Astudillo, y premios con Filmin.",
+
   // Work index (grid)
   "Filter":
     "Filtrar",
