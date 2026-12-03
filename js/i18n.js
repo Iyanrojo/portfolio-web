@@ -188,6 +188,10 @@ var ES = {
     "Las fotografías de esta serie están disponibles como copias impresas. Escríbeme y te enviaré los tamaños, papeles y precios disponibles.",
 
   // Birle Cup (v2) + Álabe
+  "With <b>Benzi</b>, Cantabrian luggage brand":
+    "Con <b>Benzi</b>, marca cántabra de maletas",
+  "With <b>Leche El Buen Pastor</b>":
+    "Con <b>Leche El Buen Pastor</b>",
   "Three associations, three brands, three stories.":
     "Tres asociaciones, tres marcas, tres historias.",
   "This page is also a way to spread the word: next to each film you will find the association’s website and Instagram.":
