@@ -976,20 +976,22 @@ html.rv .reveal.in{opacity:1;transform:none}
    Title and year appear under each frame on hover (always shown on touch screens). */
 .collage{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(14px,2vw,30px);row-gap:clamp(18px,3vw,46px);align-items:start;margin-top:10px}
 .collage .piece{grid-column:auto;margin:0}
-.collage .piece:nth-child(1){grid-column:1/7}
-.collage .piece:nth-child(2){grid-column:8/12;margin-top:clamp(40px,7vw,110px)}
-.collage .piece:nth-child(3){grid-column:2/6;margin-top:0}
-.collage .piece:nth-child(4){grid-column:7/13;margin-top:clamp(10px,3vw,50px)}
-.collage .piece:nth-child(5){grid-column:1/5;margin-top:clamp(20px,3vw,40px)}
-.collage .piece:nth-child(6){grid-column:6/9;margin-top:clamp(50px,8vw,120px)}
-.collage .piece:nth-child(7){grid-column:9/13;margin-top:0}
-.collage .piece:nth-child(8){grid-column:2/7;margin-top:clamp(20px,3vw,40px)}
-.collage .piece:nth-child(9){grid-column:8/12;margin-top:clamp(40px,6vw,90px)}
-.collage .piece:nth-child(10){grid-column:1/5;margin-top:clamp(10px,2vw,30px)}
-.collage .piece:nth-child(11){grid-column:6/10;margin-top:clamp(40px,6vw,90px)}
-.collage .piece:nth-child(12){grid-column:10/13;margin-top:0}
+.collage .piece:nth-child(1){grid-column:1/6;margin-top:0}
+.collage .piece:nth-child(2){grid-column:8/13;margin-top:clamp(60px,9vw,140px)}
+.collage .piece:nth-child(3){grid-column:2/7;margin-top:0}
+.collage .piece:nth-child(4){grid-column:7/12;margin-top:clamp(30px,5vw,80px)}
+.collage .piece:nth-child(5){grid-column:1/6;margin-top:clamp(20px,3vw,40px)}
+.collage .piece:nth-child(6){grid-column:8/13;margin-top:clamp(70px,10vw,150px)}
+.collage .piece:nth-child(7){grid-column:2/7;margin-top:0}
+.collage .piece:nth-child(8){grid-column:8/13;margin-top:clamp(50px,7vw,110px)}
+.collage .piece:nth-child(9){grid-column:1/6;margin-top:0}
+.collage .piece:nth-child(10){grid-column:8/13;margin-top:clamp(30px,5vw,80px)}
+.collage .piece:nth-child(11){grid-column:2/7;margin-top:clamp(10px,2vw,30px)}
+.collage .piece:nth-child(12){grid-column:7/12;margin-top:clamp(70px,10vw,150px)}
+.collage .piece:nth-child(n+13){grid-column:span 5}
 .collage .piece .ph{cursor:pointer}
-.collage .piece .ph.has-img{aspect-ratio:16/9}
+.collage .piece .ph,.collage .piece .ph.has-img{aspect-ratio:3/2;overflow:hidden}
+.collage .piece .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .collage .piece-txt{margin-top:8px;opacity:0;transform:translateY(-4px);transition:opacity .4s ease,transform .4s ease}
 .collage .piece:hover .piece-txt,.collage .piece:focus-within .piece-txt{opacity:1;transform:none}
 .collage .piece-txt .caption{font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.2}
@@ -1002,8 +1004,6 @@ html.rv .reveal.in{opacity:1;transform:none}
   .collage{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:26px;column-gap:10px}
   .collage .piece:nth-child(n){grid-column:1/6;margin-top:0}
   .collage .piece:nth-child(even){grid-column:2/7}
-  .collage .piece:nth-child(3n){grid-column:1/5}
-  .collage .piece:nth-child(5){grid-column:3/7}
 }
 
 /* Compact header (smaller, quieter, like a credit line) */
