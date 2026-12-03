@@ -971,3 +971,42 @@ html.rv .reveal.in{opacity:1;transform:none}
 .fc-fin{list-style:none;margin:0;padding:0;columns:2;column-gap:30px}
 .fc-fin li{font-size:15px;line-height:1.6;color:var(--ink-2);break-inside:avoid;padding:3px 0}
 @media (max-width:600px){.fc-prizes li{grid-template-columns:1fr;gap:2px}.fc-fin{columns:1}}
+
+/* Films as a loose collage (after nuriagascon.com): frames of different sizes, offset on a 12-column grid.
+   Title and year appear under each frame on hover (always shown on touch screens). */
+.collage{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(14px,2vw,30px);row-gap:clamp(18px,3vw,46px);align-items:start;margin-top:10px}
+.collage .piece{grid-column:auto;margin:0}
+.collage .piece:nth-child(1){grid-column:1/7}
+.collage .piece:nth-child(2){grid-column:8/12;margin-top:clamp(40px,7vw,110px)}
+.collage .piece:nth-child(3){grid-column:2/6;margin-top:clamp(-10px,-1vw,0px)}
+.collage .piece:nth-child(4){grid-column:7/13;margin-top:clamp(10px,3vw,50px)}
+.collage .piece:nth-child(5){grid-column:1/5;margin-top:clamp(20px,3vw,40px)}
+.collage .piece:nth-child(6){grid-column:6/9;margin-top:clamp(50px,8vw,120px)}
+.collage .piece:nth-child(7){grid-column:9/13;margin-top:0}
+.collage .piece .ph{cursor:pointer}
+.collage .piece .ph.has-img{aspect-ratio:16/9}
+.collage .piece-txt{margin-top:8px;opacity:0;transform:translateY(-4px);transition:opacity .4s ease,transform .4s ease}
+.collage .piece:hover .piece-txt,.collage .piece:focus-within .piece-txt{opacity:1;transform:none}
+.collage .piece-txt .caption{font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.2}
+.collage .piece-txt .meta{font-size:10.5px;margin-top:2px}
+.collage .piece-txt p,.collage .piece-txt .more,.collage .piece-txt .link-row{display:none}
+.collage .play{opacity:0;transition:opacity .35s ease}
+.collage .piece:hover .play{opacity:1}
+@media (hover:none){.collage .piece-txt{opacity:1;transform:none}.collage .play{opacity:.85}}
+@media (max-width:700px){
+  .collage{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:26px;column-gap:10px}
+  .collage .piece:nth-child(n){grid-column:1/6;margin-top:0}
+  .collage .piece:nth-child(even){grid-column:2/7}
+  .collage .piece:nth-child(3n){grid-column:1/5}
+  .collage .piece:nth-child(5){grid-column:3/7}
+}
+
+/* Compact header (smaller, quieter, like a credit line) */
+header{padding:clamp(14px,1.8vw,22px) 0 clamp(16px,2vw,26px)}
+.name span{font-size:clamp(15px,1.3vw,17px);letter-spacing:.1em}
+nav a{font-size:11.5px;letter-spacing:.08em}
+@media (max-width:600px){
+  header .wrap{gap:12px}
+  nav ul{gap:8px 16px}
+  nav a{font-size:11px}
+}
