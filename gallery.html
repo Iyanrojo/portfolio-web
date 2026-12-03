@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Hanken+Grotesk:wght@500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=8a73a27e">
+<link rel="stylesheet" href="css/site.css?v=96c7db8c">
 <script>(function(){try{var t=localStorage.getItem("site-theme")}catch(e){}if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t==="dark")document.documentElement.setAttribute("data-theme","dark")})();</script>
 <script src="js/stats.js?v=03ef04e0"></script>
 <script src="js/newsletter.js?v=94e73c86" defer></script>
@@ -54,30 +54,26 @@
   <!-- GALLERY: every photo lives in photos/ as 01.jpg, 02.jpg … Add or remove <button class="ph"> lines to match.
        The first ten are also the ones in the slideshow on the home page. -->
   <div class="wrap">
-    <div class="photo-layout">
-      <aside class="photo-side">
-        <div class="side-block">
-          <div class="side-label small">Projects</div>
-          <ul class="proj-list">
-            <li><a href="dos-amigos.html" data-cover="photos/2a-cover.jpg"><span class="proj-name">2 Amigos</span></a></li>
-            <li><a href="tierra-de-nadie.html" data-cover="photos/tdn-cover.jpg"><span class="proj-name">Tierra de Nadie</span></a></li>
-            <li><a href="calima.html" data-cover="photos/cal-cover.jpg"><span class="proj-name">Calima</span></a></li>
-            <li><a href="arborea.html" data-cover="photos/arb-cartel.jpg"><span class="proj-name">ARBÓREA</span></a></li>
-          </ul>
-        </div>
-        <div class="side-block side-prints">
-          <div class="side-label small">Prints</div>
-          <ul class="proj-list">
-            <li><a href="prints.html"><span class="proj-name">Author’s prints</span><span class="proj-arrow"> →</span></a></li>
-          </ul>
-        </div>
-      </aside>
+    <div class="ph-bar"><button type="button" class="pj-toggle" id="pj-toggle" aria-expanded="false" aria-controls="pj-panel"><span>Projects</span> <i aria-hidden="true">+</i></button></div>
+    <div class="pj-panel" id="pj-panel" hidden>
+      <div class="pj-grid">
+        <a class="pj" href="dos-amigos.html"><span class="pj-img"><img src="photos/2a-cover.jpg" alt="" loading="lazy"></span><span class="pj-t">2 Amigos</span></a>
+        <a class="pj" href="tierra-de-nadie.html"><span class="pj-img"><img src="photos/tdn-cover.jpg" alt="" loading="lazy"></span><span class="pj-t">Tierra de Nadie</span></a>
+        <a class="pj" href="calima.html"><span class="pj-img"><img src="photos/cal-cover.jpg" alt="" loading="lazy"></span><span class="pj-t">Calima</span></a>
+        <a class="pj" href="arborea.html"><span class="pj-img"><img src="photos/arb-cartel.jpg" alt="" loading="lazy"></span><span class="pj-t">ARBÓREA</span></a>
+      </div>
+    </div>
+    <div class="photo-layout photo-full">
       <div class="photo-main">
     <div class="masonry gallery">
     </div>
     <div class="to-gallery more-wrap"><button type="button" class="archive-btn" id="archive-btn">+ Photos</button></div>
       </div>
     </div>
+    <script>
+    (function(){var b=document.getElementById('pj-toggle'),p=document.getElementById('pj-panel');if(!b||!p)return;
+      b.addEventListener('click',function(){var o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o));b.classList.toggle('open',o);});})();
+    </script>
     <section id="prints" class="prints">
       <h2 class="case-h">Interested in a print?</h2>
       <p>A selection of the photographs in this gallery is available as signed, numbered fine art prints. <a class="u" href="prints.html">See the fine art prints →</a></p>
