@@ -27,11 +27,11 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&amp;family=Hanken+Grotesk:wght@500;600&amp;family=Cormorant+Garamond:ital,wght@1,400;1,500&amp;display=swap" rel="stylesheet"/>
-<link href="../css/site.css?v=a408e7a1" rel="stylesheet"/>
+<link href="../css/site.css?v=2a8ae058" rel="stylesheet"/>
 <script>(function(){try{var t=localStorage.getItem("site-theme")}catch(e){}if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t==="dark")document.documentElement.setAttribute("data-theme","dark")})();</script>
 <script src="../js/stats.js?v=03ef04e0"></script>
 <script>window.ROOT='../';</script></head>
-<body class="photo-page gallery-page">
+<body class="pp-page sc-page">
 <header id="top">
 <div class="wrap">
 <a class="name" href="index.html"><span>Iyán Rojo</span></a>
@@ -45,170 +45,34 @@
 </nav>
 </div>
 </header>
-<main>
+<main class="sc-main">
 <h1 class="sr-only">Fotografía analógica de Iyán Rojo</h1>
-<!-- GALLERY: every photo lives in photos/ as 01.jpg, 02.jpg … Add or remove <button class="ph"> lines to match.
-       The first ten are also the ones in the slideshow on the home page. -->
-<div class="wrap">
-<div class="pj-panel" id="pj-panel">
-<div class="pj-grid">
-<a class="pj" href="dos-amigos.html"><span class="pj-img"><img alt="" height="1302" loading="lazy" src="../photos/2a-cover.jpg" width="1062"/></span><span class="pj-t">2 Amigos</span></a>
-<a class="pj" href="tierra-de-nadie.html"><span class="pj-img"><img alt="" height="2020" loading="lazy" src="../photos/tdn-cover.jpg" width="1401"/></span><span class="pj-t">Tierra de Nadie</span></a>
-<a class="pj" href="calima.html"><span class="pj-img"><img alt="" height="1311" loading="lazy" src="../photos/cal-cover.jpg" width="1945"/></span><span class="pj-t">Calima</span></a>
-<a class="pj" href="arborea.html"><span class="pj-img"><img alt="" height="959" loading="lazy" src="../photos/arb-cartel.jpg" width="767"/></span><span class="pj-t">ARBÓREA</span></a>
+<!-- PHOTOGRAPHY: one image per project, scattered. Built by tools/photo_projects.py. -->
+<div class="scatter">
+<a class="sc sc-1" href="calima.html"><img alt="" height="1311" src="../photos/cal-cover.jpg" width="1945"/><span class="sr-only sc-t">Calima</span></a>
+<a class="sc sc-2" href="tierra-de-nadie.html"><img alt="" height="2020" src="../photos/tdn-cover.jpg" width="1401"/><span class="sr-only sc-t">Tierra de nadie</span></a>
+<a class="sc sc-3" href="arborea.html"><img alt="" height="924" src="../photos/50.jpg" width="924"/><span class="sr-only sc-t">ARBÓREA</span></a>
+<a class="sc sc-4" href="dos-amigos.html"><img alt="" height="1302" loading="lazy" src="../photos/2a-cover.jpg" width="1062"/><span class="sr-only sc-t">2 amigos</span></a>
+<a class="sc sc-5" href="street-photography.html"><img alt="" height="944" loading="lazy" src="../photos/54.jpg" width="1210"/><span class="sr-only sc-t">Street Photography</span></a>
+<a class="sc sc-6" href="portraits.html"><img alt="" height="1354" loading="lazy" src="../photos/08.jpg" width="1166"/><span class="sr-only sc-t">Retratos</span></a>
 </div>
-</div>
-<div class="photo-layout photo-full">
-<div class="photo-main">
-<div class="masonry gallery">
-</div>
-<div class="to-gallery more-wrap"><button class="archive-btn" id="archive-btn" type="button">+ Fotos</button></div>
-</div>
-</div>
-<section class="prints" id="prints">
-<h2 class="case-h">¿Te interesa una copia?</h2>
-<p>Una selección de las fotografías de esta galería está disponible en copia fine art, firmada y numerada. <a class="u" href="prints.html">Ver las copias fine art →</a></p>
-</section>
-<div class="to-gallery"><a class="more" href="index.html">← Volver al inicio</a></div>
-</div>
+<span aria-hidden="true" class="sc-tip"></span>
+<p class="sc-prints small"><a href="prints.html">Copias fine art →</a></p>
 </main>
 <footer>
 <div class="wrap small"><span>© 2026 Iyán Rojo Greciet · Fotógrafo y realizador audiovisual · Cantabria</span><span class="foot-links"><a class="lang" href="../gallery.html" hreflang="en" id="lang" lang="en" title="View in English"><b>ES</b> / EN</a><a class="foot-ig" href="https://www.instagram.com/iyanrojo_/" rel="noopener" target="_blank">Instagram</a></span><a href="#top" style="text-decoration:none">Volver arriba ↑</a></div>
 </footer>
-<div aria-label="Enlarged photo" aria-modal="true" class="lb" id="lb" role="dialog">
-<button id="lb-close" type="button">Cerrar</button>
-<img alt="" id="lb-img"/>
-<div class="lb-foot"><span class="lb-ref small" id="lb-count"></span><span class="lb-actions"><button class="share-btn" id="lb-share" type="button"><svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="15"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"></path><path d="M5 12v7.5h14V12"></path></svg><span>Compartir</span></button><a class="lb-cta" href="prints.html" id="lb-cta">¿Quieres esta fotografía?</a></span></div>
-</div>
-<script src="../js/shop.js?v=f4ed8d9b"></script>
-<script src="../js/share.js?v=90b21d1d"></script>
-<script src="../js/photos.js?v=e2c8ebaa"></script>
-<script>
-// Build the mosaic from the photo list. Each frame gets its final proportions up front,
-// so the layout never jumps while images load; each photo then fades in.
-(function(){
-  var box=document.querySelector('.masonry.gallery'), items=[];
-  var SEL=window.SELECTION||[];
-  // A different order on every visit: the selection is shuffled among itself, and so is the rest of the archive.
-  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
-  var ALL=(window.PHOTOS||[]).filter(function(p){ return !p.p; }), inSel=function(p){ return !SEL.length || SEL.indexOf(p.f.replace('.jpg',''))>-1; };
-  var ORDER=shuffle(ALL.filter(inSel)).concat(shuffle(ALL.filter(function(p){ return !inSel(p); })));
-  ORDER.forEach(function(p, n){
-    var b=document.createElement('button'); b.type='button'; b.className='ph';
-    if(SEL.length && SEL.indexOf(p.f.replace('.jpg',''))<0) b.setAttribute('data-extra','1');
-    b.style.aspectRatio=p.w+' / '+p.h;
-    var img=document.createElement('img'); img.alt=(document.documentElement.lang==='es'?'Fotografía analógica de Iyán Rojo, ref. IR-':'Analogue photograph by Iyán Rojo, ref. IR-')+p.f.replace('.jpg',''); img.decoding='async';
-    if(n>8) img.loading='lazy';
-    img.style.transitionDelay=Math.min(n,8)*80+'ms';
-    img.onload=function(){ b.classList.add('has-img'); };
-    img.src=(window.ROOT||'')+'photos/'+p.f; b.appendChild(img);
-    var es=document.documentElement.lang==='es', place=es?p.l:(p.le||p.l);
-    if(place) img.alt=img.alt+(es?' · ':', ')+place+(p.y?', '+p.y:'');
-    b.setAttribute('data-i', n);
-    items.push({el:b, r:p.h/p.w});
-  });
-  // Masonry by columns: each photo goes to the shortest column, so the list order is the reading order.
-  var cols=0, extraTotal=items.filter(function(it){ return it.el.hasAttribute('data-extra'); }).length, shown=0, C=[], H=[];
-  function place(it){ var c=H.indexOf(Math.min.apply(null,H)); C[c].appendChild(it.el); H[c]+=it.r+0.06; }
-  function layout(force){
-    var w=box.clientWidth, gap=document.body.classList.contains('photo-page')?16:24, n=window.innerWidth<=760?1:Math.max(1,Math.min(3,Math.floor((w+gap)/(340+gap))));
-    if(n===cols && !force) return; cols=n; box.innerHTML=''; C=[]; H=[];
-    for(var i=0;i<n;i++){ var d=document.createElement('div'); d.className='gcol'; box.appendChild(d); C.push(d); H.push(0); }
-    var e=0;
-    items.forEach(function(it){ if(it.el.hasAttribute('data-extra')){ if(e>=shown) return; e++; } it.el.classList.remove('reveal'); place(it); });
-    box.classList.toggle('closed', shown<extraTotal);
-  }
-  layout(); window.addEventListener('resize',function(){ layout(); });
-  // A selection first; each click on "+ Photos" adds ten more underneath with a fade. Nothing already on screen moves.
-  var ab=document.getElementById('archive-btn'), es=document.documentElement.lang==='es';
-  function label(){ ab.parentNode.style.display = shown>=extraTotal ? 'none' : ''; ab.textContent = es ? '+ Fotos' : '+ Photos'; }
-  label();
-  window.showMore=function(all){
-    var extras=items.filter(function(it){ return it.el.hasAttribute('data-extra'); });
-    var to=all?extraTotal:Math.min(extraTotal,shown+10), k=0;
-    // Start the new rows level with the bottom of the longest column, so they sit below everything already shown.
-    var top=Math.max.apply(null,H); for(var i=0;i<H.length;i++) H[i]=top;
-    extras.slice(shown,to).forEach(function(it){ it.el.classList.remove('reveal'); it.el.style.animationDelay=(k++)*90+'ms'; it.el.classList.add('reveal'); place(it); });
-    shown=to; box.classList.toggle('closed', shown<extraTotal); label();
-    if(window.irTrack) irTrack('gallery_more', { shown: shown });
-  };
-  ab.addEventListener('click',function(){ showMore(false); });
-})();
-var lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCount = document.getElementById('lb-count'), cur = 0;
-function list(){ return [].slice.call(document.querySelectorAll('.gallery .ph.has-img')).sort(function(a,b){ return a.getAttribute('data-i')-b.getAttribute('data-i'); }).map(function(b){ return b.querySelector('img'); }); }
-function openAt(n){ var L = list(); if (!L.length) return; cur = (n + L.length) % L.length;
-  var src = L[cur].src, wasOpen = lb.classList.contains('open');
-  window.currentPhoto = 'IR-' + ((L[cur].getAttribute('src').match(/(\d+)\.jpg/) || [,''])[1]);
-  var meta = (window.PHOTOS||[]).filter(function(p){ return L[cur].getAttribute('src').indexOf(p.f) > -1; })[0] || {};
-  var place = document.documentElement.lang === 'es' ? meta.l : (meta.le || meta.l);
-  var ref = window.currentPhoto.replace('IR-',''), cta = document.getElementById('lb-cta'), ex = ((window.SHOP||{}).exclude||[]);
-  cta.style.display = ex.indexOf(ref) > -1 ? 'none' : '';
-  cta.href = 'prints.html#' + window.currentPhoto; cta.onclick = function(){ if (window.irTrack) irTrack('print_interest', { photo: window.currentPhoto, source: 'galeria' }); };
-  if (window.irTrack) irTrack('photo_view', { photo: window.currentPhoto, place: place || '', source: 'galeria' });
-  window.currentMeta = {img: L[cur].getAttribute('src'), line: place ? place + (meta.y ? ', ' + meta.y : '') : (meta.y || '')};
-  lbCount.textContent = (place ? place + (meta.y ? ', ' + meta.y : '') + ' · ' : (meta.y ? meta.y + ' · ' : '')) + 'Ref. ' + window.currentPhoto;
-  if (!wasOpen) { lbImg.src = src; lb.classList.add('open'); return; }
-  lbImg.classList.add('swap');
-  setTimeout(function(){ lbImg.onload = function(){ lbImg.classList.remove('swap'); }; lbImg.src = src;
-    if (lbImg.complete) lbImg.classList.remove('swap'); }, 220); }
-// One listener for the whole gallery, so photos added later with "+ Photos" open too.
-document.querySelector('.masonry.gallery').addEventListener('click', function (e) {
-  var b = e.target.closest('.ph'); if (!b || !b.classList.contains('has-img')) return;
-  openAt(list().indexOf(b.querySelector('img'))); document.getElementById('lb-close').focus(); });
-function closeLb(){ lb.classList.remove('open'); setTimeout(function(){ if(!lb.classList.contains('open')) lbImg.removeAttribute('src'); }, 520); }
-document.getElementById('lb-close').addEventListener('click', closeLb);
-// Click the right half of the photo for the next one, the left half for the previous one.
-lbImg.addEventListener('click', function (e) {
-  e.stopPropagation();
-  var r = lbImg.getBoundingClientRect();
-  openAt(e.clientX - r.left > r.width / 2 ? cur + 1 : cur - 1);
-});
-lbImg.addEventListener('mousemove', function (e) {
-  var r = lbImg.getBoundingClientRect();
-  lbImg.style.cursor = e.clientX - r.left > r.width / 2 ? 'e-resize' : 'w-resize';
-});
-// Swipe on phones.
-var sx = null;
-lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, {passive:true});
-lb.addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) openAt(dx < 0 ? cur + 1 : cur - 1); sx = null; });
-lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
-document.getElementById('lb-share').addEventListener('click', function (e) {
-  e.stopPropagation(); var m = window.currentMeta || {};
-  SHARE.open(this, {img: m.img, ref: window.currentPhoto, line: m.line ? m.line + ' · Ref. ' + window.currentPhoto : 'Ref. ' + window.currentPhoto,
-    url: location.origin + location.pathname + '#' + window.currentPhoto});
-});
-// gallery.html#IR-05 opens that photo (shared links)
-(function(){ var h = decodeURIComponent(location.hash.replace('#','')); if (!/^IR-\d+$/.test(h)) return;
-  var _s=window.SELECTION||[]; if (_s.length && _s.indexOf(h.replace('IR-',''))<0 && window.showMore) showMore(true);
-  [].forEach.call(document.querySelectorAll('.gallery .ph img'), function(im){ if (('IR-' + ((im.getAttribute('src').match(/(\d+)\.jpg/) || [,''])[1])) === h) im.loading = 'eager'; });
-  var tries = 0; (function go(){ var L = list(), n = -1; L.forEach(function(im, i){ if (('IR-' + ((im.getAttribute('src').match(/(\d+)\.jpg/) || [,''])[1])) === h) n = i; });
-    if (n > -1) openAt(n); else if (tries++ < 40) setTimeout(go, 150); })(); })();
-document.addEventListener('keydown', function (e) {
-  if (!lb.classList.contains('open')) return;
-  if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowRight') openAt(cur+1); if (e.key === 'ArrowLeft') openAt(cur-1);
-});
-</script>
-<script>
-// Private drafts (class owner-only) only show in browsers marked as the owner (ir-owner, set by stats.html or ?yo).
-try { if (localStorage.getItem('ir-owner')) document.querySelectorAll('.owner-only').forEach(function(el){ el.hidden = false; }); } catch (e) {}
-</script>
-<div aria-hidden="true" class="proj-preview" id="proj-preview"><img alt=""/></div>
-<script>
-// Hovering a project name shows its cover floating next to the cursor (when the cover exists).
-(function(){
-  var pv=document.getElementById('proj-preview'), im=pv.querySelector('img');
-  document.querySelectorAll('.proj-list a').forEach(function(a){
-    var src=a.getAttribute('data-cover'), ok=false, probe=new Image();
-    probe.onload=function(){ ok=true; }; probe.src=src;
-    a.addEventListener('mouseenter',function(){ if(!ok) return; im.src=src; pv.classList.add('on'); });
-    a.addEventListener('mouseleave',function(){ pv.classList.remove('on'); });
-    a.addEventListener('mousemove',function(e){ pv.style.transform='translate('+(e.clientX+28)+'px,'+(e.clientY-90)+'px)'; });
-  });
-})();
-</script>
 <script src="../js/print.js?v=0396cd0e"></script>
 <script src="../js/player.js?v=e9ba9688"></script>
 <script src="../js/lang.js?v=3cbe3ab6"></script>
 <script src="../js/theme.js?v=0c2b6db9"></script>
+<script>
+(function(){var t=document.querySelector('.sc-tip');if(!t||!matchMedia('(hover:hover)').matches)return;
+document.querySelectorAll('.sc').forEach(function(a){
+  a.addEventListener('mouseenter',function(){t.textContent=a.querySelector('.sc-t').textContent;t.classList.add('on');});
+  a.addEventListener('mouseleave',function(){t.classList.remove('on');});
+  a.addEventListener('mousemove',function(e){t.style.transform='translate('+(e.clientX+14)+'px,'+(e.clientY+16)+'px)';});
+});})();
+</script>
 </body>
 </html>
