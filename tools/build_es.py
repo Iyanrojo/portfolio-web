@@ -55,9 +55,9 @@ SEO = {
    "ARBÓREA: cartografía visual de los árboles singulares de Santander, taller de fotografía colectiva de Campo Visible en el que participa Iyán Rojo.",
    "photos/50.jpg"),
  "films.html": ("Films and documentaries · Iyán Rojo, filmmaker",
-   "Documentaries, video portraits and personal films by Iyán Rojo, filmmaker based in Cantabria: TIERRA, Skateboard Diaries, LeFeu the music video AGUA for Leapoldo and book trailers for Carolina Sarmiento.",
+   "Documentaries, video portraits and short films by Iyán Rojo, filmmaker in Cantabria: TIERRA, Somos Voces, Regards, AGUA and the FCCE festival.",
    "Documentales y películas · Iyán Rojo, realizador audiovisual",
-   "Documentales, videorretratos y películas de Iyán Rojo, realizador audiovisual en Cantabria: TIERRA, Skateboard Diaries, LeFeu el videoclip AGUA para Leapoldo y book trailers para Carolina Sarmiento.",
+   "Documentales, videorretratos y cortos de Iyán Rojo, realizador en Cantabria: TIERRA, Somos Voces, Regards, AGUA y el festival FCCE.",
    "photos/art-03.jpg"),
  "tierra.html": ("TIERRA · Documentary (2019) · Iyán Rojo",
    "TIERRA: a documentary about don Adolfo, the schoolteacher murdered in Sahelices del Río during the Spanish Civil War. Directed and edited by Iyán Rojo.",
@@ -65,29 +65,29 @@ SEO = {
    "TIERRA: documental sobre don Adolfo, el maestro asesinado en Sahelices del Río durante la Guerra Civil. Dirección y montaje de Iyán Rojo.",
    "photos/tierra-05.jpg"),
  "work.html": ("Video production and campaigns in Cantabria · Iyán Rojo",
-   "Video production, filming and campaigns by Iyán Rojo in Cantabria for NGOs, international cooperation and brands: Nueva Vida, El Free Tour de la Trata, Calidad Rural, GIZ.",
+   "Video production and campaigns in Cantabria for NGOs, institutions and brands: Nueva Vida, Birle Cup, Calidad Rural, EUROsociAL+. See the projects.",
    "Producción de vídeo y campañas en Cantabria · Iyán Rojo",
-   "Producción y grabación de vídeo, campañas y documentales de Iyán Rojo en Cantabria para ONG, cooperación internacional y marcas: Nueva Vida, El Free Tour de la Trata, Calidad Rural, GIZ.",
+   "Producción de vídeo y campañas en Cantabria para ONG, instituciones y marcas: Nueva Vida, Birle Cup, Calidad Rural, EUROsociAL+. Mira los proyectos.",
    "photos/film-09.jpg"),
  "nueva-vida.html": ("Asociación Nueva Vida · Documentary and campaigns · Iyán Rojo",
    "Documentary filmmaker for Asociación Nueva Vida for more than three years: the stories of the people it supports, its programmes and campaigns such as El Free Tour de la Trata.",
    "Asociación Nueva Vida · Documental y campañas · Iyán Rojo",
    "Más de tres años como realizador documental de la Asociación Nueva Vida: las historias de las personas usuarias, sus programas y campañas como El Free Tour de la Trata.",
    "photos/film-09.jpg"),
- "birle-cup.html": ("Birle Cup · Solidarity videos · Iyán Rojo",
-   "Three solidarity films for the Birle Cup 2025 (Postureo Cántabro) for ASCASAM, ASPROAN and Apapachando, associations from Cantabria. Script, direction and edit.",
-   "Birle Cup · Vídeos solidarios · Iyán Rojo",
-   "Tres piezas solidarias para la Birle Cup 2025 (Postureo Cántabro) para ASCASAM, ASPROAN y Apapachando, asociaciones de Cantabria. Guion, realización y montaje.",
+ "birle-cup.html": ("Birle Cup 2025 · Solidarity videos in Cantabria · Iyán Rojo",
+   "Three solidarity films for the Birle Cup 2025 (Postureo Cántabro) for ASCASAM, ASPROAN and Apapachando. Script, direction and editing. Watch them.",
+   "Birle Cup 2025 · Vídeos solidarios en Cantabria · Iyán Rojo",
+   "Tres piezas solidarias para la Birle Cup 2025 (Postureo Cántabro): ASCASAM, ASPROAN y Apapachando. Guion, realización y montaje. Míralas aquí.",
    "photos/bc-card.jpg"),
- "fcce.html": ("Festival Confinado de Cinema Experimental · Iyán Rojo",
-   "The Festival Confinado de Cinema Experimental (2020): one-minute experimental films made during lockdown. Around 300 entries; jury: Pucho (Vetusta Morla), Mauro Herce and Carolina Astudillo.",
-   "Festival Confinado de Cinema Experimental · Iyán Rojo",
-   "Festival Confinado de Cinema Experimental (2020): cortos experimentales de un minuto hechos en el confinamiento. Unos 300 cortos; jurado: Pucho (Vetusta Morla), Mauro Herce y Carolina Astudillo.",
+ "fcce.html": ("Festival Confinado de Cinema Experimental 2020 · Iyán Rojo",
+   "A festival of one-minute experimental films made in the 2020 lockdown: ~300 entries, a jury with Pucho and Mauro Herce, prizes with Filmin.",
+   "Festival Confinado de Cinema Experimental 2020 · Iyán Rojo",
+   "Festival de cortos experimentales de un minuto hechos en el confinamiento de 2020: unos 300 cortos, jurado con Pucho y Mauro Herce, premios con Filmin.",
    "photos/fcce-cartel.jpg"),
- "somos-voces.html": ("Somos Voces · Short documentary, Barcelona 2020 · Iyán Rojo",
-   "Somos Voces (2020): a short documentary, a collective portrait of women in a concert of voices, shot on 16 mm and MiniDV. Director of photography: Iyán Rojo. Winner, The Close:Up Edinburgh Docufest 2022.",
-   "Somos Voces · Corto documental, Barcelona 2020 · Iyán Rojo",
-   "Somos Voces (2020): corto documental, retrato colectivo de mujeres en un concierto de voces, rodado en 16 mm y MiniDV. Dirección de fotografía: Iyán Rojo. Ganador The Close:Up Edinburgh Docufest 2022.",
+ "somos-voces.html": ("Somos Voces · Short documentary on 16 mm, 2020 · Iyán Rojo",
+   "Somos Voces: a collective portrait of women in a concert of voices, shot on 16 mm and MiniDV. Winner at Close:Up Edinburgh Docufest 2022. Watch it.",
+   "Somos Voces · Corto documental en 16 mm, 2020 · Iyán Rojo",
+   "Somos Voces: retrato colectivo de mujeres en un concierto de voces, rodado en 16 mm y MiniDV. Ganador en Close:Up Edinburgh Docufest 2022. Míralo.",
    "photos/sv-01.jpg"),
  "regards.html": ("Regards · Video portraits, Barcelona 2020 · Iyán Rojo",
    "Regards (Barcelona, 2020): video portraits and 35 mm photographs of people from culture and from the street, each given a platform to say what they feel.",
@@ -134,6 +134,83 @@ BUSINESS = {
    "serviceType": ["Producción de vídeo", "Grabación de vídeo", "Fotografía analógica", "Fotógrafo", "Documental", "Campañas audiovisuales"]}
  ]}
 
+
+# Structured data for project pages (built per language). Only real facts; VideoObject only where the upload date is known.
+ME = {"@id": D + "/#person"}
+def _yt(vid, name, desc, date):
+    return {"@type": "VideoObject", "name": name, "description": desc,
+            "thumbnailUrl": "https://i.ytimg.com/vi/%s/hqdefault.jpg" % vid, "uploadDate": date,
+            "embedUrl": "https://www.youtube.com/embed/%s" % vid, "url": "https://www.youtube.com/watch?v=%s" % vid}
+def _crumbs(page, lang, parent, parent_es, name):
+    pn = parent_es if lang == "es" else parent
+    home = "Inicio" if lang == "es" else "Home"
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": home, "item": url("index.html", lang)},
+        {"@type": "ListItem", "position": 2, "name": pn[0], "item": url(pn[1], lang)},
+        {"@type": "ListItem", "position": 3, "name": name, "item": url(page, lang)}]}
+def project_ld(page, lang):
+    es = lang == "es"; L = "es" if es else "en"; u = url(page, lang)
+    FILMS = (("Films", "films.html"), ("Films", "films.html"))
+    if page == "somos-voces.html":
+        d = ("Corto documental: retrato colectivo de mujeres que responden ¿quién soy?, ¿qué me mueve?, ¿qué me frena?" if es else
+             "Short documentary: a collective portrait of women answering who am I, what moves me, what holds me back.")
+        work = {"@type": "Movie", "@id": u + "#film", "name": "Somos Voces", "url": u, "inLanguage": "es", "description": d,
+                "dateCreated": "2020", "image": D + "/photos/sv-01.jpg", "genre": "Documentary",
+                "locationCreated": {"@type": "Place", "name": "Barcelona"},
+                "director": {"@type": "Person", "name": "Rebeca Saavedra"},
+                "creator": [{"@type": "Person", "name": "Paola Carrillo"}, {"@type": "Person", "name": "Rebeca Saavedra"}],
+                "contributor": ME, "productionCompany": {"@type": "EducationalOrganization", "name": "ESCAC"},
+                "award": ["The Close:Up Edinburgh Docufest 2022", "Best Super Short Film, 8 & HalFilm Awards"],
+                "video": _yt("JcV6-vz30_s", "Somos Voces", d, "2022-05-19")}
+        return [work, _crumbs(page, lang, *FILMS, "Somos Voces")]
+    if page == "regards.html":
+        d = ("Videorretratos y fotografías analógicas de personas de la cultura y de la calle de Barcelona, 2020." if es else
+             "Video portraits and film photographs of people from culture and from the street in Barcelona, 2020.")
+        vp = "Regards, videorretrato de " if es else "Regards, video portrait of "
+        parts = [_yt("cUrrxTSb4hE", vp + "Wimi", d, "2026-12-03"), _yt("uuPpSrmrOdI", vp + "Ahmed", d, "2022-03-07"),
+                 _yt("t8fbjzf-xaI", vp + "Rebeca Monasterio", d, "2026-12-03"),
+                 {"@type": "VideoObject", "name": vp + "Sasha Asensio", "description": d, "thumbnailUrl": D + "/photos/reg-sasha-cover.jpg",
+                  "uploadDate": "2026-12-03", "contentUrl": D + "/photos/reg-sasha.mp4"}]
+        work = {"@type": "CreativeWork", "@id": u + "#work", "name": "Regards", "url": u, "inLanguage": L, "description": d,
+                "dateCreated": "2020", "image": D + "/photos/reg-card.jpg", "creator": ME,
+                "locationCreated": {"@type": "Place", "name": "Barcelona"}, "hasPart": parts}
+        return [work, _crumbs(page, lang, *FILMS, "Regards")]
+    if page == "fcce.html":
+        d = ("Festival de cortos experimentales de un minuto hechos durante el confinamiento de 2020." if es else
+             "A festival of one-minute experimental films made during the 2020 lockdown.")
+        ev = {"@type": "Festival", "@id": u + "#festival", "name": "Festival Confinado de Cinema Experimental", "url": u,
+              "description": d, "startDate": "2020-04-19", "endDate": "2020-04-30", "image": D + "/photos/fcce-cartel.jpg",
+              "eventStatus": "https://schema.org/EventScheduled",
+              "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+              "location": {"@type": "VirtualLocation", "url": u},
+              "organizer": [ME, {"@type": "Organization", "name": "Pescaíto Films"}],
+              "isAccessibleForFree": True}
+        return [ev, _crumbs(page, lang, *FILMS, "FCCE")]
+    if page == "arborea.html":
+        d = ("Cartografía visual de los árboles singulares de Santander: taller de fotografía colectiva de Campo Visible." if es else
+             "A visual cartography of the singular trees of Santander: a collective photography workshop by Campo Visible.")
+        work = {"@type": "CreativeWork", "@id": u + "#work", "name": "ARBÓREA", "url": u, "inLanguage": L, "description": d,
+                "dateCreated": "2026", "image": D + "/photos/50.jpg", "contributor": ME,
+                "creator": [{"@type": "Person", "name": "Miriam Mora"}, {"@type": "Person", "name": "Pablo López"}],
+                "publisher": {"@type": "Organization", "name": "Campo Visible", "url": "https://campovisible.com/arborea"},
+                "funder": {"@type": "Organization", "name": "Fundación Santander Creativa"},
+                "locationCreated": {"@type": "Place", "name": "Santander, Cantabria"}}
+        return [work, _crumbs(page, lang, ("Photography", "gallery.html"), ("Fotografía", "gallery.html"), "ARBÓREA")]
+    if page == "birle-cup.html":
+        d = ("Tres vídeos solidarios para la Birle Cup 2025 (Postureo Cántabro)." if es else
+             "Three solidarity videos for the Birle Cup 2025 (Postureo Cántabro).")
+        parts = [_yt(v, "Birle Cup 2025 · " + n, d, "2026-12-03") for v, n in
+                 (("ml5K6gk9b2M", "ASCASAM"), ("qNe521v4S5k", "ASPROAN"), ("Nf6KHpBPN8g", "Apapachando"))]
+        work = {"@type": "CreativeWork", "@id": u + "#work", "name": "Birle Cup 2025", "url": u, "inLanguage": L, "description": d,
+                "dateCreated": "2025", "image": D + "/photos/bc-card.jpg", "creator": ME,
+                "sourceOrganization": {"@type": "Organization", "name": "Postureo Cántabro"},
+                "about": [{"@type": "NGO", "name": "ASCASAM", "url": "https://www.ascasam.org/"},
+                          {"@type": "NGO", "name": "ASPROAN", "url": "https://asproansantander.es/"},
+                          {"@type": "NGO", "name": "Apapachando", "url": "https://asociacionapapachando.es/"}],
+                "locationCreated": {"@type": "Place", "name": "Cantabria"}, "hasPart": parts}
+        return [work, _crumbs(page, lang, ("Work", "work.html"), ("Encargos", "work.html"), "Birle Cup")]
+    return None
+
 ASSET_PREFIXES = ("css/", "js/", "photos/", "docs/", "cv/", "assets/")
 
 def es_dict():
@@ -173,6 +250,9 @@ def seo_block(page, lang):
       '<meta name="twitter:card" content="summary_large_image">']
     if page in ("index.html", "contact.html"):
         out.append('<script type="application/ld+json">%s</script>' % json.dumps(BUSINESS, ensure_ascii=False))
+    ld = project_ld(page, lang)
+    if ld:
+        out.append('<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False))
     out.append('<!-- /SEO -->')
     return t, d, "\n".join(out)
 
