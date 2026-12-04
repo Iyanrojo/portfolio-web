@@ -27,7 +27,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&amp;family=Hanken+Grotesk:wght@500;600&amp;family=Cormorant+Garamond:ital,wght@1,400;1,500&amp;display=swap" rel="stylesheet"/>
-<link href="../css/site.css?v=5ed04ad6" rel="stylesheet"/>
+<link href="../css/site.css?v=3c787726" rel="stylesheet"/>
 <script>(function(){try{var t=localStorage.getItem("site-theme")}catch(e){}if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t==="dark")document.documentElement.setAttribute("data-theme","dark")})();</script>
 <script src="../js/stats.js?v=03ef04e0"></script>
 <script>window.ROOT='../';</script></head>
@@ -49,14 +49,13 @@
 <h1 class="sr-only">Fotografía analógica de Iyán Rojo</h1>
 <!-- PHOTOGRAPHY: one image per project, scattered. Built by tools/photo_projects.py. -->
 <div class="scatter">
-<a class="sc sc-1" href="calima.html"><img alt="" height="1321" src="../photos/22.jpg" width="1994"/><span class="sr-only sc-t">Calima</span></a>
-<a class="sc sc-2" href="tierra-de-nadie.html"><img alt="" height="806" src="../photos/tdn-05.jpg" width="806"/><span class="sr-only sc-t">Tierra de nadie</span></a>
-<a class="sc sc-3" href="arborea.html"><img alt="" height="924" src="../photos/50.jpg" width="924"/><span class="sr-only sc-t">ARBÓREA</span></a>
-<a class="sc sc-4" href="dos-amigos.html"><img alt="" height="1131" loading="lazy" src="../photos/2a-01.jpg" width="1374"/><span class="sr-only sc-t">2 amigos</span></a>
-<a class="sc sc-5" href="street-photography.html"><img alt="" height="888" loading="lazy" src="../photos/04.jpg" width="682"/><span class="sr-only sc-t">Street Photography</span></a>
-<a class="sc sc-6" href="portraits.html"><img alt="" height="764" loading="lazy" src="../photos/47.jpg" width="552"/><span class="sr-only sc-t">Retratos</span></a>
+<a class="sc sc-1" href="calima.html"><span class="sc-im"><img alt="" height="1321" src="../photos/22.jpg" width="1994"/></span><span class="sc-t">Calima</span></a>
+<a class="sc sc-2" href="tierra-de-nadie.html"><span class="sc-im"><img alt="" height="806" src="../photos/tdn-05.jpg" width="806"/></span><span class="sc-t">Tierra de nadie</span></a>
+<a class="sc sc-3" href="arborea.html"><span class="sc-im"><img alt="" height="924" src="../photos/50.jpg" width="924"/></span><span class="sc-t">ARBÓREA</span></a>
+<a class="sc sc-4" href="dos-amigos.html"><span class="sc-im"><img alt="" height="1131" loading="lazy" src="../photos/2a-01.jpg" width="1374"/></span><span class="sc-t">2 amigos</span></a>
+<a class="sc sc-5" href="street-photography.html"><span class="sc-im"><img alt="" height="888" loading="lazy" src="../photos/04.jpg" width="682"/></span><span class="sc-t">Street Photography</span></a>
+<a class="sc sc-6" href="portraits.html"><span class="sc-im"><img alt="" height="764" loading="lazy" src="../photos/47.jpg" width="552"/></span><span class="sc-t">Retratos</span></a>
 </div>
-<span aria-hidden="true" class="sc-tip"></span>
 <p class="sc-prints small"><a href="prints.html">Copias fine art →</a></p>
 </main>
 <footer>
@@ -66,13 +65,5 @@
 <script src="../js/player.js?v=e9ba9688"></script>
 <script src="../js/lang.js?v=3cbe3ab6"></script>
 <script src="../js/theme.js?v=0c2b6db9"></script>
-<script>
-(function(){var t=document.querySelector('.sc-tip');if(!t||!matchMedia('(hover:hover)').matches)return;
-document.querySelectorAll('.sc').forEach(function(a){
-  a.addEventListener('mouseenter',function(){t.textContent=a.querySelector('.sc-t').textContent;t.classList.add('on');});
-  a.addEventListener('mouseleave',function(){t.classList.remove('on');});
-  a.addEventListener('mousemove',function(e){t.style.transform='translate('+(e.clientX+14)+'px,'+(e.clientY+16)+'px)';});
-});})();
-</script>
 </body>
 </html>

@@ -1123,3 +1123,26 @@ body.pp-page header{background:transparent}
   .sc{grid-row:auto!important;margin-top:0!important}
   .sc-1{grid-column:1/6}.sc-2{grid-column:3/7}.sc-3{grid-column:1/5}.sc-4{grid-column:2/7}.sc-5{grid-column:1/5}.sc-6{grid-column:3/7}
 }
+
+.pp-photos .poster-pair{margin:0 0 clamp(10px,1.1vw,16px);max-width:none}
+/* Photography index: project name under each photo, gentle movement on hover */
+.sc{color:var(--ink);text-decoration:none}
+.sc-im{display:block;overflow:hidden}
+.sc-im img{transition:transform 1.1s cubic-bezier(.2,.7,.2,1),filter .6s}
+.sc-t{display:inline-block;margin-top:9px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:color .4s,transform .6s cubic-bezier(.2,.7,.2,1),letter-spacing .6s}
+.sc-t::after{content:"→";display:inline-block;margin-left:6px;opacity:0;transform:translateX(-6px);transition:opacity .4s,transform .5s}
+@media (hover:hover){
+  .sc:hover{opacity:1}
+  .sc:hover .sc-im img{transform:scale(1.045)}
+  .sc:hover .sc-t{color:var(--ink);transform:translateX(4px)}
+  .sc:hover .sc-t::after{opacity:1;transform:none}
+}
+/* Sober text block on Films and Work case pages (same style as the photo projects) */
+body.pi-page main{font-size:14px}
+.pi{max-width:640px;margin:clamp(10px,2vw,26px) 0 clamp(28px,4vw,52px);line-height:1.6;color:var(--ink-2)}
+.pi-title{font-family:inherit;font-style:normal;font-weight:600;font-size:15px;letter-spacing:.01em;margin:0 0 6px;color:var(--ink)}
+.pi-meta{list-style:none;margin:0 0 18px;padding:0;color:var(--muted);font-size:13px;line-height:1.7}
+.pi-body p{margin:0 0 12px;font-size:14px;max-width:60ch}
+.pi-links{margin:14px 0 0;font-size:14px}.pi-links a{color:var(--ink);margin-right:18px}
+.pi-press{margin:10px 0 0;font-size:13px;color:var(--muted)}.pi-press a{color:var(--muted)}
+body.pi-page .back{color:var(--muted)}

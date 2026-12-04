@@ -243,6 +243,17 @@ var ES = {
   "Streets, places and people found along the way, on analogue film.": "Calles, lugares y gente encontrados por el camino, en película analógica.",
   "The 25 selected photographs are shown in a group exhibition at Candela Fotolab, Santander, from 4 December 2026, together with an audiovisual piece made from other images of the fieldwork.": "Las 25 fotografías seleccionadas se exponen en una muestra colectiva en Candela Fotolab, Santander, desde el 4 de diciembre de 2026, junto a una pieza audiovisual hecha con otras imágenes del trabajo de campo.",
   "The project on Campo Visible ↗": "El proyecto en Campo Visible ↗",
+  // Sober case pages
+  "300K+ organic views": "Más de 300.000 visualizaciones orgánicas",
+  "4M+ views across platforms": "Más de 4 millones de visualizaciones entre plataformas",
+  "Watch on YouTube ↗": "Ver en YouTube ↗",
+  "Watch on Instagram ↗": "Ver en Instagram ↗",
+  "Direction: Rebeca Saavedra": "Dirección: Rebeca Saavedra",
+  "Director of photography: Iyán Rojo": "Dirección de fotografía: Iyán Rojo",
+  "Jury: Pucho, Mauro Herce, Carolina Astudillo": "Jurado: Pucho, Mauro Herce, Carolina Astudillo",
+  "Pescaíto de Oro: <em>Ara crema</em>, Núria Gascón": "Pescaíto de Oro: <em>Ara crema</em>, de Núria Gascón",
+  "September 2025": "Septiembre de 2025",
+  "Press:": "Prensa:",
   // Regards
   "Full interview on YouTube ↗": "Entrevista completa en YouTube ↗",
   "Rebeca Monasterio, flamenco dancer and teacher. Born in Barcelona in 1988, she started dancing at seven and trained with Farruquito, Antonio Canales, Juan de Juan and Paca García. With some twenty years on stage, she is one of the best-known flamenco artists in Catalonia and a regular at the Tarantos tablao in Plaça Reial.": "Rebeca Monasterio, bailaora y maestra de flamenco. Nació en Barcelona en 1988, empezó a bailar a los siete años y se formó con Farruquito, Antonio Canales, Juan de Juan y Paca García. Con unos veinte años sobre el escenario, es una de las artistas flamencas más reconocidas de Cataluña y habitual del tablao Tarantos, en la Plaça Reial.",

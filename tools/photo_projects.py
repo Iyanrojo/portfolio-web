@@ -79,7 +79,8 @@ PROJECTS = [
         "Exhibition: Centro Nacional de Fotografía ‘José Manuel Rotella’, Torrelavega. 7 August – 7 September 2026."],
   photos=[ph("2a-cover.jpg", "Tino ‘el Tigre’ in front of a concrete church"), ph("2a-01.jpg"), ph("2a-05.jpg", "Tino ‘el Tigre’"),
           ph("2a-08.jpg", "Tino ‘el Tigre’ in front of the place where he sleeps"), ph("2a-16.jpg"), ph("2a-18.jpg", "Tino and Pedro")],
-  links=[("docs/2-amigos-dossier.pdf", "Presentation dossier (PDF) ↓")], prints=True),
+  links=[("docs/2-amigos-dossier.pdf", "Presentation dossier (PDF) ↓")], prints=True,
+  posters=[("2a-poster-1.jpg", "Exhibition poster, white version"), ("2a-poster-2.jpg", "Exhibition poster, black version")]),
  dict(page="street-photography.html", title="Street Photography", cover="04.jpg",
   meta=["2019–2024", "35 mm and medium format", "Black-and-white and colour film"],
   body=["Streets, places and people found along the way, on analogue film."],
@@ -101,6 +102,10 @@ def main_html(p):
     figs = "\n".join('      <figure><img src="photos/%s" alt="%s"%s width="%d" height="%d"></figure>' %
                      (f, esc(a), "" if i == 0 else ' loading="lazy"', w, h) + ("" if i else "") for i, (f, a, w, h) in enumerate(p["photos"]))
     figs = figs.replace('width=', 'fetchpriority="high" width=', 1)
+    if p.get("posters"):
+        figs += '\n      <section class="poster-pair" aria-label="Exhibition posters">' + "".join(
+            '<img src="photos/%s" alt="%s" draggable="false" loading="lazy" width="%d" height="%d">' % ((f, esc(a)) + Image.open("photos/" + f).size)
+            for f, a in p["posters"]) + '</section>' 
     body = "\n".join("        <p>%s</p>" % t for t in p["body"])
     verse = ('\n        <blockquote class="pp-verse">%s</blockquote>' % p["verse"]) if p.get("verse") else ""
     meta = "\n".join('        <li>%s</li>' % m for m in p["meta"])
@@ -143,7 +148,7 @@ for p in PROJECTS:
     open(p["page"], "w").write(s)
 
 # Photography index: the projects, scattered; the title only shows on hover.
-cards = "\n".join('      <a class="sc sc-%d" href="%s"><img src="photos/%s" alt="" width="%d" height="%d"%s><span class="sr-only sc-t">%s</span></a>' %
+cards = "\n".join('      <a class="sc sc-%d" href="%s"><span class="sc-im"><img src="photos/%s" alt="" width="%d" height="%d"%s></span><span class="sc-t">%s</span></a>' %
                   (i + 1, p["page"], p["cover"], *Image.open("photos/" + p["cover"]).size,
                    "" if i < 3 else ' loading="lazy"', p["title"]) for i, p in enumerate(PROJECTS))
 g = shell
@@ -153,20 +158,10 @@ g = g.replace("<main></main>", '''<main class="sc-main">
   <div class="scatter">
 %s
   </div>
-  <span class="sc-tip" aria-hidden="true"></span>
   <p class="sc-prints small"><a href="prints.html">Fine art prints →</a></p>
 </main>''' % cards)
 g = re.sub(r"<body[^>]*>", '<body class="pp-page sc-page">', g, count=1)
 g = g.replace('href="es/tierra-de-nadie.html"', 'href="es/gallery.html"')
-g = g.replace("</body>", """<script>
-(function(){var t=document.querySelector('.sc-tip');if(!t||!matchMedia('(hover:hover)').matches)return;
-document.querySelectorAll('.sc').forEach(function(a){
-  a.addEventListener('mouseenter',function(){t.textContent=a.querySelector('.sc-t').textContent;t.classList.add('on');});
-  a.addEventListener('mouseleave',function(){t.classList.remove('on');});
-  a.addEventListener('mousemove',function(e){t.style.transform='translate('+(e.clientX+14)+'px,'+(e.clientY+16)+'px)';});
-});})();
-</script>
-</body>""")
 open("gallery.html", "w").write(g)
 print("ok")
 
