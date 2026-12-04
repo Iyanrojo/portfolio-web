@@ -50,8 +50,7 @@
 <!-- GALLERY: every photo lives in photos/ as 01.jpg, 02.jpg … Add or remove <button class="ph"> lines to match.
        The first ten are also the ones in the slideshow on the home page. -->
 <div class="wrap">
-<div class="ph-bar"><button aria-controls="pj-panel" aria-expanded="false" class="pj-toggle" id="pj-toggle" type="button"><span>Proyectos</span> <i aria-hidden="true">+</i></button></div>
-<div class="pj-panel" hidden="" id="pj-panel">
+<div class="pj-panel" id="pj-panel">
 <div class="pj-grid">
 <a class="pj" href="dos-amigos.html"><span class="pj-img"><img alt="" height="1302" loading="lazy" src="../photos/2a-cover.jpg" width="1062"/></span><span class="pj-t">2 Amigos</span></a>
 <a class="pj" href="tierra-de-nadie.html"><span class="pj-img"><img alt="" height="2020" loading="lazy" src="../photos/tdn-cover.jpg" width="1401"/></span><span class="pj-t">Tierra de Nadie</span></a>
@@ -66,10 +65,6 @@
 <div class="to-gallery more-wrap"><button class="archive-btn" id="archive-btn" type="button">+ Fotos</button></div>
 </div>
 </div>
-<script>
-    (function(){var b=document.getElementById('pj-toggle'),p=document.getElementById('pj-panel');if(!b||!p)return;
-      b.addEventListener('click',function(){var o=p.hidden;p.hidden=!o;b.setAttribute('aria-expanded',String(o));b.classList.toggle('open',o);});})();
-    </script>
 <section class="prints" id="prints">
 <h2 class="case-h">¿Te interesa una copia?</h2>
 <p>Una selección de las fotografías de esta galería está disponible en copia fine art, firmada y numerada. <a class="u" href="prints.html">Ver las copias fine art →</a></p>
@@ -87,7 +82,7 @@
 </div>
 <script src="../js/shop.js?v=f4ed8d9b"></script>
 <script src="../js/share.js?v=90b21d1d"></script>
-<script src="../js/photos.js?v=5bb0d046"></script>
+<script src="../js/photos.js?v=e2c8ebaa"></script>
 <script>
 // Build the mosaic from the photo list. Each frame gets its final proportions up front,
 // so the layout never jumps while images load; each photo then fades in.
@@ -96,7 +91,7 @@
   var SEL=window.SELECTION||[];
   // A different order on every visit: the selection is shuffled among itself, and so is the rest of the archive.
   function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
-  var ALL=window.PHOTOS||[], inSel=function(p){ return !SEL.length || SEL.indexOf(p.f.replace('.jpg',''))>-1; };
+  var ALL=(window.PHOTOS||[]).filter(function(p){ return !p.p; }), inSel=function(p){ return !SEL.length || SEL.indexOf(p.f.replace('.jpg',''))>-1; };
   var ORDER=shuffle(ALL.filter(inSel)).concat(shuffle(ALL.filter(function(p){ return !inSel(p); })));
   ORDER.forEach(function(p, n){
     var b=document.createElement('button'); b.type='button'; b.className='ph';
