@@ -53,15 +53,15 @@ PROJECTS = [
           ph("cal-17.jpg", "An inflatable yellow duck on a beach bar table"), ph("cal-18.jpg", "A shopping trolley under a rock at night"),
           ph("cal-20.jpg", "Sunset over a dusty hillside")],
   links=[], prints=True),
- dict(page="tierra-de-nadie.html", title="Tierra de nadie", cover="tdn-cover.jpg",
+ dict(page="tierra-de-nadie.html", title="Tierra de nadie", cover="tdn-05.jpg",
   meta=["2026", "Tierra de Campos", "Medium format 6×6 · Black-and-white film"],
   body=["A photo-poetry book inspired by Tierra de Campos. Poetry and photography combine for a journey into the past, back to the summers in the village.",
         "The setting is Tierra de Campos: plains of wheat and barley under very blue skies. The poems follow the protagonist’s life, from childhood, with its first falls and discoveries, through adolescence, with love and violence, to adulthood, a time to look back. A time of memory.",
         "Tierra de Campos is emptying out. Every year there are fewer neighbours in the villages, fewer children on the threshing floors and more houses shut, waiting for a summer to open them. The project sets out to make the rural world known through poetry and documentary photography, speaking equally to those who came back, those who left, those who stayed and those who were never there.",
         "A poetry book illustrated with photography, from a complete series of 25 analogue photographs in medium format. A selection of the poems received the José Hierro Prize in 2025. The book will be presented together with a photographic exhibition."],
   verse='La abuela se muere,<br>los niños ya son adolescentes<br>y las eras de mi pueblo volverán a arder este año.',
-  photos=[ph("tdn-cover.jpg", "A sunflower against the light"), ph("tdn-01.jpg"), ph("tdn-02.jpg"), ph("tdn-04.jpg"),
-          ph("tdn-05.jpg"), ph("tdn-06.jpg"), ph("23.jpg")],
+  photos=[ph("tdn-05.jpg", "A hand touching the surface of the water"), ph("tdn-cover.jpg", "A sunflower against the light"), ph("tdn-01.jpg"), ph("tdn-02.jpg"), ph("tdn-04.jpg"),
+          ph("tdn-06.jpg"), ph("23.jpg")],
   links=[("docs/tierra-de-nadie-dossier.pdf", "Presentation dossier (PDF) ↓")], prints=True),
  dict(page="arborea.html", title="ARBÓREA", cover="50.jpg",
   meta=["2026", "Santander", "Medium format · Black-and-white film", "Collective project by Campo Visible"],
@@ -169,3 +169,26 @@ document.querySelectorAll('.sc').forEach(function(a){
 </body>""")
 open("gallery.html", "w").write(g)
 print("ok")
+
+# Private archive sheet (noindex, not in the sitemap): every photo of the old gallery with its reference
+# and the project it currently belongs to, so Iyán can reassign them one by one.
+NAMES = {"calima": "Calima", "tierra-de-nadie": "Tierra de nadie", "arborea": "ARBÓREA", "dos-amigos": "2 amigos",
+         "street": "Street Photography", "portraits": "Retratos"}
+cells = []
+for m in re.finditer(r'\{"f": "([^"]+)"([^}]*)\}', open("js/photos.js").read()):
+    f, rest = m.group(1), m.group(2)
+    pj = re.search(r'"p": "([^"]+)"', rest); pj = pj.group(1) if pj else ""
+    place = re.search(r'"l": "([^"]+)"', rest); year = re.search(r'"y": (\d+)', rest)
+    info = " · ".join(x for x in [place.group(1) if place else "", year.group(1) if year else ""] if x)
+    cells.append('<figure><img src="photos/%s" loading="lazy" alt=""><figcaption><b>IR-%s</b> %s<br><span>%s</span></figcaption></figure>' % (f, f[:-4], esc(NAMES.get(pj, "—")), esc(info)))
+cells.sort(key=lambda c: c.split("<b>IR-")[1][:3])
+open("archivo.html", "w").write("""<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Archivo · referencias</title>
+<style>body{font:13px/1.4 -apple-system,Helvetica,Arial,sans-serif;margin:24px;color:#111;background:#fff}
+h1{font-size:15px;margin:0 0 4px}p{color:#777;margin:0 0 20px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px 16px}
+figure{margin:0}img{width:100%%;height:210px;object-fit:contain;background:#f3f3f1;display:block}
+figcaption{margin-top:6px}b{font-size:14px;margin-right:6px}span{color:#888}</style></head>
+<body><h1>Archivo de fotografías · %d fotos</h1><p>Referencia (IR-) y proyecto en el que está ahora. Página privada: no aparece en Google ni en el menú.</p>
+<div class="g">%s</div></body></html>""" % (len(cells), "\n".join(cells)))
