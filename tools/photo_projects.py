@@ -31,7 +31,7 @@ def from_list(tag):
 PRINTS = 'A selection of these photographs is available as signed, numbered fine art prints. <a href="prints.html">Fine art prints →</a>'
 
 PROJECTS = [
- dict(page="calima.html", title="Calima", cover="cal-cover.jpg",
+ dict(page="calima.html", title="Calima", cover="22.jpg",
   meta=["2022–2023", "Gran Canaria and Tenerife", "35 mm colour film"],
   body=["very small particles of dust, ash, clay and sand in suspension.",
         "between 2022 and 2023 I spent six months making a television project in the Canary Islands.",
@@ -44,14 +44,9 @@ PROJECTS = [
         "get on your jet ski and leave the archipelago.",
         "the calima will disappear after a few days.",
         "by then, everything will have changed."],
-  photos=[ph("cal-cover.jpg", "A shopping trolley abandoned against a white wall, with the shadow of a palm tree"),
-          ph("cal-01.jpg", "Shattered glass at the foot of a street sign"), ph("cal-02.jpg"), ph("cal-03.jpg"),
-          ph("cal-04.jpg", "A body lying on the rocks of a breakwater"), ph("cal-05.jpg", "Bathers in the shallow sea"),
-          ph("cal-06.jpg", "Sunbathers under a tree on the beach"), ph("cal-07.jpg", "A post and rope in the dunes"),
-          ph("cal-08.jpg"), ph("cal-09.jpg"), ph("cal-10.jpg"), ph("cal-11.jpg"), ph("cal-12.jpg"), ph("cal-13.jpg"),
-          ph("cal-14.jpg", "A shirtless young man holding a balloon in a bar"), ph("cal-15.jpg"), ph("cal-16.jpg"),
-          ph("cal-17.jpg", "An inflatable yellow duck on a beach bar table"), ph("cal-18.jpg", "A shopping trolley under a rock at night"),
-          ph("cal-20.jpg", "Sunset over a dusty hillside"), ph("64.jpg"), ph("79.jpg")],
+  photos=[ph("22.jpg", "Shattered glass at the foot of a street sign"), ph("25.jpg", "A body lying on the rocks of a breakwater"),
+          ph("42.jpg", "Bathers in the shallow sea"), ph("49.jpg", "Sunbathers under a tree on the beach"), ph("41.jpg"),
+          ph("71.jpg"), ph("20.jpg"), ph("26.jpg"), ph("64.jpg"), ph("79.jpg")],
   links=[], prints=True),
  dict(page="tierra-de-nadie.html", title="Tierra de nadie", cover="tdn-05.jpg",
   meta=["2026", "Tierra de Campos", "Medium format 6×6 · Black-and-white film"],
@@ -77,7 +72,7 @@ PROJECTS = [
           ph("arb-vaca.jpg", "The head of a cow figure seen from below against a white sky"),
           ph("arb-cartel.jpg", "Poster for the ARBÓREA group exhibition at Candela Fotolab")],
   links=[("https://www.campovisible.com/arborea", "The project on Campo Visible ↗")], prints=True),
- dict(page="dos-amigos.html", title="2 amigos", cover="2a-cover.jpg",
+ dict(page="dos-amigos.html", title="2 amigos", cover="2a-01.jpg",
   meta=["2026", "Torrelavega", "Medium format film"],
   body=["After travelling across the north of the peninsula, Pedro and Tino ‘el Tigre’ found shelter in the homeless hostel run by Asociación Nueva Vida in Torrelavega. A portrait of homelessness, and a tribute to friendship.",
         "Through the Association’s mediation, Pedro now lives in a flat in the Covadonga neighbourhood and has found a job at the Town Council. Tino ‘el Tigre’ is still sleeping rough while he gets organised to fulfil his dream: starting a limousine rental business.",
@@ -85,17 +80,22 @@ PROJECTS = [
   photos=[ph("2a-cover.jpg", "Tino ‘el Tigre’ in front of a concrete church"), ph("2a-01.jpg"), ph("2a-05.jpg", "Tino ‘el Tigre’"),
           ph("2a-08.jpg", "Tino ‘el Tigre’ in front of the place where he sleeps"), ph("2a-16.jpg"), ph("2a-18.jpg", "Tino and Pedro")],
   links=[("docs/2-amigos-dossier.pdf", "Presentation dossier (PDF) ↓")], prints=True),
- dict(page="street-photography.html", title="Street Photography", cover="54.jpg",
+ dict(page="street-photography.html", title="Street Photography", cover="04.jpg",
   meta=["2019–2024", "35 mm and medium format", "Black-and-white and colour film"],
   body=["Streets, places and people found along the way, on analogue film."],
   photos=from_list("street"), links=[], prints=True),
- dict(page="portraits.html", title="Portraits", cover="08.jpg",
+ dict(page="portraits.html", title="Portraits", cover="47.jpg",
   meta=["2019–2024", "35 mm and medium format", "Black-and-white and colour film"],
   body=["Portraits on analogue film."],
   photos=from_list("portraits"), links=[], prints=True),
 ]
 
 def esc(s): return html.escape(s, quote=True)
+
+# The cover always opens its project page.
+for _p in PROJECTS:
+    _c = [x for x in _p["photos"] if x[0] == _p["cover"]]
+    if _c: _p["photos"] = _c + [x for x in _p["photos"] if x[0] != _p["cover"]]
 
 def main_html(p):
     figs = "\n".join('      <figure><img src="photos/%s" alt="%s"%s width="%d" height="%d"></figure>' %
