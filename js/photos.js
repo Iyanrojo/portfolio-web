@@ -15,7 +15,7 @@ window.PHOTOS = [
   {"f": "20.jpg", "w": 1930, "h": 1272, "l": "Gran Canaria", "le": "Gran Canaria", "y": 2022, "p": "calima"},
   {"f": "40.jpg", "w": 491, "h": 754, "l": "Gran Canaria", "le": "Gran Canaria", "y": 2023, "p": "street"},
   {"f": "08.jpg", "w": 1166, "h": 1354, "l": "Barcelona", "le": "Barcelona", "y": 2019, "p": "portraits"},
-  {"f": "79.jpg", "w": 903, "h": 608, "p": "street"},
+  {"f": "79.jpg", "w": 903, "h": 608, "p": "calima"},
   {"f": "42.jpg", "w": 1085, "h": 729, "l": "Islas Canarias", "le": "Canary Islands", "y": 2022, "p": "calima"},
   {"f": "22.jpg", "w": 1994, "h": 1321, "p": "calima"},
   {"f": "18.jpg", "w": 1044, "h": 1284, "p": "dos-amigos"},
@@ -26,7 +26,6 @@ window.PHOTOS = [
   {"f": "52.jpg", "w": 946, "h": 613, "l": "Barcelona", "le": "Barcelona", "y": 2019, "p": "street"},
   {"f": "69.jpg", "w": 1173, "h": 947, "p": "street"},
   {"f": "70.jpg", "w": 616, "h": 925, "p": "portraits"},
-  {"f": "48.jpg", "w": 788, "h": 761, "l": "Barcelona", "le": "Barcelona", "y": 2019, "p": "portraits"},
   {"f": "04.jpg", "w": 682, "h": 888, "p": "street"},
   {"f": "41.jpg", "w": 1086, "h": 721, "l": "Gran Canaria", "le": "Gran Canaria", "y": 2023, "p": "calima"},
   {"f": "60.jpg", "w": 1409, "h": 916, "p": "street"},
@@ -35,13 +34,13 @@ window.PHOTOS = [
   {"f": "49.jpg", "w": 1086, "h": 733, "p": "calima"},
   {"f": "23.jpg", "w": 1354, "h": 1360, "l": "Proyecto Tierra de nadie", "le": "Tierra de nadie project", "y": 2024, "p": "tierra-de-nadie"},
   {"f": "30.jpg", "w": 746, "h": 935, "p": "portraits"},
-  {"f": "64.jpg", "w": 624, "h": 920, "p": "street"},
+  {"f": "64.jpg", "w": 624, "h": 920, "p": "calima"},
   {"f": "14.jpg", "w": 1319, "h": 1318, "l": "Islas Canarias", "le": "Canary Islands", "y": 2023, "p": "street"},
   {"f": "66.jpg", "w": 1342, "h": 921, "p": "street"},
   {"f": "09.jpg", "w": 931, "h": 985, "p": "portraits"},
   {"f": "11.jpg", "w": 1019, "h": 1018, "l": "Oviedo", "le": "Oviedo", "y": 2024, "p": "portraits"},
   {"f": "15.jpg", "w": 1318, "h": 1302, "l": "Bilbao", "le": "Bilbao", "y": 2022, "p": "street"},
-  {"f": "38.jpg", "w": 760, "h": 753, "p": "street"},
+  {"f": "38.jpg", "w": 760, "h": 753, "p": "tierra-de-nadie"},
   {"f": "73.jpg", "w": 1405, "h": 910, "p": "street"},
   {"f": "17.jpg", "w": 1566, "h": 1292, "p": "dos-amigos"},
   {"f": "05.jpg", "w": 1140, "h": 1234, "l": "Asturias", "le": "Asturias", "y": 2020, "p": "street"},
@@ -51,7 +50,7 @@ window.PHOTOS = [
   {"f": "51.jpg", "w": 1095, "h": 711, "l": "Barcelona", "le": "Barcelona", "y": 2019, "p": "street"},
   {"f": "67.jpg", "w": 619, "h": 927, "p": "portraits"},
   {"f": "46.jpg", "w": 1632, "h": 1984, "p": "portraits"},
-  {"f": "63.jpg", "w": 946, "h": 941, "p": "street"},
+  {"f": "63.jpg", "w": 946, "h": 941, "p": "tierra-de-nadie"},
   {"f": "16.jpg", "w": 1436, "h": 1436, "p": "street"},
   {"f": "39.jpg", "w": 764, "h": 752, "p": "street"},
   {"f": "28.jpg", "w": 1994, "h": 1634, "l": "Liencres", "le": "Liencres", "y": 2024, "p": "portraits"},
@@ -68,9 +67,7 @@ window.PHOTOS = [
   {"f": "53.jpg", "w": 1414, "h": 919, "p": "portraits"},
   {"f": "61.jpg", "w": 910, "h": 912, "p": "street"},
   {"f": "26.jpg", "w": 1928, "h": 1281, "p": "calima"},
-  {"f": "43.jpg", "w": 898, "h": 597, "p": "street"},
-  {"f": "34.jpg", "w": 596, "h": 761, "p": "portraits"}
-];
+  {"f": "43.jpg", "w": 898, "h": 597, "p": "street"}];
 
 // Curated selection shown first in Photography (the rest is in "full archive").
 window.SELECTION = ["78","79","50", "65", "29", "25", "54", "42", "22", "18", "76", "74", "36", "52", "04", "41", "60", "31", "30", "64", "14", "66", "15", "38", "73", "17", "05"];
