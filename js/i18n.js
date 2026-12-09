@@ -226,6 +226,7 @@ var ES = {
   "El Free Tour de la Trata →": "El Free Tour de la Trata →",
   "Commission a video →": "Encarga un vídeo →",
   // Photography projects (v2)
+  "between 2022 and 2023 I spent six months in the Canary Islands and, in my free time, portrayed their most touristic side with a 35 mm compact: Maspalomas, in Gran Canaria. Adeje, in Tenerife.": "entre 2022 y 2023 pasé seis meses en Canarias y, en mi tiempo libre, retraté con una compacta de 35 mm su cara más turística: Maspalomas, en Gran Canaria. Adeje, en Tenerife.",
   "35 mm and medium format": "35 mm y medio formato",
   "35 mm colour film": "Película en color de 35 mm",
   "A selection of these photographs is available as signed, numbered fine art prints. <a href=\"prints.html\">Fine art prints →</a>": "Una selección de estas fotografías está disponible en copias fine art firmadas y numeradas. <a href=\"prints.html\">Copias de autor →</a>",
