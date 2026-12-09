@@ -40,7 +40,7 @@ PROJECTS = [
         "by then, everything will have changed."],
   photos=[ph("22.jpg", "Shattered glass at the foot of a street sign"), ph("25.jpg", "A body lying on the rocks of a breakwater"),
           ph("42.jpg", "Bathers in the shallow sea"), ph("49.jpg", "Sunbathers under a tree on the beach"), ph("41.jpg"),
-          ph("71.jpg"), ph("20.jpg"), ph("26.jpg"), ph("64.jpg"), ph("79.jpg")],
+          ph("20.jpg"), ph("71.jpg"), ph("64.jpg"), ph("26.jpg"), ph("79.jpg")],
   links=[], prints=True),
  dict(page="tierra-de-nadie.html", title="Tierra de nadie", cover="tdn-05.jpg",
   meta=["2026", "Tierra de Campos", "Medium format 6×6 · Black-and-white film"],
