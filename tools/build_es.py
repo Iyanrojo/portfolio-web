@@ -135,13 +135,38 @@ BUSINESS = {
    "jobTitle": ["Fotógrafo", "Realizador audiovisual", "Photographer", "Filmmaker"],
    "knowsAbout": ["Fotografía analógica", "Producción de vídeo", "Grabación de vídeo", "Documental", "Analogue photography", "Video production"],
    "address": {"@type": "PostalAddress", "addressLocality": "Torrelavega", "addressRegion": "Cantabria", "addressCountry": "ES"},
-   "sameAs": ["https://www.instagram.com/iyanrojo_/", "https://vimeo.com/341890221", "https://www.youtube.com/watch?v=FFCa6GAHRDk"]},
+   "sameAs": ["https://www.instagram.com/iyanrojo_/", "https://vimeo.com/341890221", "https://www.youtube.com/watch?v=FFCa6GAHRDk"],
+   "email": "hola@iyanrojo.com", "telephone": "+34649925806",
+   "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Universidad Carlos III de Madrid"},
+                {"@type": "CollegeOrUniversity", "name": "ESCAC, Escola Superior de Cinema i Audiovisuals de Catalunya"},
+                {"@type": "CollegeOrUniversity", "name": "Universidad de Cantabria"}],
+   "knowsLanguage": ["es", "en", "fr", "pt"],
+   "award": "Premio José Hierro de poesía, 2025",
+   "subjectOf": [
+     {"@type": "NewsArticle", "headline": "Iyán Rojo Greciet y Víctor Ruiz Polanco, ganadores del certamen literario ‘José Hierro’",
+      "datePublished": "2025-06-28", "publisher": {"@type": "Organization", "name": "Ayuntamiento de Santander"},
+      "url": "https://www.santander.es/content/iyan-rojo-greciet-victor-ruiz-polanco-ganadores-del-certamen-literario-jose-hierro"},
+     {"@type": "NewsArticle", "headline": "Disturbios en Cataluña desde el objetivo de un fotógrafo asturiano",
+      "datePublished": "2019-10-17", "publisher": {"@type": "Organization", "name": "El Comercio"},
+      "url": "https://www.elcomercio.es/politica/disturbios-cataluna-desde-objetivo-fotografo-asturiano-20191017145317-ga.html"},
+     {"@type": "NewsArticle", "headline": "El viral ‘free tour’ por los prostíbulos de Santander que resulta ser una campaña contra la trata de mujeres",
+      "datePublished": "2025-09-23", "publisher": {"@type": "Organization", "name": "La Vanguardia"},
+      "url": "https://www.lavanguardia.com/vida/20250923/11088675/viral-free-tour-prostibulos-santander-resulta-campana-trata-mujeres.html"}]},
   {"@type": "ProfessionalService", "@id": D + "/#service", "name": "Iyán Rojo · Fotografía y producción de vídeo",
    "url": D + "/", "image": D + "/photos/02.jpg", "founder": {"@id": D + "/#person"},
    "email": "hola@iyanrojo.com", "telephone": "+34649925806",
    "address": {"@type": "PostalAddress", "addressLocality": "Torrelavega", "addressRegion": "Cantabria", "addressCountry": "ES"},
    "areaServed": [{"@type": "AdministrativeArea", "name": "Cantabria"}, {"@type": "City", "name": "Santander"}, {"@type": "City", "name": "Torrelavega"}, {"@type": "Country", "name": "España"}],
-   "serviceType": ["Producción de vídeo", "Grabación de vídeo", "Fotografía analógica", "Fotógrafo", "Documental", "Campañas audiovisuales"]}
+   "serviceType": ["Producción de vídeo", "Grabación de vídeo", "Fotografía analógica", "Fotógrafo", "Documental", "Campañas audiovisuales"],
+   "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Servicios", "itemListElement": [
+     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Producción y grabación de vídeo",
+      "description": "Campañas, documentales y piezas audiovisuales para marcas, ONG e instituciones, desde la idea y el guion hasta el rodaje y el montaje."}},
+     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Fotografía analógica",
+      "description": "35 mm y medio formato, en blanco y negro y en color: retratos, series documentales y encargos."}},
+     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Copy y comunicación",
+      "description": "Conceptos de campaña, guiones y redes sociales para causas sociales y entidades."}},
+     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Copias de autor",
+      "description": "Copias fine art de mis fotografías, firmadas, numeradas y bajo pedido."}}]}}
  ]}
 
 
