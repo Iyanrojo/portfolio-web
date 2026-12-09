@@ -32,9 +32,9 @@ PRINTS = 'A selection of these photographs is available as signed, numbered fine
 
 PROJECTS = [
  dict(page="calima.html", title="Calima", cover="22.jpg",
-  meta=["2022–2023", "Gran Canaria and Tenerife", "35 mm colour film"],
+  meta=["2022–2024", "Gran Canaria and Tenerife", "35 mm colour film"],
   body=["very small particles of dust, ash, clay and sand in suspension.",
-        "between 2022 and 2023 I spent six months in the Canary Islands and, in my free time, portrayed their most touristic side with a 35 mm compact: Maspalomas, in Gran Canaria. Adeje, in Tenerife.",
+        "between 2022 and 2024 I spent a long stretch in the Canary Islands and, in my free time, portrayed their most touristic side with a 35 mm compact: Maspalomas, in Gran Canaria. Adeje, in Tenerife.",
         "the calima, a natural phenomenon that covers the islands with sand from the Sahara, would appear for several days, tinting the landscape an unbreathable orange.",
         "the calima will disappear after a few days.",
         "by then, everything will have changed."],
