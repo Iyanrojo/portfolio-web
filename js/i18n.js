@@ -226,6 +226,8 @@ var ES = {
   "El Free Tour de la Trata →": "El Free Tour de la Trata →",
   "Commission a video →": "Encarga un vídeo →",
   // Photography projects (v2)
+  "A photo-poetry book inspired by Tierra de Campos: a journey back to the summers in the village.": "Un fotopoemario inspirado en Tierra de Campos: un viaje de vuelta a los veranos en el pueblo.",
+  "A selection of the poems received the José Hierro Prize in 2025.": "Una selección de los poemas recibió el Premio José Hierro en 2025.",
   "between 2022 and 2024 I spent a long stretch in the Canary Islands and, in my free time, portrayed their most touristic side with a 35 mm compact: Maspalomas, in Gran Canaria. Adeje, in Tenerife.": "entre 2022 y 2024 pasé una larga temporada en Canarias y, en mi tiempo libre, retraté con una compacta de 35 mm su cara más turística: Maspalomas, en Gran Canaria. Adeje, en Tenerife.",
   "35 mm and medium format": "35 mm y medio formato",
   "35 mm colour film": "Película en color de 35 mm",
