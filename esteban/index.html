@@ -8,7 +8,6 @@
 <title>Esteban Greciet · archivo familiar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cormorant+Garamond:wght@300;400;500&family=Special+Elite&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="a/617c66ad304e.jpg">
 <style>
 :root{--paper:#efe8da;--paper2:#e4d9c6;--ink:#2a2520;--soft:#7a6f60;--pencil:#5d564c;--red:#a5402d;--line:#cbbfa9;--land:#ddd0b9}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -21,26 +20,34 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .serif{font-family:'Cormorant Garamond',Georgia,serif}
 
 /* ---------- landing ---------- */
-#gate{position:fixed;inset:0;z-index:60;background:#1c1814;overflow:hidden;transition:opacity 1.4s ease .2s}
+#gate{position:fixed;inset:0;z-index:60;background:var(--paper);display:grid;place-items:center;transition:opacity 1s}
 #gate.out{opacity:0;pointer-events:none}
-#gate .pw{position:absolute;top:0;bottom:0;right:0;width:min(62vw,calc(100vh * .6));overflow:hidden}
-#gate .pic{position:absolute;inset:0;background:url(a/617c66ad304e.jpg) 50% 20%/cover no-repeat;animation:kb 26s ease-out forwards;transform-origin:50% 30%}
-#gate.out .pic{transform:scale(1.18)!important;transition:transform 1.6s ease}
-@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
-#gate .shade{position:absolute;inset:0;background:linear-gradient(90deg,#1c1814 0%,rgba(28,24,20,.55) 22%,rgba(28,24,20,0) 45%),linear-gradient(0deg,rgba(28,24,20,.55) 0%,rgba(28,24,20,0) 30%)}
-.g-in{position:absolute;left:6vw;bottom:10vh;z-index:2;color:#f3ecdf;max-width:min(620px,88vw);opacity:0;animation:up 1.6s ease .5s forwards}
-@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.g-in .k{color:#d8cdb9}
-.g-in h1{font:300 clamp(66px,11vw,168px)/.86 'Cormorant Garamond',serif;letter-spacing:-.02em;margin:18px 0 14px}
-.g-in .hand{font-size:clamp(24px,2.6vw,32px);color:#e7c9a8}
-.g-in .yrs{margin-top:6px;color:#cfc3ae}
-.g-form{margin-top:44px;display:flex;align-items:center;border-bottom:1px solid rgba(243,236,223,.7);max-width:380px}
-.g-form input{flex:1;min-width:0;border:0;background:transparent;font:15px 'Special Elite',monospace;letter-spacing:.24em;padding:12px 2px;outline:none;color:#f3ecdf;text-transform:uppercase}
+.g-in{text-align:center;padding:24px;max-width:560px;animation:up 1.4s ease both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.g-in .k{color:var(--soft)}
+.g-in h1{font:300 clamp(54px,9vw,104px)/.95 'Cormorant Garamond',serif;letter-spacing:-.01em;margin:22px 0 10px}
+.g-in .hand{font-size:30px;color:var(--soft)}
+.g-form{margin:46px auto 0;display:flex;align-items:center;border-bottom:1px solid var(--ink);max-width:360px}
+.g-form input{flex:1;min-width:0;border:0;background:transparent;font:15px 'Special Elite',monospace;letter-spacing:.24em;padding:12px 2px;outline:none;color:var(--ink);text-transform:uppercase}
 .g-form input::placeholder{color:#a99d89;letter-spacing:.14em}
-.g-form button{font:13px 'Special Elite',monospace;letter-spacing:.1em;padding:12px 2px;color:#f3ecdf}
-.g-msg{height:20px;margin-top:12px;color:#e7b49a}
+.g-form button{font:13px 'Special Elite',monospace;letter-spacing:.1em;padding:12px 2px}
+.g-msg{height:20px;margin-top:12px;color:var(--red)}
 .shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-8px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
-.g-cap{position:absolute;right:28px;bottom:22px;color:#cfc3ae;opacity:.8}
+#intro{position:fixed;inset:0;z-index:50;background:var(--paper);overflow:auto;display:none;transition:opacity 1s}
+#intro.on{display:block;animation:fi 1.2s ease}
+#intro.out{opacity:0;pointer-events:none}
+.in-wrap{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:7vw;align-items:center;padding:8vh 8vw}
+.in-txt .k{color:var(--soft)}
+.in-txt h2{font:300 clamp(44px,5.5vw,78px)/1 'Cormorant Garamond',serif;margin:14px 0 30px}
+.in-txt p{font:400 clamp(18px,1.55vw,22px)/1.55 'Cormorant Garamond',serif;margin-bottom:.9em;max-width:34em}
+.in-txt p:last-child{font:400 28px/1.25 'Caveat',cursive;color:var(--red);margin-top:6px}
+.in-txt .btn{margin-top:26px}
+.in-ph{padding:30px}
+.in-cap{font-size:22px;color:var(--soft);margin-top:20px;text-align:center}
+.pf{position:relative}
+.pf svg.pl{position:absolute;inset:-26px;width:calc(100% + 52px);height:calc(100% + 52px);pointer-events:none;overflow:visible}
+.pf svg.pl line{stroke:var(--pencil);stroke-width:1.1;opacity:.75;stroke-linecap:round}
+#inph{box-shadow:0 24px 50px -28px rgba(40,30,20,.55)}
 
 /* ---------- map ---------- */
 #app{position:fixed;inset:0;opacity:0;transition:opacity 1.2s ease}
@@ -133,7 +140,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .bio p{font:400 clamp(19px,1.7vw,23px)/1.55 'Cormorant Garamond',serif;margin-bottom:1em;max-width:34em}
 .bio p:last-child{font:400 30px/1.25 'Caveat',cursive;color:var(--red)}
 .ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:30px 22px}
-.ppl .card{cursor:pointer;text-align:left}
+.ppl .card{cursor:pointer;text-align:left;align-self:start;display:block}
 .ppl .card .ph{aspect-ratio:1;border-radius:2px;filter:sepia(.12)}
 .ppl .card:hover .ph{filter:none}
 .ppl .nm{font:400 22px/1.1 'Cormorant Garamond',serif;margin-top:10px}
@@ -162,29 +169,32 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .bio{grid-template-columns:1fr}
   .ppl{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}
   .ask{grid-template-columns:1fr}
-  .g-in{left:7vw;bottom:7vh}
-  #gate .pw{width:100%}#gate .pic{background-position:50% 12%}
-  #gate .shade{background:linear-gradient(0deg,rgba(20,16,12,.88) 0%,rgba(20,16,12,.55) 42%,rgba(20,16,12,0) 70%)}
-  .g-cap{display:none}
+  .in-wrap{grid-template-columns:1fr;gap:20px;padding:40px 7vw 60px}
+  .in-ph{padding:22px 22px 0;max-width:420px;margin:0 auto}
 }
 </style>
 </head>
 <body>
 <div id="gate">
-  <div class="pw"><div class="pic"></div><div class="shade"></div></div>
   <div class="g-in">
     <div class="mono k">Archivo familiar · diapositivas</div>
-    <h1>Esteban<br>Greciet</h1>
-    <div class="hand">periodista, escritor y, a ratos, fotógrafo</div>
+    <h1>Esteban Greciet</h1>
+    <div class="hand">las fotos del abuelo</div>
     <form class="g-form" id="gf" autocomplete="off">
-      <input id="pw" type="password" placeholder="contraseña" aria-label="Contraseña">
-      <button type="submit">Abrir la caja →</button>
+      <input id="pw" type="password" placeholder="contraseña" aria-label="Contraseña" autofocus>
+      <button type="submit">Entrar →</button>
     </form>
     <div class="g-msg mono" id="gm"></div>
   </div>
-  <div class="g-cap mono">Nº 003 · detalle</div>
 </div>
-
+<section id="intro">
+  <div class="in-wrap">
+    <div class="in-ph"><div class="pf"><div class="ph" id="inph" style="aspect-ratio:3/2"><img alt="Esteban Greciet"></div><svg class="pl" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="-4" y1="4" x2="104" y2="3.4" vector-effect="non-scaling-stroke"/><line x1="96" y1="-4" x2="96.6" y2="104" vector-effect="non-scaling-stroke"/><line x1="104" y1="96" x2="-3" y2="96.6" vector-effect="non-scaling-stroke"/><line x1="4" y1="104" x2="3.4" y2="-4" vector-effect="non-scaling-stroke"/></svg></div>
+      <p class="hand in-cap">Esteban en Santiago de Chile · nº 148</p></div>
+    <div class="in-txt"><div class="mono k">I. El abuelo</div><h2>Esteban Greciet</h2><div id="inbio"></div>
+      <button class="btn" id="openbox">Abrir la caja →</button></div>
+  </div>
+</section>
 <div id="app">
   <svg id="map" xmlns="http://www.w3.org/2000/svg"></svg>
   <div class="top"><div class="brand">Esteban Greciet<small class="mono">los lugares de sus diapositivas</small></div>
@@ -217,7 +227,7 @@ async function tryPw(pw){KEY=await derive(pw.trim().toUpperCase());D=JSON.parse(
 const gf=document.getElementById('gf'),gm=document.getElementById('gm');
 gf.onsubmit=async e=>{e.preventDefault();const pw=document.getElementById('pw').value;if(!pw)return;gm.textContent='abriendo la caja…';
  try{await tryPw(pw);try{localStorage.setItem('eg',pw)}catch(_){};start()}catch(_){gm.textContent='No es esa contraseña';gf.classList.remove('shake');void gf.offsetWidth;gf.classList.add('shake')}};
-(async()=>{let s=null;try{s=localStorage.getItem('eg')}catch(_){};if(s){try{await tryPw(s);document.getElementById('pw').value='•••••••';gm.textContent='';}catch(_){KEY=null;D=null}}})();
+(async()=>{let s=null;try{s=localStorage.getItem('eg')}catch(_){};if(s){try{await tryPw(s);document.getElementById('pw').value='•••••••';}catch(_){KEY=null;D=null}}})();
 // with a remembered key the landing still shows; the button opens straight away
 gf.addEventListener('submit',e=>{if(D){e.stopImmediatePropagation();e.preventDefault();start()}},true);
 
@@ -225,7 +235,10 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const pad=n=>String(n).padStart(3,'0');
 const $=s=>document.querySelector(s);
 let started=false;
-function start(){if(started)return;started=true;$('#gate').classList.add('out');setTimeout(()=>$('#gate').remove(),1800);$('#app').classList.add('on');document.body.style.overflow='hidden';buildMap();buildOverlays()}
+function start(){if(started)return;started=true;$('#gate').classList.add('out');setTimeout(()=>$('#gate').remove(),1200);
+ const ip=D.photos[148];$('#inph').style.aspectRatio=ip.w+'/'+ip.h;imgURL(ip.big).then(u=>{const im=$('#inph img');im.src=u;im.onload=()=>im.classList.add('on')});
+ $('#inbio').innerHTML=D.bio.map(t=>`<p>${esc(t)}</p>`).join('');$('#intro').classList.add('on');
+ $('#openbox').onclick=()=>{$('#intro').classList.add('out');setTimeout(()=>$('#intro').remove(),1100);$('#app').classList.add('on');buildMap();buildOverlays()}}
 
 /* ---------- map ---------- */
 const GROUPS={es:{name:'España',ids:['lalin','cuenca','mancha','covadonga']},it:{name:'Italia',ids:['roma','florencia','pisa','padua','venecia']},sa:{name:'Argentina y Chile',ids:['buenosaires','mendoza','andes','santiago']},eu:{name:'Europa',ids:['lalin','cuenca','mancha','covadonga','roma','florencia','pisa','padua','venecia']}};
@@ -287,7 +300,7 @@ async function openPlace(id){const p=M.pins.find(q=>q.id==id),pl=placeById(id);
 /* ---------- viewer ---------- */
 let AL=null,cur=0;const vw=$('#vw'),side=$('.side'),frame=$('.frame'),vimg=frame.querySelector('img');
 const person=id=>D.people[id-1];
-const pname=id=>person(id).name||('P'+id);
+const pname=id=>person(id).name||person(id).code;
 function openAlbum(al,i=0){AL=al;cur=i;vw.classList.add('on');show();fillGallery()}
 function closeAlbum(){vw.classList.remove('on');$('#gal').classList.remove('on');const f=AL&&AL.onClose;AL=null;if(f)f()}
 async function show(){const n=AL.photos[cur],p=D.photos[n];
@@ -325,16 +338,15 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'){if($('#gal').classLi
  if(AL&&!$('#gal').classList.contains('on')){if(e.key=='ArrowRight')mv(1);if(e.key=='ArrowLeft')mv(-1)}});
 let sx=null;$('.stage').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});$('.stage').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)mv(dx<0?1:-1);sx=null});
 function openPerson(id){const pp=person(id);document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'));
- const prev=AL;openAlbum({title:pp.name||('Persona P'+id),sub:pp.name?'todas sus fotos':'sin nombre todavía · ¿quién es?',photos:pp.photos,onClose:prev?()=>openAlbum(prev,0):null})}
+ const prev=AL;openAlbum({title:pp.name||('Persona '+pp.code),sub:pp.name?(pp.note?pp.note+' · ':'')+'todas sus fotos':'sin nombre todavía · ¿quién es?',photos:pp.photos,onClose:prev?()=>openAlbum(prev,0):null})}
 
 /* ---------- overlays ---------- */
 function buildOverlays(){
- document.querySelectorAll('[data-ov]').forEach(b=>b.onclick=()=>{const o=document.getElementById(b.dataset.ov);o.classList.add('on');lazy(o);o.querySelectorAll('[data-hero]').forEach(async el=>el.src=el.dataset.hero)});
+ document.querySelectorAll('[data-ov]').forEach(b=>b.onclick=()=>{const o=document.getElementById(b.dataset.ov);o.classList.add('on');lazy(o);0});
  document.querySelectorAll('.ov .x').forEach(b=>b.onclick=()=>b.parentElement.classList.remove('on'));
- const hero=document.querySelector('link[rel=preload]').href;
- $('#ov-bio .bio').innerHTML=`<div><img data-hero="${hero}" alt="Esteban Greciet"><p class="hand" style="font-size:22px;color:var(--soft);margin-top:12px">Esteban, nº 003 (detalle)</p></div><div><h2 style="margin-top:0">El abuelo</h2>${D.bio.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`;
+ $('#ov-bio .bio').innerHTML=`<div>${phHTML(D.photos[148]).replace('data-k="'+D.photos[148].th+'"','data-k="'+D.photos[148].big+'"')}<p class="hand" style="font-size:22px;color:var(--soft);margin-top:12px">Esteban en Santiago de Chile · nº 148</p></div><div><h2 style="margin-top:0">El abuelo</h2>${D.bio.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`;
  const named=D.people.filter(p=>p.name),multi=D.people.filter(p=>!p.name&&p.photos.length>1),one=D.people.filter(p=>!p.name&&p.photos.length==1);
- const card=p=>`<button class="card" data-p="${p.id}"><div class="ph" data-k="${p.face}"><img alt=""></div><div class="nm ${p.name?'':'unk'}">${esc(p.name||'P'+p.id)}</div><div class="ct">${p.photos.length} foto${p.photos.length>1?'s':''}</div></button>`;
+ const card=p=>`<button class="card" data-p="${p.id}"><div class="ph" data-k="${p.face}"><img alt=""></div><div class="nm ${p.name?'':'unk'}">${esc(p.name||p.code)}</div>${p.note?`<div class="ct">${esc(p.note)}</div>`:''}<div class="ct">${p.photos.length} foto${p.photos.length>1?'s':''}</div></button>`;
  $('#pplbody').innerHTML=(named.length?`<div class="ppl named">${named.map(card).join('')}</div>`:'')+
   `<div class="sec mono">Salen en varias fotos · por identificar</div><div class="ppl">${multi.map(card).join('')}</div>`+
   `<div class="sec mono">Salen una sola vez</div><div class="ppl">${one.map(card).join('')}</div>`;
