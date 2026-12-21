@@ -235,7 +235,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .in-txt .btn{width:100%;padding:16px}
 }
 /* ---------- dark viewer: black ground, white caption under the photo ---------- */
-#vw{--paper:#0a0908;--paper2:#221f1b;--ink:#fff;--soft:#b3aca1;--line:#38332c;--red:#f0a48f;background:#0a0908!important;color:#fff;backdrop-filter:none;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+#vw{--paper:#0a0908;--paper2:#221f1b;--ink:#fff;--soft:#b3aca1;--line:#38332c;--red:#f0a48f;background:#0a0908!important;color:#fff;backdrop-filter:none;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
 #vw.full{grid-template-rows:1fr}
 #vw .stage{padding:calc(56px + env(safe-area-inset-top)) 5vw 10px}
 #vw .frame img{box-shadow:none}
@@ -262,6 +262,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   #vw .ppls{position:static}
   #vw .plist{left:0;right:0;bottom:100%;width:auto;border-width:1px 0;max-height:44svh}
 }
+@media(max-width:400px){#vw .btn{padding:11px 11px;font-size:11px;letter-spacing:.04em}#vw .ppls summary{gap:7px;font-size:11px}.ppls summary .st i:nth-child(4){display:none}}
 #vw.full .side{display:none!important}
 </style>
 </head>
