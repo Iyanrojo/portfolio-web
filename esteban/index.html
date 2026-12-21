@@ -83,7 +83,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .inf text{font-family:'Caveat',cursive;font-weight:600;fill:#3b342c;text-anchor:middle;paint-order:stroke;stroke:var(--paper);stroke-linejoin:round}
 
 .ink path{fill:none;stroke:#3b342c;stroke-width:.95;stroke-linecap:round;stroke-linejoin:round}
-.ink .co{stroke-width:1.15}.ink .ln{stroke-width:.7}
+.ink .co{stroke-width:1.1;vector-effect:non-scaling-stroke}.ink .ln{stroke-width:.7}
 .ink .ws{fill:#c9c39a;stroke:none;opacity:.8}
 .ink .sd{fill:#3b342c;stroke:none;opacity:.2}.ink .sk{stroke-width:2.1}.ink .so{stroke-width:2.6}
 .ink .pa{fill:#3b342c}.ink .sh{fill:#fbf6ea}.ink .he{fill:#ecd2b8}.ink .ha{fill:#3b342c}
@@ -375,9 +375,9 @@ function drawPins(){
  const g=$('#pins');if(!g||!M)return;const W=svg.clientWidth,H=svg.clientHeight,s=Math.max(VB[2]/W,VB[3]/H);
  const ox=VB[0]-(W*s-VB[2])/2,oy=VB[1]-(H*s-VB[3])/2; // meet-aspect origin
  const zoomed=VB[2]<M.W*.22,mob=MOB();const mk=[];
- // the island keeps a readable size on small screens
- const ik=Math.max(1.05,(mob?.72:.95)*s),iy=375,ic=767-(mob?Math.min(40,13*s):0),IB=[ic-96*ik,iy-138*ik,ic+100*ik,iy+66*ik];
- $('#infg').setAttribute('transform',`translate(${ic} ${iy}) scale(${ik})`);const itx=$('#infg text'),ifs=Math.max(20,(mob?21:24)*s/ik);itx.setAttribute('font-size',ifs);itx.setAttribute('stroke-width',ifs*.16);
+ // the islet is land: fixed place and fixed size on the map, only its name keeps a readable size like the other labels
+ const ik=.9,ic=760,iy=375,IB=[ic-96*ik,iy-138*ik,ic+100*ik,iy+66*ik];
+ $('#infg').setAttribute('transform',`translate(${ic} ${iy}) scale(${ik})`);const itx=$('#infg text'),ifs=(mob?19:23)*s/ik;itx.setAttribute('y',44+ifs*.72);itx.setAttribute('font-size',ifs);itx.setAttribute('stroke-width',ifs*.16);
  if(!zoomed){
   for(const [k,G] of Object.entries(GROUPS)){if(k=='eu')continue;const ps=M.pins.filter(p=>G.ids.includes(p.id));
    mk.push({x:ps.reduce((a,p)=>a+p.xy[0],0)/ps.length,y:ps.reduce((a,p)=>a+p.xy[1],0)/ps.length,label:G.name,count:G.ids.reduce((a,id)=>a+(placeById(id)?.photos.length||0),0),cls:'grp',act:'g:'+k})}
