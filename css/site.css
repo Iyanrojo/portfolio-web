@@ -1170,3 +1170,6 @@ body.pi-page .back{color:var(--muted)}
 /* 16:9 stills in two columns; an odd last one takes the full width */
 .wide-grid .ph.has-img{aspect-ratio:16/9}
 .wide-grid .ph:last-child:nth-child(odd){grid-column:1/-1}
+
+/* Self-hosted case film (2.4:1) */
+.case-video{display:block;width:100%;height:auto;aspect-ratio:2.4/1;margin:0 0 28px;background:#000}
