@@ -10,6 +10,8 @@ Edit the English pages, then run this script again: never edit /es/ by hand.
 """
 import datetime, html, json, os, re, subprocess, sys
 from bs4 import BeautifulSoup
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import godard_pages
 
 D = "https://iyanrojo.com"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -193,7 +195,10 @@ def _crumbs(page, lang, parent, parent_es, name):
         {"@type": "ListItem", "position": 1, "name": home, "item": url("index.html", lang)},
         {"@type": "ListItem", "position": 2, "name": pn[0], "item": url(pn[1], lang)},
         {"@type": "ListItem", "position": 3, "name": name, "item": url(page, lang)}]}
+GODARD = {}
 def project_ld(page, lang):
+    g = godard_pages.ld(page, lang, GODARD, url, ME)
+    if g: return g
     es = lang == "es"; L = "es" if es else "en"; u = url(page, lang)
     FILMS = (("Films", "films.html"), ("Films", "films.html"))
     if page == "somos-voces.html":
@@ -320,7 +325,9 @@ def bust(s):
 
 def build():
     ES = {}
-    for k, v in es_dict().items():
+    radio, eps = godard_pages.setup(SEO)   # writes the English pages of the radio section
+    GODARD.update(eps)
+    for k, v in list(es_dict().items()) + list(radio.items()):
         ES[norm(k)] = v
         ES[norm(BeautifulSoup(k, "html.parser").decode())] = v  # same markup as BeautifulSoup writes it
     os.makedirs("es", exist_ok=True)
