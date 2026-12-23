@@ -415,9 +415,9 @@ function drawPins(){
  // the islet is land: fixed place and fixed size on the map, only its name keeps a readable size like the other labels
  const ik=.34,ic=752,iy=345,lf=(mob?18:22)*s,lw=lf*3.5,IB=[ic-Math.max(96*ik,lw),iy-138*ik,ic+Math.max(100*ik,lw),iy+45*ik+lf*1.1];
  $('#infg').setAttribute('transform',`translate(${ic} ${iy}) scale(${ik})`);const itx=$('#infg text'),ifs=lf/ik;itx.setAttribute('y',43+ifs*.74);itx.setAttribute('font-size',ifs);itx.setAttribute('stroke-width',ifs*.16);const ir=$('#infg rect'),iw=Math.max(93,lw/ik);ir.setAttribute('x',-iw);ir.setAttribute('width',2*iw);ir.setAttribute('height',138+43+ifs);
- // the hidden islet: always there, but its name only shows once you come closer
- const tk=.24,tf=(mob?16:19)*s,near=VB[2]<worldVB()[2]*.72,tw=Math.max(60*tk,22*s);$('#tcg').setAttribute('transform',`translate(${TC[0]} ${TC[1]}) scale(${tk})`);
- const tt=$('#tct'),th=$('#tch');tt.setAttribute('y',30+tf/tk*.8);tt.setAttribute('font-size',tf/tk);tt.setAttribute('stroke-width',tf/tk*.16);tt.style.opacity=near?1:0;
+ // the hidden islet: tiny, with a small name
+ const tk=.24,tf=(mob?16:19)*s,tw=Math.max(60*tk,22*s);$('#tcg').setAttribute('transform',`translate(${TC[0]} ${TC[1]}) scale(${tk})`);
+ const tt=$('#tct'),th=$('#tch');tt.setAttribute('y',30+tf/tk*.8);tt.setAttribute('font-size',tf/tk);tt.setAttribute('stroke-width',tf/tk*.16);
  th.setAttribute('x',-tw/tk);th.setAttribute('width',2*tw/tk);th.setAttribute('y',-20-tw/tk);th.setAttribute('height',2*tw/tk);
  if(!zoomed){
   for(const [k,G] of Object.entries(GROUPS)){if(k=='eu')continue;const ps=M.pins.filter(p=>G.ids.includes(p.id));
@@ -431,7 +431,7 @@ function drawPins(){
  for(let it=0;it<80;it++){let moved=false;for(let i=0;i<R.length;i++)for(let j=i+1;j<R.length;j++){const a=R[i],b=R[j];let dx=b.px-a.px,dy=b.py-a.py,d=Math.hypot(dx,dy);
   if(d<minD){if(d<.01){dx=1;dy=0;d=1}const p=(minD-d)/2;a.px-=dx/d*p;a.py-=dy/d*p;b.px+=dx/d*p;b.py+=dy/d*p;moved=true}}if(!moved)break}
  // label placement: greedy, avoid other markers/labels and screen edges
- const fpx=zoomed?(mob?12.5:14):12.5,boxes=mk.map(m=>{const r=m.count?13:6;return [m.px-r,m.py-r,m.px+r,m.py+r]});boxes.push([(IB[0]-ox)/s,(IB[1]-oy)/s,(IB[2]-ox)/s,(IB[3]-oy)/s]);
+ const fpx=zoomed?(mob?12.5:14):12.5,boxes=mk.map(m=>{const r=m.count?13:6;return [m.px-r,m.py-r,m.px+r,m.py+r]});boxes.push([(IB[0]-ox)/s,(IB[1]-oy)/s,(IB[2]-ox)/s,(IB[3]-oy)/s]);{const cx=(TC[0]-ox)/s,cy=(TC[1]-oy)/s,h=(mob?16:19);boxes.push([cx-h*2.8,cy-20*.24/s-8,cx+h*2.8,cy+30*.24/s+h])}
  const ov=(a,b)=>Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
  [...mk].sort((a,b)=>b.count-a.count).forEach(m=>{if(!m.label)return;const r=m.count?11:5,tw=m.label.length*fpx*.62,th=fpx+2,g=6;
   const C=[['r',m.px+r+g,m.py-th/2],['l',m.px-r-g-tw,m.py-th/2],['b',m.px-tw/2,m.py+r+g],['t',m.px-tw/2,m.py-r-g-th]];
