@@ -75,6 +75,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pbox .pl2{margin:30px 0 12px}.pbox .sc{position:relative;height:16px;color:var(--soft);font-size:11px}
 .pbox .sc span{position:absolute;white-space:nowrap;transform:translateX(-50%)}.pbox .sc span:first-child{transform:none}.pbox .sc span:last-child{transform:translateX(-100%)}
 .pbox .tx{margin:44px 0 0;font-size:17px;max-width:52ch}.pbox .g-form{margin:26px 0 0;max-width:460px}.pbox .g-form input{letter-spacing:.02em;text-transform:none;font-size:16px}.pbox .g-form input::placeholder{letter-spacing:.02em}
+.cjq{font-size:clamp(26px,4vw,36px);line-height:1.25;max-width:20em}
 .pbox .st{margin-top:14px;min-height:1.6em;color:var(--red)}
 .hint{position:absolute;left:28px;bottom:24px;z-index:5;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
 .hint .hand{font-size:24px;color:#4b443b}
@@ -211,11 +212,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 @media(max-width:860px){
   .top{padding:calc(12px + env(safe-area-inset-top)) 14px 10px;background:linear-gradient(var(--paper) 55%,rgba(239,232,218,0))}
-  .top{flex-direction:column;gap:11px}.nav{width:100%}.nav button{flex:1 1 auto;white-space:nowrap}
+  .top{flex-direction:column;gap:11px}.nav{width:100%}.nav button{flex-grow:1;white-space:nowrap}
   /* phone: just the percentage, top right; the rest opens on tap */
   .pend{left:auto;right:14px;width:auto;top:calc(1px + env(safe-area-inset-top));padding:8px 0 8px 22px;border:0;background:none;backdrop-filter:none;z-index:6}.pend .r1,.pend .pl2,.pend .pt{display:none}.pend .r2{font-size:16px}
   .brand{font-size:21px;line-height:1}.brand small{display:none}
-  .nav{flex-wrap:nowrap;gap:5px}.nav button{padding:7px 8px;font-size:10.5px;letter-spacing:.04em}
+  .nav{flex-wrap:wrap;gap:5px}#lal,#caj{order:-1}.nav button{flex-basis:40%}#caj{order:-1}.nav button{padding:7px 8px;font-size:10.5px;letter-spacing:.04em}
   .hint{left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));gap:10px 16px}.hint .hand{font-size:20px;width:100%}
   .back{left:auto;right:14px;top:auto;bottom:calc(14px + env(safe-area-inset-bottom));padding:9px 12px}
   /* viewer: photo on top, compact card below */
@@ -309,7 +310,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <div id="app">
   <svg id="map" xmlns="http://www.w3.org/2000/svg"></svg>
   <div class="top"><div class="brand">Esteban Greciet<small class="mono">los lugares de sus diapositivas</small></div>
-    <nav class="nav mono"><button id="lal">Las fotos de tía Lalín</button><button data-ov="ov-ppl">Personas</button><button data-ov="ov-loose" id="nloose">Por años</button></nav></div>
+    <nav class="nav mono"><button id="lal">Las fotos de tía Lalín</button><button data-ov="ov-ppl">Personas</button><button data-ov="ov-loose" id="nloose">Por años</button><button id="caj"></button></nav></div>
   <button class="pend mono" data-ov="ov-pend" id="pend"></button>
   <button class="back mono" id="back">← Todo el mapa</button>
   <div class="hint"><span class="hand" id="hinttxt">Pulsa un lugar para abrir sus fotos</span><span class="leg mono"><span class="a">fotografió</span>&nbsp;&nbsp;&nbsp;<span class="b">vivió</span></span></div>
@@ -327,6 +328,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <div class="ov" id="ov-pend"><button class="x mono">Volver al mapa ✕</button><h2>Estar pendiente</h2><div class="pbox"><div id="pbig"></div>
   <p class="tx" id="ptx"></p>
   <form class="g-form" id="pf" hidden><input id="pm" type="email" required autocomplete="email" placeholder="tu correo" aria-label="Tu correo"><button type="submit">Enviar →</button></form><div class="st mono" id="pst" role="status"></div></div></div>
+<div class="ov" id="ov-caj"><button class="x mono">Volver al mapa ✕</button><h2 id="cjt"></h2><div class="pbox"><p class="hand cjq" id="cjq"></p>
+  <form class="g-form" id="cjf" autocomplete="off"><input id="cji" type="text" placeholder="tu respuesta" aria-label="Tu respuesta" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="submit">Abrir →</button></form><div class="st mono" id="cjs" role="status"></div></div></div>
 <div class="ov" id="ov-loose"><button class="x mono">Volver al mapa ✕</button><h2>Por años</h2><p class="lead mono">Todas las fotos, con lugar o sin él · las fechas son aproximadas</p><div class="loose" id="loosebody"></div></div>
 
 <script>
@@ -335,8 +338,9 @@ const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let KEY=null,D=null;const cache={};
 async function derive(pw){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
  return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(SALT),iterations:ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt'])}
-async function dec(name){const r=await fetch('a/'+name+'.bin');if(!r.ok)throw 0;const buf=new Uint8Array(await r.arrayBuffer());
- return crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},KEY,buf.slice(12))}
+let DKEY=null;const LOCK=new Set();
+async function dec(name){const r=await fetch('a/'+name+'.bin'+(name=='d'?'?v=07c1d475':''));if(!r.ok)throw 0;const buf=new Uint8Array(await r.arrayBuffer());
+ return crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},LOCK.has(name)?DKEY:KEY,buf.slice(12))}
 function imgURL(name){if(!cache[name])cache[name]=dec(name).then(b=>URL.createObjectURL(new Blob([b],{type:'image/jpeg'})));return cache[name]}
 async function tryPw(pw){KEY=await derive(pw.trim().toUpperCase());D=JSON.parse(new TextDecoder().decode(await dec('d')))}
 const gf=document.getElementById('gf'),gm=document.getElementById('gm');
@@ -459,7 +463,7 @@ async function show(){const n=AL.photos[cur],p=D.photos[n];
   g.animate([{opacity:1},{opacity:0}],{duration:750,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>g.remove()}
  fresh=false;vimg.src=u;fitImg();resetZoom(false);vimg.animate([{opacity:0},{opacity:1}],{duration:750,easing:'ease-in-out'});
  imgURL(p.big).then(async b=>{const w=new Image();w.src=b;try{await w.decode()}catch(_){};if(tk==showT)vimg.src=b});
- const pl=placeOf(n),cap1=p.cap?p.cap[0].toUpperCase()+p.cap.slice(1):'',cname=cap1||'Foto '+pad(n),cfold=p.folder=='SUELTAS'?'Sueltas':p.folder=='LALIN'?D.lalin.name:p.folder.split('/').join(' / '),cloc=pl?(pl==D.infancia?'Isla de la Infancia':[pl.name,GROUPS.it.ids.includes(pl.id)?'Italia':'',/(\?)/.test(pl.sub)&&pl.id=='salamir'?'(por confirmar)':''].filter(Boolean).join(', ').replace(', (',' (')):'sin situar';
+ const pl=placeOf(n),cap1=p.cap?p.cap[0].toUpperCase()+p.cap.slice(1):'',cname=cap1||'Foto '+pad(n),cfold=p.folder=='SUELTAS'?'Sueltas':p.folder=='LALIN'?D.lalin.name:p.folder.split('/').join(' / '),cloc=p.loc?p.loc:pl?(pl==D.infancia?'Isla de la Infancia':[pl.name,GROUPS.it.ids.includes(pl.id)?'Italia':'',/(\?)/.test(pl.sub)&&pl.id=='salamir'?'(por confirmar)':''].filter(Boolean).join(', ').replace(', (',' (')):'sin situar';
  stage.querySelector('.fcap').innerHTML=`<b>${esc(cname)}</b>${esc(cfold)} · ${esc(cloc)}`;
  const ids=[...new Set(p.tags.map(t=>t[0]))];
  side.innerHTML=`<button class="x mono">Volver al mapa ✕</button>
@@ -523,7 +527,7 @@ function openPerson(id){const pp=person(id),ovp=$('#ov-ppl').classList.contains(
 
 /* ---------- overlays ---------- */
 /* how much of the archive is up, and the sign-up for the "new photos" email */
-function buildPend(){const n=Object.keys(D.photos).length,T=Math.max(D.total,n),pc=n/T*100,pt=Math.max(1,Math.round(pc))+' %';
+function buildPend(){const n=D.n,T=Math.max(D.total,n),pc=n/T*100,pt=Math.max(1,Math.round(pc))+' %';
  const line='<span class="pl2">'+[0,20,40,60,80,100].map(x=>`<u style="left:${x}%"></u>`).join('')+'<i></i></span>';
  $('#pend').setAttribute('aria-label',`Estar pendiente: ${pt} del archivo subido`);$('#pend').innerHTML=`<span class="r1"><span>Estar pendiente</span><span>→</span></span>${line}<span class="r2"><span><b>${pt}</b><span class="pt"> del archivo subido</span></span></span>`;
  $('#pbig').innerHTML=`<div class="num">${pt} del archivo subido</div>${line}<div class="sc mono">${[0,1,2,3,4,5].map(k=>`<span style="left:${k*20}%">${k*20} %</span>`).join('')}</div>`;
@@ -536,12 +540,29 @@ function buildPend(){const n=Object.keys(D.photos).length,T=Math.max(D.total,n),
   try{const r=await(await fetch(A.u,{method:'POST',body:JSON.stringify({k:A.k,correo:$('#pm').value})})).json();if(!r.ok)throw 0;
    f.hidden=true;st.textContent=r.ya?'Ese correo ya estaba apuntado.':'Apuntado. Te avisaré cuando haya 100 fotos nuevas.'}
   catch(_){st.textContent='No se ha podido apuntar. Revisa el correo y vuelve a probar.'}b.disabled=false}}
+/* the locked drawer: its photos are encrypted with a key that only the riddle's answer opens */
+const plain=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z ]/g,' ').trim().replace(/^(?:(?:soy|eres|es|son|una?|unas|las?) +)+/,'').replace(/ +/g,' ').replace(/s$/,'');
+let CJ=null;
+async function unlock(ans){const C=D.cajon,base=await crypto.subtle.importKey('raw',new TextEncoder().encode(ans),'PBKDF2',false,['deriveKey']),
+  k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(C.salt),iterations:ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);let raw=null;
+ for(const w of C.keys){const b=b64(w);try{raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12));break}catch(_){}}
+ if(!raw)return false;
+ DKEY=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);LOCK.add(C.file);const X=JSON.parse(new TextDecoder().decode(await dec(C.file)));
+ for(const n in X.photos){const p=X.photos[n];LOCK.add(p.big);LOCK.add(p.th);D.photos[n]=p}
+ X.people.forEach(p=>{LOCK.add(p.face);D.people[p.id-1]=p});CJ=X.order;return true}
+function openCaj(){openAlbum({title:D.cajon.name,sub:'',photos:CJ})}
+function buildCaj(){const C=D.cajon,ov=$('#ov-caj'),st=$('#cjs');let bad=0;$('#caj').textContent=C.name;$('#cjt').textContent=C.name;$('#cjq').textContent=C.q;
+ $('#caj').onclick=()=>{if(CJ)return openCaj();ov.classList.add('on');if(matchMedia('(hover:hover)').matches)$('#cji').focus()};
+ $('#cjf').onsubmit=async e=>{e.preventDefault();const a=plain($('#cji').value),b=$('#cjf button');if(!a||b.disabled)return;b.disabled=true;st.textContent='probando la llave…';
+  let ok=false,net=false;try{ok=await unlock(a)}catch(_){net=true}b.disabled=false;
+  if(ok){st.textContent='';$('#cji').value='';$('#cji').blur();ov.classList.remove('on');openCaj()}
+  else st.textContent=net?'No se ha podido abrir. Vuelve a probar.':++bad>1?'No es eso. '+C.hint:'No es eso.'}}
 function buildOverlays(){
- buildPend();
+ buildPend();buildCaj();
  document.querySelectorAll('[data-ov]').forEach(b=>b.onclick=()=>{const o=document.getElementById(b.dataset.ov);o.classList.add('on');lazy(o);0});
  document.querySelectorAll('.ov .x').forEach(b=>b.onclick=()=>b.parentElement.classList.remove('on'));
  $('#lal').onclick=()=>openAlbum({title:D.lalin.name,sub:D.lalin.sub,photos:D.lalin.photos});
- const named=D.people.filter(p=>p.name),multi=D.people.filter(p=>!p.name&&p.photos.length>1),one=D.people.filter(p=>!p.name&&p.photos.length==1);
+ const P=D.people.filter(p=>!p.locked),named=P.filter(p=>p.name),multi=P.filter(p=>!p.name&&p.photos.length>1),one=P.filter(p=>!p.name&&p.photos.length==1);
  const card=p=>`<button class="card" data-p="${p.id}"><div class="ph" data-k="${p.face}"><img alt=""></div><div class="nm ${p.name?'':'unk'}">${esc(p.name||p.code)}</div>${p.note?`<div class="ct">${esc(p.note)}</div>`:''}<div class="ct">${p.photos.length} foto${p.photos.length>1?'s':''}</div></button>`;
  $('#pplbody').innerHTML=(named.length?`<div class="ppl named">${named.map(card).join('')}</div>`:'')+
   `<div class="sec mono">Salen en varias fotos · por identificar</div><div class="ppl">${multi.map(card).join('')}</div>`+
