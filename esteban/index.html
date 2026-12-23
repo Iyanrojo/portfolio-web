@@ -27,6 +27,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .g-in .k{color:var(--soft)}
 .g-in h1{font:300 clamp(54px,9vw,104px)/.95 'Cormorant Garamond',serif;letter-spacing:-.01em;margin:22px 0 10px}
 .g-in .hand{font-size:30px;color:var(--soft)}
+.g-form[hidden]{display:none!important}
 .g-form{margin:46px auto 0;display:flex;align-items:center;border-bottom:1px solid var(--ink);max-width:360px}
 .g-form input{flex:1;min-width:0;border:0;background:transparent;font:15px 'Special Elite',monospace;letter-spacing:.24em;padding:12px 2px;outline:none;color:var(--ink);text-transform:uppercase}
 .g-form input::placeholder{color:#a99d89;letter-spacing:.14em}
@@ -62,11 +63,24 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .nav button{padding:9px 12px;border:1px solid var(--line);background:rgba(239,232,218,.85);backdrop-filter:blur(4px)}
 .nav button:hover{border-color:var(--ink)}
+.pend{position:absolute;left:28px;top:92px;z-index:5;width:272px;text-align:left;padding:12px 14px 13px;border:1px solid var(--line);background:rgba(239,232,218,.88);backdrop-filter:blur(4px)}
+.pend .r1,.pend .r2{display:flex;justify-content:space-between;gap:12px;align-items:baseline;white-space:nowrap}
+.pend .r1 b{font-weight:400;color:var(--red)}.pend .r2{color:var(--soft);font-size:11px}
+.pl2{position:relative;display:block;height:1px;margin:15px 0 13px;background:var(--pencil)}
+.pl2 u{position:absolute;top:-3px;width:1px;height:7px;background:var(--pencil)}
+.pl2 i{position:absolute;left:0;top:-1.5px;height:4px;background:var(--red);width:0;transition:width 1.6s .5s cubic-bezier(.2,.7,.2,1)}
+.pl2 i:after{content:"";position:absolute;right:-5px;top:-3px;width:10px;height:10px;border-radius:50%;background:var(--red)}
+@media(hover:hover){.pend:hover{border-color:var(--ink)}}
+.pbox{max-width:620px;padding-top:22px}.pbox .num{font:300 clamp(30px,5vw,46px)/1.15 'Cormorant Garamond',serif;margin-bottom:8px}
+.pbox .pl2{margin:30px 0 12px}.pbox .sc{position:relative;height:16px;color:var(--soft);font-size:11px}
+.pbox .sc span{position:absolute;transform:translateX(-50%)}.pbox .sc span:first-child{transform:none}.pbox .sc span:last-child{transform:translateX(-100%)}
+.pbox .tx{margin:44px 0 0;font-size:17px;max-width:52ch}.pbox .g-form{margin:26px 0 0;max-width:460px}.pbox .g-form input{letter-spacing:.02em;text-transform:none;font-size:16px}.pbox .g-form input::placeholder{letter-spacing:.02em}
+.pbox .st{margin-top:14px;min-height:1.6em;color:var(--red)}
 .hint{position:absolute;left:28px;bottom:24px;z-index:5;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
 .hint .hand{font-size:24px;color:#4b443b}
 .leg span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:0}
 .leg .a:before{background:var(--red)}.leg .b:before{border:1.2px solid var(--ink)}
-.back{position:absolute;left:28px;top:96px;z-index:5;padding:9px 12px;border:1px solid var(--line);background:rgba(239,232,218,.85);display:none}
+.back{position:absolute;left:28px;top:196px;z-index:5;padding:9px 12px;border:1px solid var(--line);background:rgba(239,232,218,.85);display:none}
 .back.on{display:block}
 .pin{cursor:pointer}
 .pin .d{fill:var(--red)}
@@ -197,6 +211,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 @media(max-width:860px){
   .top{padding:calc(12px + env(safe-area-inset-top)) 14px 10px;background:linear-gradient(var(--paper) 55%,rgba(239,232,218,0))}
+  .pend{left:14px;right:14px;width:auto;top:calc(58px + env(safe-area-inset-top));padding:10px 12px 11px}.pend .pl2{margin:12px 0 11px}
   .brand{font-size:21px;line-height:1}.brand small{display:none}
   .nav{flex-wrap:nowrap;gap:5px}.nav button{padding:7px 8px;font-size:10.5px;letter-spacing:.04em}
   .hint{left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));gap:10px 16px}.hint .hand{font-size:20px;width:100%}
@@ -293,6 +308,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <svg id="map" xmlns="http://www.w3.org/2000/svg"></svg>
   <div class="top"><div class="brand">Esteban Greciet<small class="mono">los lugares de sus diapositivas</small></div>
     <nav class="nav mono"><button data-ov="ov-bio">El abuelo</button><button data-ov="ov-ppl">Personas</button><button data-ov="ov-loose" id="nloose">Por años</button></nav></div>
+  <button class="pend mono" data-ov="ov-pend" id="pend"></button>
   <button class="back mono" id="back">← Todo el mapa</button>
   <div class="hint"><span class="hand" id="hinttxt">Pulsa un lugar para abrir sus fotos</span><span class="leg mono"><span class="a">fotografió</span>&nbsp;&nbsp;&nbsp;<span class="b">vivió</span></span></div>
 </div>
@@ -307,6 +323,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <div class="ov" id="ov-bio"><button class="x mono">Volver al mapa ✕</button><div class="bio"></div></div>
 <div class="ov" id="ov-ppl"><button class="x mono">Volver al mapa ✕</button><h2>Personas</h2><p class="lead mono">Pulsa una cara para ver todas sus fotos</p><div id="pplbody"></div>
   <div class="ask"><p>¿Reconoces a alguien? Escríbeme con su número (P1, P2…) y su nombre, y lo iré poniendo en todas sus fotos.</p><a class="btn" href="mailto:hola@iyanrojo.com?subject=Archivo%20del%20abuelo%20%C2%B7%20personas">Escribir a Iyán</a></div></div>
+<div class="ov" id="ov-pend"><button class="x mono">Volver al mapa ✕</button><h2>Estar pendiente</h2><div class="pbox"><div id="pbig"></div>
+  <p class="tx" id="ptx"></p>
+  <form class="g-form" id="pf" hidden><input id="pm" type="email" required autocomplete="email" placeholder="tu correo" aria-label="Tu correo"><button type="submit">Avísame →</button></form><div class="st mono" id="pst" role="status"></div></div></div>
 <div class="ov" id="ov-loose"><button class="x mono">Volver al mapa ✕</button><h2>Por años</h2><p class="lead mono">Todas las fotos, con lugar o sin él · las fechas son aproximadas</p><div class="loose" id="loosebody"></div></div>
 
 <script>
@@ -502,7 +521,23 @@ function openPerson(id){const pp=person(id),ovp=$('#ov-ppl').classList.contains(
  $('#gal').classList.add('on')}
 
 /* ---------- overlays ---------- */
+const mil=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.');
+/* how much of the archive is up, and the sign-up for the "new photos" email */
+function buildPend(){const n=Object.keys(D.photos).length,T=Math.max(D.total,n),pc=n/T*100,pt=Math.max(1,Math.round(pc))+' %';
+ const line='<span class="pl2">'+[0,20,40,60,80,100].map(x=>`<u style="left:${x}%"></u>`).join('')+'<i></i></span>';
+ $('#pend').innerHTML=`<span class="r1"><span>Estar pendiente →</span><b>${pt}</b></span>${line}<span class="r2"><span>${mil(n)} fotos subidas</span><span>de unas ${mil(T)}</span></span>`;
+ $('#pbig').innerHTML=`<div class="num">${mil(n)} fotos subidas<br>de unas ${mil(T)}</div>${line}<div class="sc mono">${[0,1,2,3,4,5].map(k=>`<span style="left:${k*20}%">${mil(Math.round(T*k/5))}</span>`).join('')}</div>`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.pl2 i').forEach(i=>i.style.width=pc+'%')));
+ const A=D.avisos,tx=$('#ptx'),st=$('#pst'),f=$('#pf');
+ tx.textContent='El total es un cálculo aproximado. La línea avanza con cada foto que se sube.';
+ fetch(A.u+'?familia='+encodeURIComponent(A.k)).then(r=>r.json()).then(r=>{if(!r.ok||!r.familia)return;
+  tx.textContent='Deja tu correo y te escribiré cada vez que haya 100 fotos nuevas. Nada más, y puedes darte de baja cuando quieras.';f.hidden=false}).catch(()=>{});
+ f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');if(b.disabled)return;b.disabled=true;st.textContent='Apuntando…';
+  try{const r=await(await fetch(A.u,{method:'POST',body:JSON.stringify({k:A.k,correo:$('#pm').value})})).json();if(!r.ok)throw 0;
+   f.hidden=true;st.textContent=r.ya?'Ese correo ya estaba apuntado.':'Apuntado. Te avisaré cuando haya 100 fotos nuevas.'}
+  catch(_){st.textContent='No se ha podido apuntar. Revisa el correo y vuelve a probar.'}b.disabled=false}}
 function buildOverlays(){
+ buildPend();
  document.querySelectorAll('[data-ov]').forEach(b=>b.onclick=()=>{const o=document.getElementById(b.dataset.ov);o.classList.add('on');lazy(o);0});
  document.querySelectorAll('.ov .x').forEach(b=>b.onclick=()=>b.parentElement.classList.remove('on'));
  $('#ov-bio .bio').innerHTML=`<div>${phHTML(D.photos[148]).replace('data-k="'+D.photos[148].th+'"','data-k="'+D.photos[148].big+'"')}<p class="hand" style="font-size:22px;color:var(--soft);margin-top:12px">Esteban en Santiago de Chile · nº 148</p></div><div><h2 style="margin-top:0">El abuelo</h2>${D.bio.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`;
