@@ -4,7 +4,6 @@ build_es.py calls this module, so publishing a programme is: add its JSON, run p
 In the JSON every text is a pair [English, Spanish]. See tools/GODARD.md.
 """
 import glob, html, json, os
-from PIL import Image
 D = "https://iyanrojo.com"
 INDEX = "mama-quien-es-godard.html"
 NAME = "Mamá, ¿quién es Godard?"
@@ -77,12 +76,6 @@ def entry(e, eps):
         i, html.escape(n[1]), t("Trailer for %s (%s, YouTube)" % (html.escape(n[0], quote=False), b), "Tráiler de %s (%s, YouTube)" % (html.escape(n[1], quote=False), b))) for n, i, b in e.get("trailers", []))
     songs = "".join('<li><a href="%s" target="_blank" rel="noopener"><b>%s</b> %s</a><span>%s</span></li>' % (html.escape(u), a, b, t(*c)) for a, b, u, c in e["music"])
     films = "".join("<li><b>%s</b><span>%s</span></li>" % (t(*f[0]), ", ".join(x for x in f[1:] if x)) for f in e["films"])
-    ph = e.get("photo"); photo = ""   # one of Iyán's own photographs: [file, project page or ""]
-    if ph:
-        cap = t("Photograph by Iyán Rojo", "Fotografía de Iyán Rojo")
-        if ph[1]: cap = '<a href="%s">%s</a>' % (ph[1], cap)
-        w, h = Image.open(ph[0]).size
-        photo = '<figure class="own"><img src="%s" width="%d" height="%d" loading="lazy" alt="%s"><figcaption>%s</figcaption></figure>' % (ph[0], w, h, t("Photograph by Iyán Rojo", "Fotografía de Iyán Rojo"), cap)
     i = eps.index(e); other = eps[i + 1] if i + 1 < len(eps) else eps[0]
     out(e["slug"] + ".html", "\n".join([
         '<a class="home" href="%s" style="--on:%s">%s</a>' % (INDEX, e["ink"], NAME), "<main>", cover(e, "h1"),
@@ -93,7 +86,6 @@ def entry(e, eps):
             e["ivoox"], t("Play", "Reproducir")),
         '<section class="videos n%d">%s</section>' % (len(e.get("trailers", [])), vids) if vids else "",
         '<section class="told"><h2>%s</h2><div>%s</div></section>' % (t("In the programme", "En el programa"), "".join("<p>%s</p>" % t(*x) for x in e["talk"])),
-        photo,
         '<section class="more"><h2>%s</h2>%s</section>' % (t("To find out more", "Para saber más"), "".join("<div><h3>%s</h3><p>%s</p></div>" % (t(*h), t(*b)) for h, b in e["more"])),
         '<section class="lists"><div><h2>%s</h2><ul>%s</ul></div><div><h2>%s</h2><ul>%s</ul></div></section>' % (t("Films", "Películas"), films, t("Music, on YouTube", "Música, en YouTube"), songs),
         forms(e["slug"]), cover(other, "h2", True), "</main>"]), e)
