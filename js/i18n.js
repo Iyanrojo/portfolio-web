@@ -638,6 +638,10 @@ var ES = {
   "More than 300,000 organic views.": "Más de 300.000 visualizaciones orgánicas.",
   "Watch on Instagram": "Ver en Instagram",
   "Watch on YouTube": "Ver en YouTube",
+  // Film: Remesal
+  "Documentary piece · Fencing": "Pieza documental · Esgrima",
+  "With Ana Remesal": "Con Ana Remesal",
+  "Ana Remesal took up fencing when she was ten or eleven. In black and white, she talks about her coach, the piste and what she gives up to compete.": "Ana Remesal empezó en la esgrima con diez u once años. En blanco y negro, habla de su maestro, de la pista y de lo que deja a un lado para competir.",
   // Case: Golf Santa Marina
   "Direction and edit: Iyán Rojo": "Realización y montaje: Iyán Rojo",
   "Promotional film, 25th anniversary": "Vídeo de promoción, 25 aniversario",
