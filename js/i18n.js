@@ -638,6 +638,9 @@ var ES = {
   "More than 300,000 organic views.": "Más de 300.000 visualizaciones orgánicas.",
   "Watch on Instagram": "Ver en Instagram",
   "Watch on YouTube": "Ver en YouTube",
+  // Case: Golf Santa Marina
+  "Promotional film, 25th anniversary": "Vídeo de promoción, 25 aniversario",
+  "A promotional film for the event marking the 25th anniversary of Golf Santa Marina: the course, the players and the small gestures of the game.": "Vídeo de promoción para el evento del 25 aniversario de Golf Santa Marina: el campo, los jugadores y los pequeños gestos del juego.",
   // Case: Bienvenido al futuro
   "Rural promotion campaign · Calidad Rural · 2026": "Campaña de promoción rural · Calidad Rural · 2026",
   "The latest technology has always been in the countryside. A short film that presents rural life like a product launch, to get people to look at it, visit it and choose it.": "La última tecnología siempre estuvo en el campo. Una pieza que presenta la vida rural como el lanzamiento de un producto, para que la gente la mire, la visite y la elija.",

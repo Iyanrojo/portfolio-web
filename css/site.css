@@ -1166,3 +1166,7 @@ body.pi-page .back{color:var(--muted)}
 .ct-def a{color:var(--ink-2);text-decoration:none}.ct-def a:hover{color:var(--ink);text-decoration:underline}
 .ct *{font-style:normal}
 @media (max-width:760px){.ct-grid{grid-template-columns:1fr}.ct-portrait{max-width:220px}}
+
+/* 16:9 stills in two columns; an odd last one takes the full width */
+.wide-grid .ph.has-img{aspect-ratio:16/9}
+.wide-grid .ph:last-child:nth-child(odd){grid-column:1/-1}
