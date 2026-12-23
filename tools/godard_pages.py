@@ -4,6 +4,7 @@ build_es.py calls this module, so publishing a programme is: add its JSON, run p
 In the JSON every text is a pair [English, Spanish]. See tools/GODARD.md.
 """
 import glob, html, json, os
+from PIL import Image
 D = "https://iyanrojo.com"
 INDEX = "mama-quien-es-godard.html"
 NAME = "Mamá, ¿quién es Godard?"
@@ -29,7 +30,7 @@ SHELL = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <title>x</title>
 <meta name="description" content="x">
 <!-- SEO --><!-- /SEO -->
@@ -57,8 +58,8 @@ def when(e):
 
 def cover(e, tag, link=False):
     """Full-width cover: original artwork photos/gd-<n>.svg (or the file in "cover") with the title on it."""
-    inner = '<img src="%s" alt="" style="object-position:%s 50%%"><div class="cover-t"><p>%s</p><%s>%s</%s>%s</div>' % (
-        e.get("cover", "photos/gd-%d.svg" % e["n"]), e.get("pos", "50%"), when(e), tag, t(*e["title"]), tag, "" if link else "<p class=\"lead\">%s</p>" % t(*e["lead"]))
+    inner = '<img src="%s" alt="%s"%s style="object-position:%s 50%%"><div class="cover-t"><p>%s</p><%s>%s</%s>%s</div>' % (
+        e.get("cover", "photos/gd-%d.svg" % e["n"]), "" if link else t("Illustration for the programme: %s" % e["title"][0], "Ilustración del programa: %s" % e["title"][1]), ' loading="lazy"' if link else "", e.get("pos", "50%"), when(e), tag, t(*e["title"]), tag, "" if link else "<p class=\"lead\">%s</p>" % t(*e["lead"]))
     st = ' style="--bg:%s;--on:%s"' % (e["bg"], e["ink"])
     return '<a class="cover" href="%s.html"%s>%s</a>' % (e["slug"], st, inner) if link else '<header class="cover"%s>%s</header>' % (st, inner)
 
@@ -68,14 +69,20 @@ def forms(slug):
         p = t('Which film, series or director should we talk about? Write to <a href="%s">hola@iyanrojo.com</a>.' % MAIL, '¿De qué película, serie o cineasta deberíamos hablar? Escribe a <a href="%s">hola@iyanrojo.com</a>.' % MAIL)
     else:
         h = t("What did you think?", "¿Qué te ha parecido?")
-        p = t('If you have seen it, tell me: <a href="%s">hola@iyanrojo.com</a>.' % MAIL, 'Si la has visto, cuéntamelo: <a href="%s">hola@iyanrojo.com</a>.' % MAIL)
+        p = t('If you have seen it, tell us: <a href="%s">hola@iyanrojo.com</a>.' % MAIL, 'Si la has visto, cuéntanoslo: <a href="%s">hola@iyanrojo.com</a>.' % MAIL)
     return '<section class="talkback"><div id="gd-comments" data-slug="%s"><h2>%s</h2><p>%s</p></div><div id="gd-news"></div></section>' % (slug, h, p)
 
 def entry(e, eps):
     vids = "".join('<figure><iframe src="https://www.youtube-nocookie.com/embed/%s?rel=0" title="%s" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe><figcaption>%s</figcaption></figure>' % (
         i, html.escape(n[1]), t("Trailer for %s (%s, YouTube)" % (html.escape(n[0], quote=False), b), "Tráiler de %s (%s, YouTube)" % (html.escape(n[1], quote=False), b))) for n, i, b in e.get("trailers", []))
     songs = "".join('<li><a href="%s" target="_blank" rel="noopener"><b>%s</b> %s</a><span>%s</span></li>' % (html.escape(u), a, b, t(*c)) for a, b, u, c in e["music"])
-    films = "".join("<li><b>%s</b><span>%s, %s</span></li>" % (t(*f[0]), f[1], f[2]) for f in e["films"])
+    films = "".join("<li><b>%s</b><span>%s</span></li>" % (t(*f[0]), ", ".join(x for x in f[1:] if x)) for f in e["films"])
+    ph = e.get("photo"); photo = ""   # one of Iyán's own photographs: [file, project page or ""]
+    if ph:
+        cap = t("Photograph by Iyán Rojo", "Fotografía de Iyán Rojo")
+        if ph[1]: cap = '<a href="%s">%s</a>' % (ph[1], cap)
+        w, h = Image.open(ph[0]).size
+        photo = '<figure class="own"><img src="%s" width="%d" height="%d" loading="lazy" alt="%s"><figcaption>%s</figcaption></figure>' % (ph[0], w, h, t("Photograph by Iyán Rojo", "Fotografía de Iyán Rojo"), cap)
     i = eps.index(e); other = eps[i + 1] if i + 1 < len(eps) else eps[0]
     out(e["slug"] + ".html", "\n".join([
         '<a class="home" href="%s" style="--on:%s">%s</a>' % (INDEX, e["ink"], NAME), "<main>", cover(e, "h1"),
@@ -86,14 +93,15 @@ def entry(e, eps):
             e["ivoox"], t("Play", "Reproducir")),
         '<section class="videos n%d">%s</section>' % (len(e.get("trailers", [])), vids) if vids else "",
         '<section class="told"><h2>%s</h2><div>%s</div></section>' % (t("In the programme", "En el programa"), "".join("<p>%s</p>" % t(*x) for x in e["talk"])),
+        photo,
         '<section class="more"><h2>%s</h2>%s</section>' % (t("To find out more", "Para saber más"), "".join("<div><h3>%s</h3><p>%s</p></div>" % (t(*h), t(*b)) for h, b in e["more"])),
         '<section class="lists"><div><h2>%s</h2><ul>%s</ul></div><div><h2>%s</h2><ul>%s</ul></div></section>' % (t("Films", "Películas"), films, t("Music, on YouTube", "Música, en YouTube"), songs),
         forms(e["slug"]), cover(other, "h2", True), "</main>"]), e)
 
 def index(eps):
     out(INDEX, "\n".join(['<main><header class="front"><h1>%s</h1><p>%s</p></header>' % (NAME,
-        t("Film on the radio, every Thursday. Iyán Rojo’s section in Muy Nuestro, with Samira Hidalgo, on Onda Occidental Cantabria.",
-          "Cine en la radio, cada jueves. La sección de Iyán Rojo en Muy Nuestro, con Samira Hidalgo, en Onda Occidental Cantabria.")),
+        t("Every Thursday we talk about film on the radio, in Muy Nuestro, with Samira Hidalgo, on Onda Occidental Cantabria. Here you can listen to each programme and read on.",
+          "Cada jueves hablamos de cine en la radio, en Muy Nuestro, con Samira Hidalgo, en Onda Occidental Cantabria. Aquí puedes escuchar cada programa y seguir leyendo.")),
         "".join(cover(e, "h2", True) for e in eps), forms("general"), "</main>"]))
 
 def setup(SEO):
@@ -117,13 +125,15 @@ def ld(page, lang, eps, url, me):
               "url": url(INDEX, lang), "inLanguage": "es", "author": me, "image": D + "/photos/godard.png",
               "genre": "Cine", "isPartOf": {"@type": "RadioSeries", "name": "Muy Nuestro, con Samira Hidalgo", "url": FEED},
               "productionCompany": {"@type": "Organization", "name": "Onda Occidental Cantabria", "url": "https://www.ondaoccidental.es/"}}
-    if page == INDEX: return [series]
+    if page == INDEX:
+        return [series, {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": e["title"][i], "url": url(e["slug"] + ".html", lang)}
+                for k, e in enumerate(sorted(eps.values(), key=lambda e: -e["n"]))]}]
     e = eps.get(page)
     if not e: return None
     u = url(page, lang)
     return [series, {"@type": "BlogPosting", "@id": u + "#post", "headline": e["title"][i], "description": e["seo"][i], "url": u, "mainEntityOfPage": u,
              "inLanguage": lang, "datePublished": e["date"], "author": me, "image": D + "/photos/gd-%d.png" % e["n"],
-             "about": [{"@type": "Movie", "name": f[0][i], "dateCreated": f[2], "director": {"@type": "Person", "name": f[1]}} for f in e["films"]],
+             "about": [{"@type": "Movie", "name": f[0][i], **({"dateCreated": f[2]} if f[2] else {}), "director": {"@type": "Person", "name": f[1]}} for f in e["films"]],
              "isPartOf": {"@id": series["@id"]},
              "associatedMedia": {"@type": "RadioEpisode", "episodeNumber": e["n"], "name": "Muy Nuestro, programa %d" % e["n"], "url": e["link"], "datePublished": e["date"], "inLanguage": "es"}},
             {"@type": "BreadcrumbList", "itemListElement": [

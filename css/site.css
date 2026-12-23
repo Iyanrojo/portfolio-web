@@ -1173,3 +1173,5 @@ body.pi-page .back{color:var(--muted)}
 
 /* Self-hosted case film (2.4:1) */
 .case-video{display:block;width:100%;height:auto;aspect-ratio:2.4/1;margin:0 0 28px;background:#000}
+
+@media (max-width:600px){header nav ul{gap:8px 11px}header nav a{letter-spacing:.03em}}
