@@ -65,7 +65,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nav button:hover{border-color:var(--ink)}
 .pend{position:absolute;left:28px;top:92px;z-index:5;width:272px;text-align:left;padding:12px 14px 13px;border:1px solid var(--line);background:rgba(239,232,218,.88);backdrop-filter:blur(4px)}
 .pend .r1,.pend .r2{display:flex;justify-content:space-between;gap:12px;align-items:baseline;white-space:nowrap}
-.pend .r1 b{font-weight:400;color:var(--red)}.pend .r2{color:var(--soft);font-size:11px}
+.pend b{font-weight:400;color:var(--red)}.pend .r2{color:var(--soft);font-size:11px}
 .pl2{position:relative;display:block;height:1px;margin:15px 0 13px;background:var(--pencil)}
 .pl2 u{position:absolute;top:-3px;width:1px;height:7px;background:var(--pencil)}
 .pl2 i{position:absolute;left:0;top:-1.5px;height:4px;background:var(--red);width:0;transition:width 1.6s .5s cubic-bezier(.2,.7,.2,1)}
@@ -325,7 +325,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div class="ask"><p>¿Reconoces a alguien? Escríbeme con su número (P1, P2…) y su nombre, y lo iré poniendo en todas sus fotos.</p><a class="btn" href="mailto:hola@iyanrojo.com?subject=Archivo%20del%20abuelo%20%C2%B7%20personas">Escribir a Iyán</a></div></div>
 <div class="ov" id="ov-pend"><button class="x mono">Volver al mapa ✕</button><h2>Estar pendiente</h2><div class="pbox"><div id="pbig"></div>
   <p class="tx" id="ptx"></p>
-  <form class="g-form" id="pf" hidden><input id="pm" type="email" required autocomplete="email" placeholder="tu correo" aria-label="Tu correo"><button type="submit">Avísame →</button></form><div class="st mono" id="pst" role="status"></div></div></div>
+  <form class="g-form" id="pf" hidden><input id="pm" type="email" required autocomplete="email" placeholder="tu correo" aria-label="Tu correo"><button type="submit">Enviar →</button></form><div class="st mono" id="pst" role="status"></div></div></div>
 <div class="ov" id="ov-loose"><button class="x mono">Volver al mapa ✕</button><h2>Por años</h2><p class="lead mono">Todas las fotos, con lugar o sin él · las fechas son aproximadas</p><div class="loose" id="loosebody"></div></div>
 
 <script>
@@ -524,16 +524,16 @@ function openPerson(id){const pp=person(id),ovp=$('#ov-ppl').classList.contains(
 /* how much of the archive is up, and the sign-up for the "new photos" email */
 function buildPend(){const n=Object.keys(D.photos).length,T=Math.max(D.total,n),pc=n/T*100,pt=Math.max(1,Math.round(pc))+' %';
  const line='<span class="pl2">'+[0,20,40,60,80,100].map(x=>`<u style="left:${x}%"></u>`).join('')+'<i></i></span>';
- $('#pend').innerHTML=`<span class="r1"><span>Estar pendiente →</span><b>${pt}</b></span>${line}<span class="r2"><span>del archivo ya está subido</span></span>`;
- $('#pbig').innerHTML=`<div class="num">${pt} del archivo<br>ya está subido</div>${line}<div class="sc mono">${[0,1,2,3,4,5].map(k=>`<span style="left:${k*20}%">${k*20} %</span>`).join('')}</div>`;
+ $('#pend').innerHTML=`<span class="r1"><span>Estar pendiente</span><span>→</span></span>${line}<span class="r2"><span><b>${pt}</b> del archivo subido</span></span>`;
+ $('#pbig').innerHTML=`<div class="num">${pt} del archivo subido</div>${line}<div class="sc mono">${[0,1,2,3,4,5].map(k=>`<span style="left:${k*20}%">${k*20} %</span>`).join('')}</div>`;
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.pl2 i').forEach(i=>i.style.width=pc+'%')));
  const A=D.avisos,tx=$('#ptx'),st=$('#pst'),f=$('#pf');
  tx.textContent='El porcentaje es un cálculo aproximado. La línea avanza con cada foto que se sube.';
  fetch(A.u+'?familia='+encodeURIComponent(A.k)).then(r=>r.json()).then(r=>{if(!r.ok||!r.familia)return;
-  tx.textContent='Deja tu correo y te escribiré cada vez que haya más de 100 fotos nuevas. Nada más, y puedes darte de baja cuando quieras.';f.hidden=false}).catch(()=>{});
+  tx.textContent='Avísame cuando haya 100 fotos nuevas';f.hidden=false}).catch(()=>{});
  f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');if(b.disabled)return;b.disabled=true;st.textContent='Apuntando…';
   try{const r=await(await fetch(A.u,{method:'POST',body:JSON.stringify({k:A.k,correo:$('#pm').value})})).json();if(!r.ok)throw 0;
-   f.hidden=true;st.textContent=r.ya?'Ese correo ya estaba apuntado.':'Apuntado. Te avisaré cuando haya más de 100 fotos nuevas.'}
+   f.hidden=true;st.textContent=r.ya?'Ese correo ya estaba apuntado.':'Apuntado. Te avisaré cuando haya 100 fotos nuevas.'}
   catch(_){st.textContent='No se ha podido apuntar. Revisa el correo y vuelve a probar.'}b.disabled=false}}
 function buildOverlays(){
  buildPend();
