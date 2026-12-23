@@ -34,7 +34,6 @@
     if (/gallery|dos-amigos|tierra-de-nadie|calima|exhibition/.test(p)) return 'Fotografía';
     if (/films|tierra\.html/.test(p)) return 'Films';
     if (/work|bienvenido|nueva-vida|eurosocial|free-tour/.test(p)) return 'Encargos';
-    if (/godard/.test(p)) return 'Radio';
     if (/contact/.test(p)) return 'Contacto';
     return 'Inicio';
   }

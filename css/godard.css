@@ -1,0 +1,60 @@
+/* «Mamá, ¿quién es Godard?»: a site of its own. White page, black type; the only colour is each programme's cover. */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#000;font:400 17px/1.6 Archivo,Helvetica,Arial,sans-serif;--pad:clamp(20px,4vw,64px)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}
+h1,h2,h3{font-weight:600;font-stretch:116%;letter-spacing:-.02em;text-wrap:balance}
+.home{position:absolute;z-index:2;top:0;left:0;padding:22px var(--pad);color:var(--on);font-weight:600;font-stretch:116%;text-decoration:none}
+
+.front{padding:clamp(28px,5vw,64px) var(--pad) clamp(36px,5vw,72px)}
+.front h1{font-size:clamp(46px,11.6vw,196px);line-height:.92;letter-spacing:-.045em}
+.front p{margin-top:clamp(22px,3vw,40px);max-width:46ch;font-size:clamp(18px,1.7vw,24px);line-height:1.45}
+
+.cover{display:flex;flex-direction:column;background:var(--bg);color:var(--on);text-decoration:none}
+.cover img{display:block;width:100%;aspect-ratio:16/7;object-fit:cover}
+.cover-t{padding:clamp(18px,2vw,32px) var(--pad) var(--pad);max-width:1180px}
+.cover-t h1,.cover-t h2{font-size:clamp(34px,5.4vw,88px);line-height:1;letter-spacing:-.035em}
+.cover-t p{margin-bottom:12px;font-size:15px}
+.cover-t .lead{margin:18px 0 0;max-width:44ch;font-size:clamp(17px,1.5vw,22px);line-height:1.45}
+@media (max-width:700px){.cover img{aspect-ratio:1}}
+@media (hover:hover){a.cover:hover h2{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.12em}}
+
+.listen{display:grid;grid-template-columns:1fr 1.4fr;gap:24px var(--pad);align-items:center;padding:clamp(28px,3.4vw,48px) var(--pad);background:#000;color:#fff}
+.listen h2{font-size:clamp(24px,2.6vw,38px);line-height:1.1;margin-bottom:8px}
+.gd-player{display:flex;justify-content:flex-end}
+.gd-player button{display:flex;align-items:center;gap:14px;font:600 19px/1 Archivo,sans-serif;font-stretch:116%;background:#fff;color:#000;border:0;border-radius:99px;padding:22px 34px;cursor:pointer}
+.gd-player button::before{content:"";border:solid transparent;border-width:9px 0 9px 15px;border-left-color:currentColor}
+.gd-player iframe{width:100%;height:200px;border:0;background:#fff}
+
+.videos{display:grid;gap:var(--pad);padding:var(--pad)}
+.videos.n2{grid-template-columns:2fr 1fr;align-items:end}
+.videos iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.videos figcaption{margin-top:10px;font-size:14px;color:#666}
+
+.told,.more,.lists,.talkback{padding:clamp(40px,5.5vw,88px) var(--pad)}
+.told h2,.more>h2,.lists h2,.talkback h2{font-size:clamp(28px,3.6vw,54px);line-height:1.05;margin-bottom:clamp(22px,3vw,44px)}
+.told>div{display:grid;grid-template-columns:repeat(3,1fr);gap:24px clamp(28px,3.4vw,56px)}
+.more{background:var(--bg);color:var(--on)}
+.more>div{display:grid;grid-template-columns:1fr 1.6fr;gap:8px var(--pad);padding:clamp(20px,2.2vw,32px) 0;border-top:1px solid currentColor}
+.more h3{font-size:clamp(21px,2vw,30px);line-height:1.15}
+.more p{max-width:68ch}
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:48px var(--pad)}
+.lists ul{list-style:none}
+.lists li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 20px;padding:13px 0;border-top:1px solid #000}
+.lists b{font-size:19px;font-weight:600}
+.lists span{color:#555;font-size:15px}
+.lists a{text-decoration:none}.lists a:hover{text-decoration:underline}
+.talkback{border-top:1px solid #000}
+.talkback p{font-size:clamp(18px,1.7vw,22px)}
+.talkback.two{display:grid;grid-template-columns:1fr 1fr;gap:48px var(--pad)}
+.gd-form{display:grid;gap:12px;margin-top:20px}
+.gd-form input:not([type=checkbox]),.gd-form textarea{font:inherit;width:100%;padding:13px;border:1px solid #000;border-radius:0;background:#fff;color:#000}
+.gd-form label{font-size:14px}.gd-form .hp{position:absolute;left:-9999px}
+.gd-form button{justify-self:start;font:600 17px/1 Archivo,sans-serif;background:#000;color:#fff;border:0;border-radius:99px;padding:17px 28px;cursor:pointer}
+.gd-c{padding:16px 0;border-top:1px solid #ccc}.gd-c p{white-space:pre-line;font-size:17px}
+
+footer{display:flex;justify-content:space-between;padding:26px var(--pad);font-size:15px}
+footer a{text-decoration:none}
+@media (max-width:860px){.listen,.videos.n2,.told>div,.more>div,.lists,.talkback.two{grid-template-columns:1fr}.gd-player{justify-content:flex-start}}

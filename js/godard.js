@@ -52,6 +52,7 @@
   }
   var n = $('gd-news');
   if (n) {
+    n.parentNode.classList.add('two');
     var h = document.createElement('h2'), p = document.createElement('p'); h.textContent = T.nh; p.textContent = T.np; n.append(h, p);
     n.appendChild(form('<input name="correo" type="email" maxlength="200" required aria-label="' + T.email + '" placeholder="' + T.email + '" autocomplete="email">', { tipo: 'alta' }, T.nok));
   }

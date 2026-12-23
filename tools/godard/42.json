@@ -84,14 +84,6 @@
    ]
   ]
  ],
- "trailer": [
-  [
-   "‘Her’, trailer",
-   "«Her», tráiler"
-  ],
-  "Warner Bros.",
-  "https://www.youtube.com/watch?v=ne6p6MfLBxc"
- ],
  "films": [
   [
    [
@@ -116,6 +108,27 @@
    ],
    "Spike Jonze",
    "1999"
+  ]
+ ],
+ "bg": "#f3b6ad",
+ "ink": "#5b1026",
+ "pos": "64%",
+ "trailers": [
+  [
+   [
+    "Her",
+    "Her"
+   ],
+   "ne6p6MfLBxc",
+   "Warner Bros."
+  ],
+  [
+   [
+    "The Lobster",
+    "Langosta"
+   ],
+   "vU29VfayDMw",
+   "Rotten Tomatoes Trailers"
   ]
  ]
 }

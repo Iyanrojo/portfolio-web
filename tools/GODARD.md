@@ -13,3 +13,8 @@ Reglas del contenido
 - Si en un programa par no sale Iyán, no se crea entrada.
 
 Comentarios y boletín: `js/godard.js`, variable `API` (dirección del Apps Script; el código está en los documentos del proyecto WEBSITE).
+
+Estado: prueba oculta (dic. 2026)
+- Es una web aparte, sin enlace en el menú, con noindex y fuera del sitemap. NO enlazarla ni quitar el noindex hasta que Iyán lo pida.
+- Diseño propio en `css/godard.css`. Campos visuales del JSON: `bg` (color de la portada), `ink` (color del texto encima), `pos` (parte de la portada que se ve en móvil) y `trailers` [[título en inglés, título en español], id de YouTube, canal], siempre tráileres publicados por la distribuidora si existen.
+- Portada: dibujo original y abstracto `photos/gd-<número>.svg` (viewBox 0 -50 1600 700; el título va debajo, no encima) y su versión `photos/gd-<número>.png` (1200×630). Nunca imitar el cartel ni un personaje. Si hay una imagen con permiso, ponerla en `cover`.

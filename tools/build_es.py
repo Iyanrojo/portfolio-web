@@ -327,6 +327,7 @@ def build():
     ES = {}
     radio, eps = godard_pages.setup(SEO)   # writes the English pages of the radio section
     GODARD.update(eps)
+    HIDDEN.update(list(eps) + [godard_pages.INDEX])   # test: reachable only with the link (also noindex in the page)
     for k, v in list(es_dict().items()) + list(radio.items()):
         ES[norm(k)] = v
         ES[norm(BeautifulSoup(k, "html.parser").decode())] = v  # same markup as BeautifulSoup writes it
