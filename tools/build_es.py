@@ -361,6 +361,12 @@ def build():
                 v = tag.get(attr)
                 if isinstance(v, str) and v.startswith(ASSET_PREFIXES):
                     tag[attr] = "../" + v
+            if tag.get("srcset"):
+                tag["srcset"] = re.sub(r"(^|, )(?=%s)" % "|".join(map(re.escape, ASSET_PREFIXES)), r"\1../", tag["srcset"])
+            for attr in ("alt", "aria-label"):
+                v = tag.get(attr)
+                if v and ES.get(norm(v), v) != v and "<" not in ES[norm(v)]:
+                    tag[attr] = html.unescape(ES[norm(v)])
         root = soup.new_tag("script"); root.string = "window.ROOT='../';"
         soup.head.append(root)
         out = set_head(str(soup), page, "es")   # Spanish title, description, canonical and Open Graph

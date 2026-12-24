@@ -45,6 +45,7 @@ Lo eligió Iyán el 24 de diciembre de 2026 (opción C): hueso `#efece1`, rojo `
 - `pull`: [inglés, español], una frase del propio artículo, copiada tal cual, para la banda roja. Corta y rara; nunca una moraleja.
 
 ## Imágenes
+- Cabecera de la portada: imagen de Iyán (Godard con cámara, 24 de diciembre de 2026), preparada con `tools/godard_hero.py`; el título y la introducción son texto de la página, no van dentro de la imagen. No cambiarla sin que lo pida.
 - Portada: un bloque nuevo al final de `tools/godard_art.py` que termine en `save(<número>, fondo, formas)`, con sus tramas y su caja de herramientas, y después `python3 tools/godard_art.py <número>`. Vertical, 400x500, tres tintas, un objeto o escena grande y reconocible del tema, tramas en contraste. Mirar el resultado y corregirlo. Sin texto. Nunca imitar el cartel, un personaje ni un plano concreto.
 - No usar fotogramas ni carteles: tienen derechos. Las imágenes reales las ponen los tráileres.
 - NUNCA poner fotografías de Iyán: lo ha pedido expresamente.

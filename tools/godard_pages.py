@@ -35,7 +35,7 @@ SHELL = """<!DOCTYPE html>
 <!-- SEO --><!-- /SEO -->
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400..700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400..800;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&display=swap" rel="stylesheet">
 <link href="css/godard.css" rel="stylesheet">
 </head>
 <body%s>
@@ -107,8 +107,8 @@ def entry(e, eps):
         forms(e["slug"]), '<div class="next">%s</div>' % "".join(tile(m) for m in more), "</main>"]), e)
 
 def index(eps):
-    """The mosaic: title and latest article, then two large tiles and a narrow column with the player, then rows of four and three."""
-    rest = eps[4:]; threes = next(k for k in range(4) if (len(rest) - 3 * k) % 4 == 0 and len(rest) >= 3 * k); fours = (len(rest) - 3 * threes) // 4
+    """The front page: Iyán's picture with the title and introduction, then the mosaic (two large tiles and a narrow column with the player, rows of four and three)."""
+    rest = eps[3:]; threes = next(k for k in range(4) if (len(rest) - 3 * k) % 4 == 0 and len(rest) >= 3 * k); fours = (len(rest) - 3 * threes) // 4
     rows = []                                                       # rows of three go between rows of four
     while fours or threes:
         if fours: rows.append(4); fours -= 1
@@ -117,12 +117,14 @@ def index(eps):
     for r in rows:
         for _ in range(r): tiles.append(tile(rest[k], ("w3 " if r == 4 else "w4 ") + shape[k % len(shape)])); k += 1
     films = " ".join('<a href="%s.html">%s</a>.' % (e["slug"], t(*e["films"][0][0])) for e in eps)
-    out(INDEX, "\n".join(['<main class="mosaic"><header class="front"><h1><span>Mamá,</span> <span>¿quién es</span> <span>Godard?</span></h1><div><p>%s</p><nav><a href="#%s">%s</a><a href="work.html">%s</a><a href="contact.html">%s</a></nav></div></header>' % (
-        t("Every Thursday, Iyán Rojo talks about cinema in the slot “Mamá, ¿quién es Godard?”, on Samira Hidalgo’s programme Muy Nuestro, on Onda Occidental.",
-          "Cada jueves, Iyán Rojo habla sobre cine en la sección «Mamá, ¿quién es Godard?», en el programa de Samira Hidalgo, Muy Nuestro, de Onda Occidental."),
-        "films", t("Films", "Películas"), t("My work", "Mis trabajos"), t("Contact", "Contacto")),
-        tile(eps[0], "w4 first r2", True), tile(eps[1], "w5 r3", True), tile(eps[2], "w4", True), '<div class="w3 col">%s%s</div>' % (player(eps[0], True), tile(eps[3])),
-        "\n".join(tiles), "</main>", '<section class="films" id="films"><h2>%s</h2><p>%s</p></section>' % (t("Films", "Películas"), films), forms("general")]))
+    hero = '<header class="hero"><h1><span>Mamá,</span> <span>¿quién es</span> <span>Godard?</span></h1><img src="photos/gd-hero-1600.webp" srcset="photos/gd-hero-900.webp 900w, photos/gd-hero-1600.webp 1600w" sizes="(max-width:860px) 100vw, 52vw" width="1600" height="1796" fetchpriority="high" alt="%s"><div><p>%s</p><nav><a href="#films">%s</a><a href="work.html">%s</a><a href="contact.html">%s</a></nav></div></header>' % (
+        t("Jean-Luc Godard looking through a film camera, with two red beams coming out of his glasses", "Jean-Luc Godard mira por una cámara de cine y de sus gafas salen dos haces de luz roja"),
+        t("Every Thursday, <b>Iyán Rojo</b> talks about cinema on Samira Hidalgo’s programme <em>Muy Nuestro</em>, on Onda Occidental.",
+          "Cada jueves, <b>Iyán Rojo</b> habla sobre cine en <em>Muy Nuestro</em>, el programa de Samira Hidalgo en Onda Occidental."),
+        t("Films", "Películas"), t("My work", "Mis trabajos"), t("Contact", "Contacto"))
+    out(INDEX, "\n".join(['<main>' + hero + '<div class="mosaic">',
+        tile(eps[0], "w5 r3", True), tile(eps[1], "w4"), '<div class="w3 col">%s%s</div>' % (player(eps[0], True), tile(eps[2])),
+        "\n".join(tiles), "</div></main>", '<section class="films" id="films"><h2>%s</h2><p>%s</p></section>' % (t("Films", "Películas"), films), forms("general")]))
 
 def feed(eps):
     """es/godard.xml: the full articles in Spanish, for readers and for importing them into a newsletter."""

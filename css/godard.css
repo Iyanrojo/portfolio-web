@@ -8,12 +8,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 h1,h2,h3,p,ul,figure,blockquote{margin:0;padding:0}
 img{display:block;max-width:100%}
 
+/* Front page. --u scales the whole composition, so the title always falls in the space the figure leaves free. */
+.hero{--u:clamp(8.2px,min(1vw,1.72svh),22px);position:relative;height:calc(58*var(--u));overflow:hidden;padding:var(--pad)}
+.hero img{position:absolute;right:0;bottom:0;height:100%;width:auto;max-width:none}
+.hero h1{position:absolute;left:var(--pad);bottom:calc(1.4*var(--u));z-index:1;font-weight:800;font-size:calc(11.2*var(--u));line-height:1.05;letter-spacing:-.045em;text-transform:uppercase;margin-left:-.04em}
+.hero h1 span{display:block;white-space:nowrap}
+.hero div{position:relative;z-index:1;max-width:calc(41*var(--u));display:flex;flex-direction:column;gap:calc(1.6*var(--u))}
+.hero p{font-weight:600;font-size:calc(2.55*var(--u));line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
+.hero b{font-weight:800;color:var(--r)}
+.hero nav{display:flex;gap:22px;font-size:clamp(16px,1.25vw,22px);font-weight:500}.hero nav a{padding:6px 0}
+
 .mosaic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);padding:var(--pad)}
-.front{grid-column:span 8;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
-.front h1{font-weight:700;font-size:clamp(76px,14vw,264px);line-height:.97;letter-spacing:-.06em;margin-left:-.02em}
-.front h1 span{display:block;white-space:nowrap}.front h1 span:nth-child(2){margin-left:.23em}
-.front div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px 40px;font-size:clamp(17px,1.5vw,24px);line-height:1.32;font-weight:500}
-.front p{max-width:27em}.front nav{display:flex;gap:22px}.front nav a{padding:6px 0}
 .w3{grid-column:span 3}.w4{grid-column:span 4}.w5{grid-column:span 5}
 .col{display:flex;flex-direction:column;gap:var(--gap)}.col .tile{flex:1}
 
@@ -88,18 +93,19 @@ footer{display:flex;justify-content:space-between;padding:26px clamp(20px,4vw,64
 footer a{text-decoration:none}
 
 @media (max-width:860px){
- .front,.w4.first,.w5,.col{grid-column:1/-1}.mosaic>.w3,.mosaic>.w4{grid-column:span 6}.mosaic>.w4.first,.mosaic>.col{grid-column:1/-1}
- .mosaic>.w5{grid-column:span 6}
- .front h1{font-size:21.4vw}.front h1 span:nth-child(2){margin-left:.29em}
+ .mosaic>.w3,.mosaic>.w4{grid-column:span 6}.mosaic>.w5,.mosaic>.tile:last-child:nth-child(even){grid-column:1/-1}
  .mosaic .tile img,.mosaic .w4:not(.first) img{aspect-ratio:4/5}.mosaic .first img,.mosaic .w5+.w4 img{flex:none;height:auto;aspect-ratio:4/5!important}
- .mosaic .tile h2{font-size:clamp(20px,5.2vw,30px);padding:.6em .6em .8em}.mosaic .first h2{font-size:clamp(28px,7.6vw,46px)}
- .r1{border-radius:23vw 23vw 0 0}.r2{border-radius:0 24vw 0 0}.first{border-radius:0 36vw 0 0}.r3{border-radius:0}.r3 h2{padding-left:.6em}.r4{border-radius:0 0 14vw 0}
+ .mosaic .tile h2{font-size:clamp(20px,5.2vw,30px);padding:.6em .6em .8em}.mosaic .w5 h2{font-size:clamp(28px,7.6vw,46px)}
+ .r1{border-radius:23vw 23vw 0 0}.r2{border-radius:0 24vw 0 0}.r3{border-radius:0}.mosaic>.w5{border-radius:0 36vw 0 0}.r3 h2{padding-left:.6em}.r4{border-radius:0 0 14vw 0}
  .col{display:contents}.col .gd-audio{grid-column:1/-1;order:-1;grid-template-columns:64px 1fr;padding:18px 24px 18px 18px;background:var(--r);color:#fff}.col .gd-audio button{width:64px;height:64px;background:var(--k)}.col .gd-audio .c{color:#fff}.col .gd-audio b{font-size:21px}
  .col .tile{grid-column:span 6}.col .tile img{flex:none;height:auto}.col .tile h2{flex:1}
- .front,.mosaic>.first{order:-2}
  .head{display:flex;flex-direction:column;min-height:0}.home{padding:20px 24px 0}.ti{align-self:auto;padding:40px 24px 28px}
  .art{height:min(132vw,620px)}.art img{border-radius:0 43vw 0 0}
  .gd-audio{margin:28px 16px 0}.lists,.talkback.two{grid-template-columns:1fr}
 }
-
-.front div p{font-weight:600;font-size:clamp(21px,1.9vw,34px);line-height:1.2;letter-spacing:-.02em;max-width:27em;text-wrap:pretty}
+@media (max-width:860px){
+ .hero{height:auto;padding:22px 0 8px}
+ .hero h1{position:relative;left:auto;bottom:auto;padding-left:14px;font-size:19vw;line-height:1.05}
+ .hero img{position:static;width:100%;height:auto;margin-top:-10vw}
+ .hero div{max-width:none;padding:22px 16px 0;gap:14px}.hero p{font-size:clamp(23px,6.5vw,46px)}.hero nav{font-size:17px}
+}
