@@ -76,7 +76,7 @@ def player(e, latest=False):
     a, b = e["audio"]; d = "%d:%02d" % divmod(int(b - a), 60)
     src = "https://www.ivoox.com/episodio-%d-muy-nuestro-samira-hidalgo_mf_%s_feed_1.mp3" % (e["n"], e["ivoox"])
     return '<section class="gd-audio" data-src="%s" data-a="%s" data-b="%s" aria-label="%s"><button type="button" aria-label="%s"></button><div><p><b>%s</b></p><input type="range" min="0" max="%d" value="0" step="1" aria-label="%s"><p class="t"><span>0:00</span><span>%s</span></p></div><p class="c">%s</p></section>' % (
-        src, a, b, t("Radio section", "Sección de radio"), t("Play", "Reproducir"), t("Listen to the latest programme, only my part", "Escucha el último programa, solo mi parte") if latest else t("Listen to my section on the radio", "Escucha mi sección en la radio"), int(b - a), t("Position", "Posición"), d,
+        src, a, b, t("Radio section", "Sección de radio"), t("Play", "Reproducir"), t("Listen to the latest programme", "Escucha el último programa") if latest else t("Listen to my section on the radio", "Escucha mi sección en la radio"), int(b - a), t("Position", "Posición"), d,
         t('In Spanish. Recording by Onda Occidental, <a href="%s" target="_blank" rel="noopener">full programme on iVoox</a>.' % e["link"], 'Grabación de Onda Occidental. <a href="%s" target="_blank" rel="noopener">Programa completo en iVoox</a>.' % e["link"]))
 
 def entry(e, eps):
