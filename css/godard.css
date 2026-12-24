@@ -21,7 +21,7 @@ img{display:block;max-width:100%}
 .tile img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;flex:none}
 .tile h2{flex:1;padding:.72em .72em .9em;font-size:clamp(23px,2vw,34px);line-height:1.04;font-weight:600;letter-spacing:-.035em;text-wrap:balance}
 .w4 h2{font-size:clamp(24px,2.5vw,42px)}.w5 h2{font-size:clamp(26px,3vw,52px)}
-.w5 img{aspect-ratio:7/8}.first img,.w5+.w4 img{aspect-ratio:auto!important;flex:1;height:0}.w4:not(.first) img{aspect-ratio:4/5}.col .tile img{aspect-ratio:auto;flex:1;min-height:0;height:0}.col .tile h2{flex:none}
+.w5 img{aspect-ratio:7/8}.first img,.w5+.w4 img{aspect-ratio:auto!important;flex:1;height:0}.first h2,.w5+.w4 h2{flex:none}.w4:not(.first) img{aspect-ratio:4/5}.col .tile img{aspect-ratio:auto;flex:1;min-height:0;height:0}.col .tile h2{flex:none}
 .r1{border-radius:min(12vw,190px) min(12vw,190px) 0 0}.r2{border-radius:0 min(13vw,210px) 0 0}
 .r3{border-radius:0 0 0 min(14vw,220px)}.r3 h2{padding-left:min(9vw,140px)}.r4{border-radius:0 0 min(9vw,130px) 0}
 @media (hover:hover){.tile:hover h2{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.14em}}
