@@ -1,4 +1,4 @@
-/* Radio section: iVoox player on demand, comments and weekly newsletter.
+/* Radio section: player for Iyán's part, comments and weekly newsletter.
    API is the web address of the Google Apps Script (tools/GODARD.md). While it is empty,
    the page keeps the plain invitation to write by email and shows no forms. */
 (function () {
@@ -9,21 +9,34 @@
     ok: 'Gracias. Tu comentario aparecerá en cuanto lo revise.', bad: 'No se ha podido enviar. Prueba otra vez o escribe a hola@iyanrojo.com.',
     nh: 'Una película a la semana, en tu correo', np: 'Un correo por programa, con el resumen y la película de la que se ha hablado.', sub: 'Suscribirme',
     nok: 'Mira tu correo: te he enviado un enlace para confirmar la suscripción.',
-    agree: 'Acepto que Iyán Rojo guarde estos datos solo para esto. Puedo pedir que se borren en hola@iyanrojo.com.', title: 'Reproductor del programa en iVoox'
+    agree: 'Acepto que Iyán Rojo guarde estos datos solo para esto. Puedo pedir que se borren en hola@iyanrojo.com.', play: 'Reproducir', pause: 'Pausar', noaudio: 'Ahora mismo no se puede cargar el audio. Escúchalo en'
   } : {
     name: 'Name', email: 'Email', mailc: 'Email (not published)', text: 'Your comment, or the film you suggest', send: 'Send', sending: 'Sending…',
     ok: 'Thank you. Your comment will appear once I have read it.', bad: 'It could not be sent. Try again or write to hola@iyanrojo.com.',
     nh: 'One film a week, in your inbox', np: 'One email per programme, in Spanish, with the summary and the film we talked about.', sub: 'Subscribe',
     nok: 'Check your inbox: I have sent you a link to confirm your subscription.',
-    agree: 'I agree to Iyán Rojo keeping this data only for this purpose. I can ask for it to be deleted at hola@iyanrojo.com.', title: 'Programme player on iVoox'
+    agree: 'I agree to Iyán Rojo keeping this data only for this purpose. I can ask for it to be deleted at hola@iyanrojo.com.', play: 'Play', pause: 'Pause', noaudio: 'The audio cannot be loaded right now. Listen on'
   };
-  document.querySelectorAll('.gd-player button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var f = document.createElement('iframe');
-      f.src = 'https://www.ivoox.com/player_ej_' + b.parentNode.dataset.id + '_6_1.html?c1=111110';
-      f.title = T.title; f.allow = 'autoplay'; b.replaceWith(f);
-      if (window.irTrack) irTrack('radio_play', { programme: b.parentNode && location.pathname });
-    });
+  /* Plays only Iyán's section: the audio starts at data-a and stops at data-b. Nothing is requested until the first click. */
+  document.querySelectorAll('.gd-audio').forEach(function (box) {
+    var a = +box.dataset.a, b = +box.dataset.b, len = b - a, btn = box.querySelector('button'), bar = box.querySelector('input'), now = box.querySelector('.t span'), au, drag = false;
+    function clock(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+    function show(s) { now.textContent = clock(s); bar.value = s; bar.style.setProperty('--p', (100 * s / len) + '%'); bar.setAttribute('aria-valuetext', clock(s)); }
+    function state(on) { box.classList.toggle('on', on); btn.setAttribute('aria-label', on ? T.pause : T.play); }
+    function start() {
+      au = new Audio(); au.preload = 'auto'; au.src = box.dataset.src + '#t=' + a + ',' + b;
+      au.addEventListener('loadedmetadata', function () { var s = a + +bar.value; if (Math.abs(au.currentTime - s) > 1) au.currentTime = s; });
+      au.addEventListener('timeupdate', function () {
+        if (au.currentTime >= b) { au.pause(); au.currentTime = a; show(0); return; }
+        if (!drag && au.currentTime >= a - 1) { box.classList.remove('wait'); show(au.currentTime - a); }
+      });
+      au.addEventListener('play', function () { state(true); }); au.addEventListener('pause', function () { state(false); });
+      au.addEventListener('error', function () { box.classList.remove('wait'); state(false); box.querySelector('.c').innerHTML = T.noaudio + ' <a href="' + box.querySelector('.c a').href + '">iVoox</a>.'; });
+      box.classList.add('wait'); if (window.irTrack) irTrack('radio_play', { programme: location.pathname });
+    }
+    btn.addEventListener('click', function () { if (!au) start(); if (au.paused) { var p = au.play(); if (p) p.catch(function () { state(false); }); } else au.pause(); });
+    bar.addEventListener('input', function () { drag = true; show(+bar.value); });
+    bar.addEventListener('change', function () { drag = false; if (au) au.currentTime = a + +bar.value; });
   });
   if (!API) return;
   function form(html, extra, done) {

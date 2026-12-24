@@ -71,6 +71,14 @@ def forms(slug):
         p = t('If you have seen it, tell me: <a href="%s">hola@iyanrojo.com</a>.' % MAIL, 'Si la has visto, cuéntamelo: <a href="%s">hola@iyanrojo.com</a>.' % MAIL)
     return '<section class="talkback"><div id="gd-comments" data-slug="%s"><h2>%s</h2><p>%s</p></div><div id="gd-news"></div></section>' % (slug, h, p)
 
+def player(e):
+    """Only Iyán's section: the station's own recording on iVoox, played from audio[0] to audio[1] (seconds)."""
+    a, b = e["audio"]; d = "%d:%02d" % divmod(int(b - a), 60)
+    src = "https://www.ivoox.com/episodio-%d-muy-nuestro-samira-hidalgo_mf_%s_feed_1.mp3" % (e["n"], e["ivoox"])
+    return '<section class="gd-audio" data-src="%s" data-a="%s" data-b="%s" aria-label="%s"><button type="button" aria-label="%s"></button><div><p><b>%s</b></p><input type="range" min="0" max="%d" value="0" step="1" aria-label="%s"><p class="t"><span>0:00</span><span>%s</span></p></div><p class="c">%s</p></section>' % (
+        src, a, b, t("Radio section", "Sección de radio"), t("Play", "Reproducir"), t("Listen to my section on the radio", "Escucha mi sección en la radio"), int(b - a), t("Position", "Posición"), d,
+        t('In Spanish. Recording by Onda Occidental, <a href="%s" target="_blank" rel="noopener">full programme on iVoox</a>.' % e["link"], 'Grabación de Onda Occidental. <a href="%s" target="_blank" rel="noopener">Programa completo en iVoox</a>.' % e["link"]))
+
 def entry(e, eps):
     """An article: cover, byline, player, text with the trailers between its sections, and the film and music lists."""
     body = [["<h2>%s</h2>" if k == "h" else "<p>%s</p>", en, es] for k, en, es in e["body"]]
@@ -91,12 +99,7 @@ def entry(e, eps):
     out(e["slug"] + ".html", "\n".join([
         '<a class="home" href="%s">%s</a>' % (INDEX, NAME), "<main><article>", cover(e, "h1"),
         '<p class="by"><span>%s</span><span>%s</span></p>' % (t("By Iyán Rojo", "Por Iyán Rojo"), t("%d-minute read" % mins, "%d minutos de lectura" % mins)),
-        '<div class="text">%s</div></article>' % "\n".join(body),
-        '<section class="listen"><div><h2>%s</h2><p>%s</p></div><div class="gd-player" data-id="%s"><button type="button">%s</button></div></section>' % (
-            t("Listen to the programme behind this article", "Escucha el programa del que nace este artículo"),
-            t('The section starts around minute %s. Recording by Onda Occidental, <a href="%s" target="_blank" rel="noopener">on iVoox</a>.' % (e["minute"], e["link"]),
-              'La sección empieza hacia el minuto %s. Grabación de Onda Occidental, <a href="%s" target="_blank" rel="noopener">en iVoox</a>.' % (e["minute"], e["link"])),
-            e["ivoox"], t("Play", "Reproducir")),
+        player(e), '<div class="text">%s</div></article>' % "\n".join(body),
         '<section class="lists"><div><h2>%s</h2><ul>%s</ul></div><div><h2>%s</h2><ul>%s</ul></div></section>' % (t("Films", "Películas"), films, t("Music, on YouTube", "Música, en YouTube"), songs),
         forms(e["slug"]), '<div class="next">%s</div>' % "".join(cover(m, "h2", True) for m in more), "</main>"]), e)
 
