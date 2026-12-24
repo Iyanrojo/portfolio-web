@@ -101,3 +101,5 @@ footer a{text-decoration:none}
  .art{height:min(132vw,620px)}.art img{border-radius:0 43vw 0 0}
  .gd-audio{margin:28px 16px 0}.lists,.talkback.two{grid-template-columns:1fr}
 }
+
+.front div p{font-weight:600;font-size:clamp(21px,1.9vw,34px);line-height:1.2;letter-spacing:-.02em;max-width:27em;text-wrap:pretty}

@@ -118,8 +118,8 @@ def index(eps):
         for _ in range(r): tiles.append(tile(rest[k], ("w3 " if r == 4 else "w4 ") + shape[k % len(shape)])); k += 1
     films = " ".join('<a href="%s.html">%s</a>.' % (e["slug"], t(*e["films"][0][0])) for e in eps)
     out(INDEX, "\n".join(['<main class="mosaic"><header class="front"><h1><span>Mamá,</span> <span>¿quién es</span> <span>Godard?</span></h1><div><p>%s</p><nav><a href="#%s">%s</a><a href="work.html">%s</a><a href="contact.html">%s</a></nav></div></header>' % (
-        t("A film journal by Iyán Rojo. Every Thursday I talk about cinema with Samira Hidalgo in Muy Nuestro, on Onda Occidental Cantabria, and an article grows out of each programme.",
-          "Un cuaderno de cine de Iyán Rojo. Cada jueves hablo de películas con Samira Hidalgo en Muy Nuestro, en Onda Occidental Cantabria, y de cada programa nace un artículo."),
+        t("Every Thursday, Iyán Rojo talks about cinema in the slot “Mamá, ¿quién es Godard?”, on Samira Hidalgo’s programme Muy Nuestro, on Onda Occidental.",
+          "Cada jueves, Iyán Rojo habla sobre cine en la sección «Mamá, ¿quién es Godard?», en el programa de Samira Hidalgo, Muy Nuestro, de Onda Occidental."),
         "films", t("Films", "Películas"), t("My work", "Mis trabajos"), t("Contact", "Contacto")),
         tile(eps[0], "w4 first r2", True), tile(eps[1], "w5 r3", True), tile(eps[2], "w4", True), '<div class="w3 col">%s%s</div>' % (player(eps[0], True), tile(eps[3])),
         "\n".join(tiles), "</main>", '<section class="films" id="films"><h2>%s</h2><p>%s</p></section>' % (t("Films", "Películas"), films), forms("general")]))
