@@ -2,7 +2,10 @@
  "n": 36,
  "date": "2026-11-12",
  "slug": "godard-soy-cuba",
- "audio": [2713, 3836.5],
+ "audio": [
+  2713,
+  3836.5
+ ],
  "minute": "45",
  "ivoox": "185456185",
  "link": "https://www.ivoox.com/episodio-36-muy-nuestro-samira-hidalgo-audios-mp3_rf_185456185_1.html",
@@ -15,64 +18,78 @@
   "Soy Cuba (1964), de Mijaíl Kalatózov, en «Mamá, ¿quién es Godard?»: planos imposibles, treinta años de olvido y su redescubrimiento. Con audio y música."
  ],
  "lead": [
-  "Commissioned as propaganda, rejected by everyone and forgotten for thirty years, Kalatozov’s film still moves the camera better than anyone.",
-  "Encargada como propaganda, rechazada por todos y olvidada treinta años, la película de Kalatózov sigue moviendo la cámara mejor que nadie."
+  "Havana and Moscow paid half each and neither wanted it. Years later somebody went to tell the actors what had become of it.",
+  "La Habana y Moscú la pagaron a medias y ninguna la quiso. Treinta años después alguien fue a contárselo a los actores."
+ ],
+ "pull": [
+  "Nobody had remembered to let them know.",
+  "Nadie se había acordado de avisarles."
  ],
  "body": [
   [
    "p",
-   "There are films that fail and films that disappear. Both things happened to <em>I Am Cuba</em> (1964). In the first years of the revolution Havana and Moscow agreed on a co-production that would explain the island to the world. The Soviet Union sent one of its best directors, Mikhail Kalatozov, with a huge crew and almost two years ahead of them. They came back with a work that satisfied none of those who had paid for it, and it was put away in a drawer.",
-   "Hay películas que fracasan y películas que desaparecen. A <em>Soy Cuba</em> (1964) le pasaron las dos cosas. En los primeros años de la revolución, La Habana y Moscú acordaron una coproducción que contara la isla al mundo. La Unión Soviética mandó a uno de sus mejores directores, Mijaíl Kalatózov, con un equipo enorme y casi dos años por delante. Volvieron con una obra que no satisfizo a ninguno de los que la habían pagado, y la guardaron en un cajón."
+   "Every so often I go through a bolero phase. A few days of listening to Los Panchos and I am put right. It was raining, it was November, and I asked Samira to take us to Cuba for a while, where I spent almost two months last summer. The excuse was <em>I Am Cuba</em> (1964), which has one of the strangest stories I know.",
+   "De vez en cuando me entra una fase de boleros. Unos días escuchando a Los Panchos y se me arregla el cuerpo. Llovía, era noviembre, y le pedí a Samira que nos llevara un rato a Cuba, donde el verano pasado estuve casi dos meses. La excusa era <em>Soy Cuba</em> (1964), que tiene una de las historias más raras que conozco."
   ],
   [
    "p",
-   "In Havana they said the visitors had understood nothing. In Moscow, I suspect, that they had enjoyed themselves too much. It is understandable: propaganda needs the image to obey, and here the image escapes. Four schematic stories (a woman who prostitutes herself with foreigners, a farmer who loses his land, a student, a peasant who joins the struggle) hold up something that does not fit in any political programme: the pure pleasure of looking.",
-   "En La Habana dijeron que no habían entendido nada. En Moscú, sospecho, que se lo habían pasado demasiado bien. Es comprensible: el cine de propaganda necesita que la imagen obedezca, y aquí la imagen se escapa. Cuatro relatos esquemáticos (una mujer que se prostituye con extranjeros, un campesino que pierde su tierra, un estudiante, un guajiro que se une a la lucha) sostienen algo que no cabe en ningún programa político: el placer puro de mirar."
+   "With the revolution just made, Havana and Moscow agree on a film together. The Soviets send an established director, Mikhail Kalatozov, and an enormous crew, and they stay there for nearly two years. The commission was propaganda. It got out of hand.",
+   "Recién hecha la revolución, La Habana y Moscú acuerdan una película juntos. Los soviéticos mandan a un director consagrado, Mijaíl Kalatózov, y a un equipo enorme, y se quedan allí cerca de dos años. El encargo era propaganda. Se les fue de las manos."
   ],
   [
    "h",
-   "A camera without a body",
-   "Una cámara sin cuerpo"
+   "Too many mojitos",
+   "Demasiados mojitos"
   ],
   [
    "p",
-   "The man responsible for that pleasure is Sergei Urusevsky. With him Kalatozov had won the Palme d’Or in 1958 for <em>The Cranes Are Flying</em>, where the camera was already running with the characters. In Cuba it breaks completely free. The most famous shot begins on a hotel rooftop among musicians and beauty contestants, goes down several floors along the façade, crosses the party, stops beside a bather and sinks with her into the swimming pool. There is no cut. Nor were there cranes able to do it, or drones: the camera passed from hand to hand between operators and hung from pulleys.",
-   "El responsable de ese placer se llama Serguéi Urusevski. Con él, Kalatózov había ganado la Palma de Oro en 1958 por <em>Cuando pasan las cigüeñas</em>, donde la cámara ya corría con los personajes. En Cuba se libera del todo. El plano más célebre empieza en la azotea de un hotel, entre músicos y concursantes de belleza, desciende varios pisos por la fachada, cruza la fiesta, se detiene junto a una bañista y se sumerge con ella en la piscina. No hay corte. Tampoco había grúas capaces de hacerlo, ni drones: la cámara pasaba de mano en mano entre operadores y se colgaba de poleas."
+   "When it opened nobody liked it. In Cuba they said that those Russians had not understood the island. In Moscow, to put it very briefly, that there were too many mojitos. Into a drawer it went.",
+   "Cuando se estrenó no le gustó a nadie. En Cuba decían que aquellos rusos no habían entendido la isla. En Moscú, resumiendo mucho, que salían demasiados mojitos. A un cajón."
   ],
   [
    "p",
-   "The other great moment is a funeral. The camera follows the coffin along the street, climbs a building, enters a workshop where men are rolling cigars, goes out of the window and moves on, suspended above the crowd. The first time I saw it, in class, we were left asking how it had been done. Today we know about the cables and the magnets, and knowing has taken nothing away. Perhaps because virtuosity has a meaning there: for an instant the point of view stops being someone’s and becomes everyone’s.",
-   "El otro gran momento es un entierro. La cámara acompaña el féretro por la calle, sube por un edificio, entra en un taller donde unos hombres lían puros, sale por la ventana y avanza suspendida sobre la multitud. La primera vez que la vi, en clase, nos quedamos preguntándonos cómo se había hecho. Hoy se conocen los cables y los imanes, y saberlo no ha restado nada. Quizá porque el virtuosismo tiene ahí un sentido: por un instante el punto de vista deja de ser de alguien y pasa a ser de todos."
+   "Both were right up to a point. It is four stories with characters off a poster: the girl who sells herself to Americans, the farmer thrown off his land, the student, the peasant who joins the struggle. The island speaks in verse and turns solemn. At times it feels long, and I do not recommend it for the script. I recommend it because you can tell that the camera is having a wonderful time where it should not. On the terraces, at the dances, in the rich people’s swimming pool.",
+   "Algo de razón llevaban los dos. Son cuatro historias con personajes de cartel: la chica que se prostituye con americanos, el campesino al que echan de su tierra, el estudiante, el guajiro que se une a la lucha. La isla habla en verso y se pone solemne. A ratos se hace larga, y no la recomiendo por el guion. La recomiendo porque a la cámara se le nota que se lo está pasando de miedo donde no debe. En las terrazas, en los bailes, en la piscina de los ricos."
   ],
   [
    "h",
-   "White palm trees",
-   "Palmeras blancas"
+   "How did they do that",
+   "Cómo han hecho eso"
   ],
   [
    "p",
-   "Then there is the light. Urusevsky used film sensitive to infrared, made for military purposes, which turns vegetation white and darkens the sky. The palms look made of salt, the sugar cane burns like silver. It is the most unreal Cuba ever filmed and yet anyone who has walked the island in August recognises that dazzling glare. I spent almost two months there and have often thought about those white leaves. The film was wrong about its characters and right about the temperature.",
-   "Luego está la luz. Urusevski usó película sensible al infrarrojo, fabricada para fines militares, que vuelve blanca la vegetación y oscurece el cielo. Las palmeras parecen de sal, la caña arde como plata. Es la Cuba más irreal que se ha filmado y, sin embargo, cualquiera que haya caminado por la isla en agosto reconoce ese resplandor que aturde. Yo pasé casi dos meses allí y he pensado a menudo en esas hojas blancas. La película estaba equivocada en sus personajes y acertaba en la temperatura."
+   "There are two shots that they showed us in class. In one the camera is on the roof of a hotel, goes down several floors on the outside of the building, joins a party, follows a woman and goes into the water after her. Without a cut. In the other it is at a funeral, climbs a façade, crosses a cigar workshop, goes out of the window and carries on above the people, through the air. In 1964. No drones or anything of the kind.",
+   "Hay dos planos que nos pusieron en clase. En uno la cámara está en la azotea de un hotel, baja varios pisos por fuera del edificio, se mete en una fiesta, sigue a una mujer y entra detrás de ella en el agua. Sin cortar. En el otro va en un entierro, sube por una fachada, cruza un taller de puros, sale por la ventana y sigue por encima de la gente, por el aire. Año 1964. Ni drones ni nada."
   ],
   [
    "p",
-   "That raises a question that interests me more than ideology: can a film lie in what it says and tell the truth in how it looks? The peasants of <em>I Am Cuba</em> are holy cards, the Americans caricatures, the verse recited in the name of the island is solemn. If we judge it by the script, it is a pamphlet. But the camera falls in love with what it ought to denounce, with the dancing, the terraces, the rum, and that slip saves it. It is also long at times. I forgive it everything.",
-   "Eso plantea una pregunta que me interesa más que la ideología: ¿puede una película mentir en lo que dice y decir la verdad en cómo mira? Los campesinos de <em>Soy Cuba</em> son estampas, los estadounidenses caricaturas, la voz en verso que recita en nombre de la isla resulta solemne. Si la juzgamos por el guion, es un panfleto. Pero la cámara se enamora de lo que debería denunciar, del baile, de las terrazas, del ron, y ese desliz la salva. También se hace larga por momentos. Se lo perdono todo."
+   "It was done by Sergei Urusevsky, with cables, with pulleys and with operators passing the camera from hand to hand. In class we spent a good while arguing about it. Knowing the trick has not spoiled it for me, which is true of few things.",
+   "Lo hacía Serguéi Urusevski, con cables, con poleas y con operadores pasándose la cámara de mano en mano. En clase nos quedamos un buen rato discutiéndolo. Saber el truco no me lo ha estropeado, me pasa con pocas cosas."
+  ],
+  [
+   "p",
+   "They also used infrared film, of the kind made for the army. The palm trees come out white and the sky almost black. Cuba is not like that. But I have walked there in August, at two in the afternoon, and there is a moment when the light leaves things more or less that colour.",
+   "Usaron además película infrarroja, de la que fabricaban para el ejército. Las palmeras salen blancas y el cielo casi negro. Cuba no es así. Pero yo he caminado por allí en agosto, a las dos de la tarde, y hay un momento en que la luz te deja las cosas más o menos de ese color."
   ],
   [
    "h",
-   "The thaw",
-   "El deshielo"
+   "The mammoth",
+   "El mamut"
   ],
   [
    "p",
-   "The rescue came in the nineties, when the film travelled round festivals and film archives in the United States, and Martin Scorsese and Francis Ford Coppola lent their names to its re-release in 1995. Scorsese has said that if he had seen it when he was young his own films would have been different. Not a bad epitaph for a work nobody liked.",
-   "El rescate llegó en los años noventa, cuando la película circuló por festivales y filmotecas de Estados Unidos y Martin Scorsese y Francis Ford Coppola prestaron su nombre para reestrenarla en 1995. Scorsese ha contado que, de haberla visto joven, su cine habría sido distinto. No es mal epitafio para una obra que no gustó a nadie."
+   "The film was found in the nineties. It began to be seen at festivals in the United States, Scorsese and Coppola were stunned and lent their names to release it again. Since then it has been studied in film schools.",
+   "A la película la encontraron en los noventa. Se empezó a ver en festivales de Estados Unidos, Scorsese y Coppola se quedaron de piedra y pusieron su nombre para volver a estrenarla. Desde entonces se estudia en las escuelas de cine."
   ],
   [
    "p",
-   "The story has an even better coda. In 2004 the Brazilian Vicente Ferraz premiered <em>I Am Cuba, the Siberian Mammoth</em>, a documentary for which he searched the island for survivors of the shoot. Many remembered it as a piece of nonsense. Then he tells them that outside Cuba it is studied in schools and shown at festivals, and the camera waits. Some cry, others do not believe him. The documentary’s title comes from a critic’s discovery: the film as a mammoth that appears intact under the ice. I am more moved by the other image, that of someone who finds out in old age that they were part of something immense and that nobody had remembered to tell them.",
-   "La historia tiene una coda todavía mejor. En 2004 el brasileño Vicente Ferraz estrenó <em>Soy Cuba, el mamut siberiano</em>, un documental para el que buscó en la isla a los supervivientes del rodaje. Muchos la recordaban como un disparate. Entonces les cuenta que fuera de Cuba se estudia en las escuelas y se proyecta en festivales, y la cámara espera. Algunos lloran, otros no se lo creen. El título del documental viene de un hallazgo crítico: la película como un mamut que aparece intacto bajo el hielo. A mí me emociona más la otra imagen, la de alguien que descubre de viejo que formó parte de algo inmenso y que nadie se había acordado de avisarle."
+   "What gets me is what came afterwards. A Brazilian, Vicente Ferraz, went to the island to look for the people who had worked on it and told the story in <em>I Am Cuba, the Siberian Mammoth</em>, after those animals that turn up whole under the ice. As a documentary it is nothing special. He finds the actors, now old. One or two tell him it was a dreadful film. And he tells them that it has been a classic for years, that it is screened halfway round the world, and you are watching their faces. Nobody had remembered to let them know.",
+   "Lo que me puede es lo que vino después. Un brasileño, Vicente Ferraz, se fue a la isla a buscar a los que habían trabajado en ella y lo contó en <em>Soy Cuba, el mamut siberiano</em>, por esos animales que aparecen enteros debajo del hielo. Como documental es normalito. Encuentra a los actores ya mayores. Alguno le dice que aquello era malísimo. Y él les cuenta que lleva años siendo un clásico, que la proyectan en medio mundo, y tú estás viendo las caras. Nadie se había acordado de avisarles."
+  ],
+  [
+   "p",
+   "There is also a man from the Russian crew who went home after those two years and never got back on his feet. He had turned Cuban, he says. I came back from there with less reason and spent a while in much the same state.",
+   "También sale uno del equipo ruso que volvió a casa después de aquellos dos años y no levantó cabeza. Se había cubanizado, dice. Yo volví de allí con menos motivos y estuve una temporada parecido."
   ]
  ],
  "music": [
@@ -104,9 +121,8 @@
    "2004"
   ]
  ],
- "bg": "#111111",
+ "bg": "#d8332a",
  "ink": "#fff",
- "pos": "66%",
  "trailers": [
   [
    [

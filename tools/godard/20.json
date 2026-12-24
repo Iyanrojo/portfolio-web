@@ -2,7 +2,10 @@
  "n": 20,
  "date": "2026-09-17",
  "slug": "godard-segunda-temporada-miguel-angel-blanca",
- "audio": [3078, 3998],
+ "audio": [
+  3078,
+  3998
+ ],
  "minute": "51",
  "ivoox": "180918328",
  "link": "https://www.ivoox.com/episodio-20-muy-nuestro-samira-hidalgo-audios-mp3_rf_180918328_1.html",
@@ -15,64 +18,73 @@
   "Entrevista a Miguel Ángel Blanca sobre Segunda temporada, la serie de Filmin, en el Festival de Cine de Santander, para «Mamá, ¿quién es Godard?». Con audio."
  ],
  "lead": [
-  "I talked to Miguel Ángel Blanca at the Santander Film Festival before his series premiered. I left thinking about how to tell a story when nobody stays to listen.",
-  "Hablé con Miguel Ángel Blanca en el Festival de Cine de Santander, antes del estreno de su serie. Salí pensando en cómo se cuenta una historia cuando nadie se queda a escucharla."
+  "I interviewed Miguel Ángel Blanca at the Santander Film Festival. We talked about losers, hamburgers and sponge cakes.",
+  "Entrevisté a Miguel Ángel Blanca en el Festival de Cine de Santander. Hablamos de perdedores, de hamburguesas y de sobaos."
+ ],
+ "pull": [
+  "You do not need to have sold a novel for it to sting.",
+  "No hace falta haber vendido una novela para que te escueza."
  ],
  "body": [
   [
    "p",
-   "At the Centro Botín the windows compete with the speaker. You have to be very good for the audience not to end up gazing at the bay, and J. A. Bayona managed it. From his talk at the Santander Film Festival, which was celebrating its tenth year, I kept two ideas. One: being too clear about things stops you from seeing further. The other: you have to trust your intuition all the time. They seem to contradict each other and they are the most exact description of directing I know. You need a good plan and the humility to betray it when someone, or something, shows you a better one.",
-   "En el Centro Botín las ventanas compiten con quien habla. Hay que ser muy bueno para que el público no se quede mirando la bahía, y J. A. Bayona lo consiguió. De su charla en el Festival de Cine de Santander, que cumplía diez años, me guardé dos ideas. Una: tener las cosas demasiado claras te impide ver más allá. Otra: hay que fiarse continuamente de la intuición. Parecen contradecirse y son la descripción más exacta que conozco de dirigir. Se necesita un plan bueno y la humildad de traicionarlo cuando alguien, o algo, te muestra uno mejor."
+   "The Centro Botín is no place to give a talk. Behind the speaker is the bay of Santander, and the bay usually wins. J. A. Bayona held his own. He had come to the Film Festival, which was turning ten, and I noted down two things he said: that whatever you are very clear about stops you seeing further, and that you have to keep trusting your intuition. They came in useful that same week, because I had to interview a director who works more or less like that.",
+   "El Centro Botín no es sitio para dar una charla. Detrás de quien habla está la bahía de Santander y la bahía suele ganar. J. A. Bayona aguantó el tipo. Había venido al Festival de Cine, que cumplía diez años, y le apunté dos frases: que las cosas que tienes muy claras te impiden ver más allá, y que hay que fiarse continuamente de la intuición. Me sirvieron esa misma semana, porque me tocaba entrevistar a un director que trabaja más o menos así."
   ],
   [
    "p",
-   "Around the same days I interviewed Miguel Ángel Blanca, who was presenting <em>Segunda temporada</em> as a world premiere, and I found that same lesson applied to another ecosystem. For years Blanca was the voice of the band Manos de Topo; he teaches, produces, and has long been erasing the border between documentary and fiction. In <em>Magaluf Ghost Town</em> (2021) he looked at a town devoured by tourism and found people with secrets in it. Now he has gone into a place that is even more saturated: the mobile phone.",
-   "Por esos mismos días entrevisté a Miguel Ángel Blanca, que presentaba <em>Segunda temporada</em> en primicia mundial, y me encontré con esa misma lección aplicada a otro ecosistema. Blanca fue durante años la voz de Manos de Topo, da clases, produce, y lleva tiempo borrando la frontera entre documental y ficción. En <em>Magaluf Ghost Town</em> (2021) miró una ciudad devorada por el turismo y encontró en ella gente con secretos. Ahora se ha metido en un lugar todavía más saturado: el móvil."
+   "Miguel Ángel Blanca was premiering <em>Segunda temporada</em> (Second Season) there, a series that is now on Filmin. Many people in Spain know him without realising, because he used to sing in the band Manos de Topo. I asked him how much of the introduction I had given him was true and he said that so far all of it.",
+   "Miguel Ángel Blanca estrenaba allí <em>Segunda temporada</em>, una serie que ahora está en Filmin. Mucha gente lo conoce sin saberlo, porque cantaba en Manos de Topo. Le pregunté qué había de cierto en la presentación que le hice y me dijo que de momento todo."
   ],
   [
    "h",
-   "A ghost writer",
-   "Una escritora fantasma"
+   "Paula is nobody now",
+   "Paula ya no es nadie"
   ],
   [
    "p",
-   "The series, available on Filmin, follows Paula Ferrara, played by Berta Prieto, who is also one of the writers. With her first novel she was proclaimed the voice of a generation. A few years later nobody calls her, and she survives by writing the books that influencers sign. The new commission is the biography of Lil Rogelio, a trap singer just out of prison who does not quite know who he is without an audience either. Two broken toys with a contract between them.",
-   "La serie, disponible en Filmin, sigue a Paula Ferrara, interpretada por Berta Prieto, también guionista. Con su primera novela fue proclamada voz de una generación. Unos años más tarde nadie la llama, y sobrevive escribiendo los libros que firman los influencers. El nuevo encargo es la biografía de Lil Rogelio, un trapero que acaba de salir de la cárcel y que tampoco sabe muy bien quién es sin público. Dos juguetes rotos con un contrato de por medio."
+   "The heroine, Paula Ferrara, wrote a novel when she was very young, it sold enormously and she was named the voice of a generation. That is over. Now she writes the books that influencers sign, and she has been given the biography of Lil Rogelio, a trap singer just out of prison whom nobody remembers either. Paula is played by Berta Prieto, who also co-wrote the script.",
+   "La protagonista, Paula Ferrara, escribió de muy joven una novela que vendió muchísimo y la nombraron voz de una generación. Eso ya pasó. Ahora escribe los libros que firman los influencers, y le ha tocado la biografía de Lil Rogelio, un trapero recién salido de la cárcel del que tampoco se acuerda nadie. A Paula la hace Berta Prieto, que también firma el guion."
   ],
   [
    "p",
-   "I like the modesty of that premise. Films about fame usually prefer the summit or the abyss, and here we are on the landing, where almost everyone lives. Blanca told me that what interests him is the loser who looks for a certain light inside failure, and the question that sums up the series has a very everyday cruelty: what happens when you have been important to someone and suddenly you are irrelevant. You do not need to have been famous to know the answer.",
-   "Me gusta la modestia de esa premisa. El cine sobre la fama suele preferir la cima o el abismo, y aquí estamos en el rellano, donde vive casi todo el mundo. Blanca me dijo que lo que le interesa es el perdedor que busca cierta luz dentro del fracaso, y la pregunta que resume la serie es de una crueldad muy cotidiana: qué pasa cuando has sido importante para alguien y de repente eres irrelevante. No hace falta haber sido famoso para conocer la respuesta."
+   "Blanca told me that losers are his thing, finding a little light for them. And he summed up the series in one question: what happens when you have been important to someone and suddenly you are irrelevant. I took it home with me. You do not need to have sold a novel for it to sting.",
+   "Blanca me dijo que lo suyo son los perdedores, buscarles un poco de luz. Y resumió la serie en una pregunta: qué pasa cuando has sido importante para alguien y de repente eres irrelevante. Me la llevé puesta. No hace falta haber vendido una novela para que te escueza."
   ],
   [
    "h",
-   "Against mockery",
-   "Contra la burla"
+   "The hamburger man",
+   "El hombre de las hamburguesas"
   ],
   [
    "p",
-   "The easy thing would have been to laugh. Dozens of internet creatures parade through the series, among them a man who specialises in extreme eating challenges, and the cultured viewer sharpens his fangs. Blanca will not have it. Influencers, he argues, are the myths of our time, and a myth is there to be observed. His heroine arrives believing herself above them, convinced that she writes for the detritus of culture, and she has to learn that her own voice may be there, among what she despises.",
-   "Lo fácil habría sido reírse. Por la serie desfilan decenas de criaturas de internet, entre ellas un hombre especializado en retos de comida extrema, y el espectador culto afila el colmillo. Blanca no lo consiente. Los influencers, sostiene, son los mitos de nuestra época, y a un mito se lo observa. Su protagonista llega creyéndose por encima de ellos, convencida de que escribe para el detritus de la cultura, y tiene que aprender que su propia voz quizá esté ahí, entre lo que desprecia."
+   "I arrived with my knives a little sharpened, I confess. A series full of influencers lends itself to that. One of them does eating challenges, which are a worldwide phenomenon and an outrage to one’s health. Blanca does not go in that way. He sees them as the myths of our time and wants to know how they work. He told me they wrote that character at home, and that on meeting a real one they realised he had a much better philosophy than the one they had invented for him. They put it in as it was.",
+   "Yo llegué con el colmillo un poco afilado, lo confieso. Una serie llena de influencers se presta. Hay uno que se dedica a los retos de comer, que es un fenómeno mundial y una barbaridad para la salud. Blanca no entra por ahí. Los ve como los mitos de ahora y quiere saber cómo funcionan. Me contó que escribieron ese personaje desde casa, y que al conocer a uno de verdad se dieron cuenta de que tenía una filosofía mucho mejor que la que le habían inventado. La metieron tal cual."
   ],
   [
    "p",
-   "There is a very clear documentary inheritance in this. He told me that when they met the food-challenge man they discovered a philosophy better than the one they had invented for the character, and they brought it in. You go out to film with an intuition and let yourself fall in love with what the real person offers. It is what Bayona had said in other words, and what <a class=\"u\" href=\"godard-gaspar-noe-climax.html\">Gaspar Noé does with his dancers</a>. Reality is a co-writer who does not get paid.",
-   "Hay en eso una herencia documental clarísima. Me contó que cuando conocieron al hombre de las hamburguesas descubrieron una filosofía mejor que la que habían inventado para el personaje, y la incorporaron. Uno sale a rodar con una intuición y se deja enamorar por lo que la persona real le ofrece. Es lo que Bayona había dicho con otras palabras, y lo que hace <a class=\"u\" href=\"godard-gaspar-noe-climax.html\">Gaspar Noé con sus bailarines</a>. La realidad es una coguionista que no cobra."
+   "That is what comes of having started in documentary. You set out with one idea, reality brings you another and you have to be clever enough not to defend yours. <a class=\"u\" href=\"godard-gaspar-noe-climax.html\">Gaspar Noé</a> does something similar with his dancers. In <em>Magaluf Ghost Town</em> (2021) Blanca had already gone to the most ridiculed place in the Mediterranean and come back with a love story.",
+   "Eso es haber empezado en el documental. Sales con una idea, la realidad te trae otra y tienes que ser lo bastante listo para no defender la tuya. <a class=\"u\" href=\"godard-gaspar-noe-climax.html\">Gaspar Noé</a> hace algo parecido con sus bailarines. En <em>Magaluf Ghost Town</em> (2021) Blanca ya se había ido al sitio más ridiculizado del Mediterráneo y volvió con una historia de amor."
   ],
   [
    "h",
-   "The next shot",
-   "El plano siguiente"
+   "Lost in the scroll",
+   "Perdido en el scroll"
   ],
   [
    "p",
-   "The part of the conversation that has gone round in my head the most was about form. Blanca does not mourn the scroll. He studies it. In one minute we go from a kitchen in Barcelona to a village in Mali and it does not jar; we accept cuts that would have bewildered Godard’s audience. A fascinating character appears, we go on scrolling, and when we want to return to him he is no longer there. We have lost him for ever. Blanca imagines a series in which that screen has burst and all the supporting characters have fallen into the street.",
-   "La parte de la conversación que más vueltas me ha dado fue sobre la forma. Blanca no lamenta el scroll. Lo estudia. En un minuto pasamos de una cocina en Barcelona a una aldea de Malí y no nos choca; aceptamos cortes que habrían desconcertado al público de Godard. Aparece un personaje fascinante, seguimos bajando, y cuando queremos volver a él ya no está. Lo hemos perdido para siempre. Él imagina una serie en la que esa pantalla ha reventado y todos los secundarios han caído a la calle."
+   "What I liked best was when he started talking about the phone without complaining. You see something happening in Barcelona, you move your finger and you are in a village in Mali. You do not even blink. It is a cut that would have driven people out of the cinema sixty years ago; it reminded me of what we said about Godard. And then there is the character who amuses you, you keep going down, you want to go back to him and there is no way. He imagines the series as a scroll that has exploded and left all those supporting characters lying in the street.",
+   "Lo que más me gustó fue cuando se puso a hablar del móvil sin quejarse. Ves algo que pasa en Barcelona, mueves el dedo y estás en una aldea de Mali. Ni pestañeas. Es un corte que habría sacado a la gente del cine hace sesenta años, a mí me recordó a lo que contábamos de Godard. Y luego está el personaje que te hace gracia, sigues bajando, quieres volver a él y ya no hay manera. Se imagina la serie como un scroll que ha explotado y ha dejado a todos esos secundarios tirados por la calle."
   ],
   [
    "p",
-   "I think there is a clue there to the cinema to come, and also a form of mourning. The great series of twenty years ago asked us for four seasons to understand someone. Now the bond lasts seconds. You can respond with nostalgia, or by asking, as Blanca does, what is the drama of that fellow who wanted to eat five hundred hamburgers. I will keep that question. I told him, by the way, about the contests in Cantabria to eat <em>sobaos</em>, our butter sponge cakes. I leave it there, in case there is another season.",
-   "Creo que ahí hay una pista para el cine que viene, y también un duelo. Las grandes series de hace veinte años nos pedían cuatro temporadas para comprender a alguien. Ahora el vínculo dura segundos. Se puede responder con nostalgia o preguntando, como hace Blanca, cuál es el drama de ese tipo que quería comerse quinientas hamburguesas. Me quedo con esa pregunta. Le hablé, por cierto, de los concursos de comer sobaos que hay en Cantabria. Ahí queda, por si hay temporada siguiente."
+   "The great series used to give you four seasons to understand a gentleman from New Jersey. I find it hard to let go of that. But since that conversation, when somebody turns up on my screen who wants to eat five hundred hamburgers, I remember what Blanca was asking himself: what is this person’s drama.",
+   "Las grandes series te daban cuatro temporadas para entender a un señor de Nueva Jersey. A mí me cuesta soltar eso. Pero desde aquella charla, cuando me aparece en la pantalla uno que quiere comerse quinientas hamburguesas, me acuerdo de lo que se preguntaba Blanca: cuál es el drama de esta persona."
+  ],
+  [
+   "p",
+   "Out of regional pride I told him about the Cantabrian contest for eating sobaos, our local sponge cakes. At the hotel they had already been given one as a welcome. If there are more seasons, the material is there.",
+   "Le hablé, por orgullo regional, del concurso cántabro de comer sobaos. En el hotel ya les habían dado uno de bienvenida. Si hay más temporadas, el material está ahí."
   ]
  ],
  "music": [
@@ -112,9 +124,8 @@
    "2023"
   ]
  ],
- "bg": "#ff5ca8",
- "ink": "#000",
- "pos": "50%",
+ "bg": "#0b0b0b",
+ "ink": "#efece1",
  "trailers": [
   [
    [

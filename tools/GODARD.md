@@ -6,7 +6,7 @@ Publicar uno: `python3 tools/godard_audio.py <número>` (transcribe), leer la tr
 
 ## El artículo (`body`)
 - Firma: Iyán Rojo. Voz: primera persona del singular («yo»), en español y en inglés. Nunca «Iyán…» en tercera persona ni «nosotros».
-- Extensión: hasta 900 palabras en español; el largo lo pide el texto. Forma: lista de bloques `["p", inglés, español]` y `["h", inglés, español]`. Dos párrafos de entrada y después tres o cuatro apartados con titular (de 2 a 6 palabras, concreto).
+- Extensión: entre 480 y 750 palabras en español; el largo lo pide el texto. Forma: lista de bloques `["p", inglés, español]` y `["h", inglés, español]`. Dos párrafos de entrada y después tres o cuatro apartados con titular (de 2 a 6 palabras, concreto).
 - Punto de partida: lo que Iyán dijo. Sus juicios mandan (si algo le parece fallido, el artículo lo dice y lo argumenta). A partir de ahí hay libertad crítica: tesis propia, análisis formal (plano, montaje, luz, sonido, interpretación), contexto y comparaciones con otras películas.
 - Cada artículo sostiene una idea y la lleva hasta el final. Describe planos y escenas concretas. Incluye anécdotas de rodaje contrastadas. Admite reparos.
 - NUNCA inventar vivencias, viajes, recuerdos ni opiniones biográficas de Iyán: solo lo que cuente en la transcripción. Si dijo que no ha visto una película, el artículo no puede afirmar que la vio.
@@ -19,7 +19,7 @@ La primera versión nunca se publica. Lo ha pedido Iyán: debe leerse como un ci
 1. **Oído.** Volver a la transcripción y rescatar cómo habla él: sus dudas, sus despistes, su humor, sus palabras. Al menos tres detalles del texto tienen que salir de lo que dijo ese día (un nombre que no le vino, algo que leyó, una manía). Es lo que ningún otro crítico podría escribir.
 2. **Oficio.** Mirar como quien rueda: dónde está la cámara, qué costó, qué habría pedido el productor, por qué no se corta. Una idea concreta vale más que tres adjetivos.
 3. **Tijera.** Leerlo en voz alta y quitar: frases que resumen lo ya dicho, cierres con moraleja, preguntas retóricas de adorno, series de tres, «no es X, es Y», dos puntos con revelación, aforismos al final de cada párrafo, adjetivos de contraportada, conectores de redacción escolar. Los párrafos no deben medir todos lo mismo. Caben una frase corta, una duda sin resolver y una pega a la película.
-Prueba final: si un párrafo pudiera firmarlo cualquiera, se reescribe o se borra. Mejor 550 palabras vivas que 800 correctas. No inventar vivencias para sonar humano. Tono de referencia: el artículo de «Perfect Days» de los bocetos de diciembre de 2026 («se me escaparon los nombres de los actores… Guardo las imágenes y pierdo los créditos»).
+Prueba final: si un párrafo pudiera firmarlo cualquiera, se reescribe o se borra. Mejor 550 palabras vivas que 800 correctas. No inventar vivencias para sonar humano. Tono de referencia, aprobado por Iyán: `26.json`, `16.json`, `44.json` y `32.json`.
 
 ## Campos
 - `audio`: [inicio, fin] en segundos de la sección de Iyán. Empieza cuando Samira lo presenta y acaba en la despedida, antes de la canción. Se afina con `python3 tools/godard_audio.py <número> cut <minuto:segundo>`, una vez para cada extremo. La web reproduce solo ese tramo de la grabación de la emisora en iVoox, sin copiarla.
@@ -29,10 +29,16 @@ Prueba final: si un párrafo pudiera firmarlo cualquiera, se reescribe o se borr
 - `trailers` [[título inglés, título español], id de YouTube, canal]: oficiales si existen y comprobados con oembed. Se colocan solos entre los apartados.
 - Enlaces internos `<a class="u" href="godard-….html">` a otros artículos cuando venga a cuento: uno o dos por texto.
 
+## Diseño: impreso a tres tintas
+Lo eligió Iyán el 24 de diciembre de 2026 (opción C): hueso `#efece1`, rojo `#d8332a` y negro `#0b0b0b`, Inter Tight para la web y Newsreader para los titulares de los artículos. No añadir más colores ni tipografías. La portada es un mosaico que se recoloca solo al entrar un programa nuevo.
+- `bg` e `ink`: panel de la pieza. Negro con `#efece1`, rojo con `#fff` o hueso con `#0b0b0b`; que no repita el color de los dos anteriores.
+- `pull`: [inglés, español], una frase del propio artículo, copiada tal cual, para la banda roja. Corta y rara; nunca una moraleja.
+
 ## Imágenes
-- Portada: ilustración original a todo color `photos/gd-<número>.svg` (viewBox 0 -50 1600 700, escena reconocible por el tema, sin texto) con `bg`, `ink` (contraste suficiente) y `pos` (parte visible en móvil). Nunca imitar el cartel, un personaje ni un plano concreto.
+- Portada: un bloque nuevo al final de `tools/godard_art.py` que termine en `save(<número>, fondo, formas)`, con sus tramas y su caja de herramientas, y después `python3 tools/godard_art.py <número>`. Vertical, 400x500, tres tintas, un objeto o escena grande y reconocible del tema, tramas en contraste. Mirar el resultado y corregirlo. Sin texto. Nunca imitar el cartel, un personaje ni un plano concreto.
 - No usar fotogramas ni carteles: tienen derechos. Las imágenes reales las ponen los tráileres.
 - NUNCA poner fotografías de Iyán: lo ha pedido expresamente.
+- `es/godard.xml` se genera solo: canal RSS con los artículos completos en español, para importarlos en Substack.
 
 ## Estado
 Pública desde el 23 de diciembre de 2026: en el menú («Radio»), en el sitemap y con datos estructurados. Comentarios y boletín: `js/godard.js`, variable `API` (dirección del Apps Script; el código está en los documentos del proyecto WEBSITE). Si en un programa par no sale Iyán, no se crea artículo.

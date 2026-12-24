@@ -35,7 +35,7 @@ SHELL = """<!DOCTYPE html>
 <!-- SEO --><!-- /SEO -->
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400..700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&display=swap" rel="stylesheet">
 <link href="css/godard.css" rel="stylesheet">
 </head>
 <body%s>
@@ -55,12 +55,12 @@ def out(page, main, e=None):
 def when(e):
     return t("Programme %d, %s" % (e["n"], date(e)[0]), "Programa %d, %s" % (e["n"], date(e)[1]))
 
-def cover(e, tag, link=False):
-    """Full-width cover: original artwork photos/gd-<n>.svg (or the file in "cover") with the title on it."""
-    inner = '<img src="%s" alt="%s"%s style="object-position:%s 50%%"><div class="cover-t"><p>%s</p><%s>%s</%s>%s</div>' % (
-        e.get("cover", "photos/gd-%d.svg" % e["n"]), "" if link else t("Illustration for the programme: %s" % e["title"][0], "Ilustración del programa: %s" % e["title"][1]), ' loading="lazy"' if link else "", e.get("pos", "50%"), when(e), tag, t(*e["title"]), tag, "" if link else "<p class=\"lead\">%s</p>" % t(*e["lead"]))
-    st = ' style="--bg:%s;--on:%s"' % (e["bg"], e["ink"])
-    return '<a class="cover" href="%s.html"%s>%s</a>' % (e["slug"], st, inner) if link else '<header class="cover"%s>%s</header>' % (st, inner)
+def art(e, eager=False):
+    return '<img src="photos/gd-%d.svg" alt="%s" width="400" height="500"%s>' % (e["n"], t("Illustration for the programme: %s" % e["title"][0], "Ilustración del programa: %s" % e["title"][1]), "" if eager else ' loading="lazy"')
+
+def tile(e, cls="", eager=False):
+    """A printed tile: original artwork photos/gd-<n>.svg over a panel of ink (bg, ink) with the title."""
+    return '<a class="tile %s" href="%s.html" style="--bg:%s;--on:%s">%s<h2>%s</h2></a>' % (cls, e["slug"], e["bg"], e["ink"], art(e, eager), t(*e["title"]))
 
 def forms(slug):
     if slug == "general":
@@ -71,16 +71,16 @@ def forms(slug):
         p = t('If you have seen it, tell me: <a href="%s">hola@iyanrojo.com</a>.' % MAIL, 'Si la has visto, cuéntamelo: <a href="%s">hola@iyanrojo.com</a>.' % MAIL)
     return '<section class="talkback"><div id="gd-comments" data-slug="%s"><h2>%s</h2><p>%s</p></div><div id="gd-news"></div></section>' % (slug, h, p)
 
-def player(e):
+def player(e, latest=False):
     """Only Iyán's section: the station's own recording on iVoox, played from audio[0] to audio[1] (seconds)."""
     a, b = e["audio"]; d = "%d:%02d" % divmod(int(b - a), 60)
     src = "https://www.ivoox.com/episodio-%d-muy-nuestro-samira-hidalgo_mf_%s_feed_1.mp3" % (e["n"], e["ivoox"])
     return '<section class="gd-audio" data-src="%s" data-a="%s" data-b="%s" aria-label="%s"><button type="button" aria-label="%s"></button><div><p><b>%s</b></p><input type="range" min="0" max="%d" value="0" step="1" aria-label="%s"><p class="t"><span>0:00</span><span>%s</span></p></div><p class="c">%s</p></section>' % (
-        src, a, b, t("Radio section", "Sección de radio"), t("Play", "Reproducir"), t("Listen to my section on the radio", "Escucha mi sección en la radio"), int(b - a), t("Position", "Posición"), d,
+        src, a, b, t("Radio section", "Sección de radio"), t("Play", "Reproducir"), t("Listen to the latest programme, only my part", "Escucha el último programa, solo mi parte") if latest else t("Listen to my section on the radio", "Escucha mi sección en la radio"), int(b - a), t("Position", "Posición"), d,
         t('In Spanish. Recording by Onda Occidental, <a href="%s" target="_blank" rel="noopener">full programme on iVoox</a>.' % e["link"], 'Grabación de Onda Occidental. <a href="%s" target="_blank" rel="noopener">Programa completo en iVoox</a>.' % e["link"]))
 
 def entry(e, eps):
-    """An article: cover, byline, player, text with the trailers between its sections, and the film and music lists."""
+    """An article: title and artwork, player, text with the trailers and a red band ("pull"), and the film and music lists."""
     body = [["<h2>%s</h2>" if k == "h" else "<p>%s</p>", en, es] for k, en, es in e["body"]]
     html_ = [b[0] % t(b[1], b[2]) for b in body]
     last = 0; end = []   # each trailer goes after the first paragraph that names its film, never before the second one
@@ -91,27 +91,53 @@ def entry(e, eps):
         if k is None and last == 0 and not end: k = 1
         if k is None: end.append(v)
         else: html_[k] += v; last = k
+    hs = [j for j, x in enumerate(body) if x[0].startswith("<h2")]
+    if e.get("pull") and len(hs) > 2: html_[hs[2]] = '<blockquote class="band"><p>%s</p></blockquote>' % t(*e["pull"]) + html_[hs[2]]
     body = html_ + end
     mins = max(1, round(sum(len(b[2].split()) for b in e["body"]) / 200))
     songs = "".join('<li><a href="%s" target="_blank" rel="noopener"><b>%s</b> %s</a><span>%s</span></li>' % (html.escape(u), a, b, t(*c)) for a, b, u, c in e["music"])
     films = "".join("<li><b>%s</b><span>%s</span></li>" % (t(*f[0]), ", ".join(x for x in f[1:] if x)) for f in e["films"])
     i = eps.index(e); more = [eps[(i + k) % len(eps)] for k in (1, 2)]
     out(e["slug"] + ".html", "\n".join([
-        '<a class="home" href="%s">%s</a>' % (INDEX, NAME), "<main><article>", cover(e, "h1"),
-        '<p class="by"><span>%s</span><span>%s</span></p>' % (t("By Iyán Rojo", "Por Iyán Rojo"), t("%d-minute read" % mins, "%d minutos de lectura" % mins)),
+        '<main><article><header class="head"><a class="home" href="%s">%s</a><div class="ti"><h1>%s</h1><p class="lead">%s</p><p class="by"><b>%s</b><span>%s</span></p></div>' % (INDEX, NAME, t(*e["title"]), t(*e["lead"]),
+            t("By Iyán Rojo", "Por Iyán Rojo"), t("%d-minute read" % mins, "%d minutos de lectura" % mins)),
+        '<div class="art">%s<p class="side">%s</p></div></header>' % (art(e, True), when(e)),
         player(e), '<div class="text">%s</div></article>' % "\n".join(body),
         '<section class="lists"><div><h2>%s</h2><ul>%s</ul></div><div><h2>%s</h2><ul>%s</ul></div></section>' % (t("Films", "Películas"), films, t("Music, on YouTube", "Música, en YouTube"), songs),
-        forms(e["slug"]), '<div class="next">%s</div>' % "".join(cover(m, "h2", True) for m in more), "</main>"]), e)
+        forms(e["slug"]), '<div class="next">%s</div>' % "".join(tile(m) for m in more), "</main>"]), e)
 
 def index(eps):
-    out(INDEX, "\n".join(['<main><header class="front"><h1>%s</h1><p>%s</p></header>' % (NAME,
+    """The mosaic: title and latest article, then two large tiles and a narrow column with the player, then rows of four and three."""
+    rest = eps[4:]; threes = next(k for k in range(4) if (len(rest) - 3 * k) % 4 == 0 and len(rest) >= 3 * k); fours = (len(rest) - 3 * threes) // 4
+    rows = []                                                       # rows of three go between rows of four
+    while fours or threes:
+        if fours: rows.append(4); fours -= 1
+        if threes: rows.append(3); threes -= 1
+    shape = ["r1", "", "", "r2", "", "r3", "", "", "r4", "", "r1", ""]; tiles = []; k = 0
+    for r in rows:
+        for _ in range(r): tiles.append(tile(rest[k], ("w3 " if r == 4 else "w4 ") + shape[k % len(shape)])); k += 1
+    films = " ".join('<a href="%s.html">%s</a>.' % (e["slug"], t(*e["films"][0][0])) for e in eps)
+    out(INDEX, "\n".join(['<main class="mosaic"><header class="front"><h1><span>Mamá,</span> <span>¿quién es</span> <span>Godard?</span></h1><div><p>%s</p><nav><a href="#%s">%s</a><a href="work.html">%s</a><a href="contact.html">%s</a></nav></div></header>' % (
         t("A film journal by Iyán Rojo. Every Thursday I talk about cinema with Samira Hidalgo in Muy Nuestro, on Onda Occidental Cantabria, and an article grows out of each programme.",
-          "Un cuaderno de cine de Iyán Rojo. Cada jueves hablo de películas con Samira Hidalgo en Muy Nuestro, en Onda Occidental Cantabria, y de cada programa nace un artículo.")),
-        "".join(cover(e, "h2", True) for e in eps), forms("general"), "</main>"]))
+          "Un cuaderno de cine de Iyán Rojo. Cada jueves hablo de películas con Samira Hidalgo en Muy Nuestro, en Onda Occidental Cantabria, y de cada programa nace un artículo."),
+        "films", t("Films", "Películas"), t("My work", "Mis trabajos"), t("Contact", "Contacto")),
+        tile(eps[0], "w4 first r2", True), tile(eps[1], "w5 r3", True), tile(eps[2], "w4", True), '<div class="w3 col">%s%s</div>' % (player(eps[0], True), tile(eps[3])),
+        "\n".join(tiles), "</main>", '<section class="films" id="films"><h2>%s</h2><p>%s</p></section>' % (t("Films", "Películas"), films), forms("general")]))
+
+def feed(eps):
+    """es/godard.xml: the full articles in Spanish, for readers and for importing them into a newsletter."""
+    from email.utils import format_datetime
+    from datetime import datetime, timezone
+    items = []
+    for e in eps:
+        u = "%s/es/%s.html" % (D, e["slug"]); y, m, d = map(int, e["date"].split("-"))
+        body = '<p><img src="%s/photos/gd-%d.png" alt=""></p>' % (D, e["n"]) + "".join(("<h2>%s</h2>" if k == "h" else "<p>%s</p>") % es.replace('href="', 'href="%s/es/' % D) for k, en, es in e["body"]) + '<p><a href="%s">Escucha mi sección en la radio y ve los tráileres en iyanrojo.com</a></p>' % u
+        items.append("<item><title>%s</title><link>%s</link><guid>%s</guid><pubDate>%s</pubDate><dc:creator>Iyán Rojo</dc:creator><description>%s</description><content:encoded><![CDATA[%s]]></content:encoded></item>" % (html.escape(e["title"][1]), u, u, format_datetime(datetime(y, m, d, 14, tzinfo=timezone.utc)), html.escape(e["lead"][1]), body))
+    open("es/godard.xml", "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>%s</title><link>%s/es/%s</link><description>Un cuaderno de cine de Iyán Rojo.</description><language>es</language>\n%s\n</channel></rss>\n' % (NAME, D, INDEX, "\n".join(items)))
 
 def setup(SEO):
     """Writes the English pages and returns (dictionary, structured data by page)."""
-    eps = load()
+    eps = load(); feed(eps)
     SEO[INDEX] = ("Mamá, ¿quién es Godard? · Film criticism · Iyán Rojo",
         "Film criticism by Iyán Rojo: articles on Wenders, Varda, Sorrentino, Scorsese or Nolan that grow out of his radio section on Onda Occidental, with the audio.",
         "Mamá, ¿quién es Godard? · Crítica de cine · Iyán Rojo",

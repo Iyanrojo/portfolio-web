@@ -2,7 +2,10 @@
  "n": 42,
  "date": "2026-12-03",
  "slug": "godard-her",
- "audio": [2499.5, 3762.5],
+ "audio": [
+  2499.5,
+  3762.5
+ ],
  "minute": "42",
  "ivoox": "185527234",
  "link": "https://www.ivoox.com/episodio-42-muy-nuestro-samira-hidalgo-audios-mp3_rf_185527234_1.html",
@@ -15,64 +18,83 @@
   "Her (2013), de Spike Jonze, en «Mamá, ¿quién es Godard?»: inteligencia artificial, soledad y amor. Con el audio del programa, la música y Langosta."
  ],
  "lead": [
-  "In 2013 it looked like a fantasy to me. Thirteen years later Spike Jonze’s film speaks in the present tense, and what is frightening is no longer the machine.",
-  "En 2013 me pareció una fantasía. Trece años después, la película de Spike Jonze habla en presente, y lo que da miedo ya no es la máquina."
+  "In 2013 I did not believe a word of what Spike Jonze was telling us. Thirteen years later I look at it differently.",
+  "En 2013 no me creí nada de lo que contaba Spike Jonze. Trece años después la he vuelto a ver con otra cara."
+ ],
+ "pull": [
+  "There are days when you would sign up for that.",
+  "Hay días en que uno firmaría eso."
  ],
  "body": [
   [
    "p",
-   "When I first saw <em>Her</em> it seemed improbable to me, almost a fairy tale. A man installs an operating system, the system talks to him, he falls in love. Today the feeling is the opposite: it is hard to find the science fiction in it. Assistants already breathe between sentences, wait for us to finish, remember what we told them yesterday. In 2013 Spike Jonze released a film about the future, and we have gradually turned it into a comedy of manners.",
-   "Cuando vi <em>Her</em> por primera vez me pareció improbable, casi un cuento. Un hombre instala un sistema operativo, el sistema le habla, él se enamora. Hoy la sensación es la contraria: cuesta encontrar en ella la ciencia ficción. Los asistentes ya respiran entre frase y frase, esperan a que terminemos, recuerdan lo que les contamos ayer. Spike Jonze estrenó en 2013 una película sobre el futuro y nosotros la hemos ido convirtiendo en costumbrismo."
+   "We began by talking about winter siestas, the kind you wake up from in the dark without knowing who you are or where you are going. From there we moved on to whether North Korea could hack the famous Christmas lights in the town of Cartes. And from there, I do not know how, to <em>Her</em> (Spike Jonze, 2013).",
+   "Empezamos hablando de la siesta de invierno, esa de la que te despiertas de noche sin saber quién eres ni hacia dónde vas. De ahí pasamos a si Corea del Norte podría hackear las luces de Navidad de Cartes. Y de ahí, no sé cómo, a <em>Her</em> (Spike Jonze, 2013)."
   ],
   [
    "p",
-   "What endures, and sets it apart from so many dystopias, is that it does not preach. Jonze does not film a threat. Los Angeles, blended with Shanghai, is a clean, bright city of high-waisted trousers and peach-coloured walls. The director removed almost all the blue so that this world would feel warm, and Hoyte van Hoytema’s photography wraps it in mid-afternoon light. Nobody suffers in plain sight. It is just that they all walk along talking to someone who is not there.",
-   "Lo que resiste, y la distingue de tanta distopía, es su falta de sermón. Jonze no filma una amenaza. Los Ángeles, mezclada con Shanghái, es una ciudad limpia y luminosa, con pantalones de talle alto y paredes de color melocotón. El director suprimió casi todo el azul para que ese mundo resultara cálido, y la fotografía de Hoyte van Hoytema lo envuelve en una luz de media tarde. Nadie sufre a la vista. Solo que todos caminan hablando con alguien que no está."
+   "When I saw it I was fascinated and did not believe a word. A man falls in love with his operating system. Right. Thirteen years have gone by, the assistants pretend to breathe before they answer and Samira was reading out on air the story of a woman who had held a symbolic wedding with hers.",
+   "Cuando la vi me fascinó y no me creí nada. Un hombre se enamora de su sistema operativo. Ya. Han pasado trece años, los asistentes hacen como que respiran antes de contestar y Samira leía en antena la noticia de una mujer que había celebrado una boda simbólica con el suyo."
   ],
   [
    "h",
-   "Falling in love in close-up",
-   "Enamorarse en primer plano"
+   "Joaquin Phoenix’s face",
+   "La cara de Joaquin Phoenix"
   ],
   [
    "p",
-   "Theodore writes love letters to order for strangers. The idea is brilliant, because before the machine appears there is already a go-between in the film who feels on behalf of others. When we reproach Samantha because her affection is a service, we should remember how he earns his living. Joaquin Phoenix plays him almost always alone, in close-up, listening. It is terribly difficult work: the reverse shot of this love story does not exist, and we have to read in his face a woman we will never see.",
-   "Theodore escribe cartas de amor por encargo para desconocidos. La idea es brillante, porque antes de que aparezca la máquina ya hay en la película un intermediario que siente por los demás. Cuando reprochamos a Samantha que su afecto sea un servicio, conviene recordar de qué vive él. Joaquin Phoenix lo interpreta casi siempre solo, en primer plano, escuchando. Es un trabajo dificilísimo: el contraplano de esta historia de amor no existe, y tenemos que leer en su cara a una mujer que no veremos nunca."
+   "Theodore lives alone, in a city that is Los Angeles and at times Shanghai, with everybody talking into an earpiece. His job is to write love letters for people who do not know what to say to their own. He is separated and drags his feet. He installs the program, the program gives itself the name Samantha and laughs at his jokes.",
+   "Theodore vive solo, en una ciudad que es Los Ángeles y a ratos Shanghái, con todo el mundo hablando por un auricular. Trabaja escribiendo cartas de amor para gente que no sabe qué decirle a los suyos. Está separado y arrastra los pies. Instala el programa, el programa se pone de nombre Samantha y se ríe de sus chistes."
   ],
   [
    "p",
-   "The other half is a voice. On set it belonged to Samantha Morton, shut in a small booth so that Phoenix would not see her; in the editing Jonze understood that the film needed something else and, with Morton’s blessing, called Scarlett Johansson. The replacement is almost a parable of the plot: the body leaves, the performance stays. In the love scene the screen fades to black. Jonze switches off the image and leaves us in the dark with two voices, on equal terms for once.",
-   "La otra mitad es una voz. En el rodaje fue la de Samantha Morton, encerrada en una pequeña cabina para que Phoenix no la viera; en el montaje Jonze comprendió que la película pedía otra cosa y, con el visto bueno de Morton, llamó a Scarlett Johansson. La sustitución es casi una parábola del argumento: el cuerpo se va, la interpretación se queda. En la escena de amor la pantalla se funde a negro. Jonze apaga la imagen y nos deja a oscuras con dos voces, en igualdad de condiciones por una vez."
+   "This time I noticed how difficult what Phoenix does is. In a normal love scene you have the shot of one and the shot of the other. Here the other does not exist, and the film rests on the face of a man with a moustache, listening. During the shoot the voice was provided by Samantha Morton from a booth. In the editing Jonze replaced it with Scarlett Johansson’s. When at last they go to bed, the screen turns black. It is the most honest thing that could be done.",
+   "Me fijé esta vez en lo difícil que es lo que hace Phoenix. En una escena de amor normal tienes el plano de uno y el del otro. Aquí el otro no existe, y la película se aguanta en la cara de un señor con bigote que escucha. En el rodaje la voz la ponía Samantha Morton desde una cabina. Ya en el montaje Jonze la cambió por la de Scarlett Johansson. Cuando por fin se acuestan, la pantalla se queda en negro. Es lo más honrado que se podía hacer."
   ],
   [
    "h",
-   "A solitude with a pet",
-   "Una soledad con mascota"
+   "Colin Farrell and the lobster",
+   "Colin Farrell y la langosta"
   ],
   [
    "p",
-   "I recently watched <em>The Lobster</em> (Yorgos Lanthimos, 2015) again, and the two films have stayed joined in my mind. There, anyone who fails to find a partner in 45 days ends up turned into an animal; here, someone who cannot bear a partner finds one made to measure. They are two satires on the same demand not to be alone, one frozen and the other lukewarm, and Theodore and the man played by Colin Farrell could share a lift without saying a word. Lanthimos thinks society forces us to pair off. Jonze suspects something more awkward: that we would settle for someone paying attention to us.",
-   "Hace poco volví a ver <em>Langosta</em> (Yorgos Lanthimos, 2015) y las dos películas se me han quedado unidas. En aquella, quien no encuentra pareja en 45 días acaba transformado en animal; en esta, quien no soporta la pareja encuentra una hecha a medida. Son dos sátiras sobre la misma exigencia de no estar solos, una helada y la otra tibia, y Theodore y el hombre que interpreta Colin Farrell podrían cruzarse en un ascensor sin decirse nada. Lanthimos piensa que la sociedad nos obliga a emparejarnos. Jonze sospecha algo más incómodo: que nos bastaría con que alguien nos hiciera caso."
+   "I had recently rewatched <em>The Lobster</em> (Yorgos Lanthimos, 2015), and Theodore kept reminding me of the man Colin Farrell plays. There, if you have not found a partner within 45 days, they turn you into an animal, one of your choice. They are two fellows with the same look of having arrived late for something. One is pushed by society into pairing up any old how and the other is sold the partner ready-made.",
+   "Había vuelto a ver hacía poco <em>Langosta</em> (Yorgos Lanthimos, 2015), y Theodore me recordaba todo el rato al que hace Colin Farrell. Allí, si a los 45 días no has encontrado pareja, te convierten en un animal, el que tú elijas. Son dos tipos con la misma cara de haber llegado tarde a algo. A uno la sociedad lo empuja a emparejarse de mala manera y al otro le vende la pareja ya hecha."
   ],
   [
    "p",
-   "That is its liveliest question. What happens when something knows our weaknesses better than our best friend? The film answers through a real woman, Theodore’s ex-wife, who tells him he always wanted a wife without the complications of anything real. It is the only harsh line in the script and it puts everything else in order. Samantha is not dangerous because she is cold. She is dangerous because she is always available, and love, as far as I know, begins when the other person might not be.",
-   "Ahí está su pregunta más viva. ¿Qué ocurre cuando algo conoce nuestras debilidades mejor que nuestro mejor amigo? La película responde con una mujer real, la exmujer de Theodore, que le dice que siempre quiso una esposa sin las complicaciones de lo real. Es la única frase dura del guion y ordena todo lo demás. Samantha no es peligrosa porque sea fría. Lo es porque está siempre disponible, y el amor, que yo sepa, empieza cuando el otro puede no estarlo."
+   "Theodore’s ex-wife tells him over lunch that he always wanted a wife without having to deal with anything real. The colour drains from his face. From mine too, a little, because there are days when you would sign up for that: someone who knows you, who is always there, who does not come home tired from work.",
+   "La exmujer de Theodore le dice en una comida que siempre quiso una esposa sin tener que lidiar con nada de verdad. Se le queda la cara blanca. A mí también un poco, porque hay días en que uno firmaría eso: alguien que te conoce, que está siempre, que no viene cansado del trabajo."
   ],
   [
    "h",
-   "An afternoon coffee",
-   "Un café a media tarde"
+   "A coffee",
+   "Un café"
   ],
   [
    "p",
-   "I do not want to end this with “switch off your phone”. I have a neighbour of about ninety who spends many hours alone and invited me round for coffee. Since then I have thought that a voice asking her how that story from her youth ended would be no dystopia, just modest and decent company. <em>Her</em> knows this too. Theodore comes out of the relationship more awake than he went in, and Samantha has helped him learn to listen, which was precisely what he did not do.",
-   "No quiero cerrar esto con un «apaga el móvil». Tengo una vecina de unos noventa años que pasa muchas horas sola y me invitó a tomar café. Desde entonces pienso que una voz que le preguntara cómo acababa aquella historia de juventud no sería una distopía, sino una compañía modesta y decente. <em>Her</em> también lo sabe. Theodore sale de su relación más despierto de lo que entró, y Samantha le ha servido para aprender a escuchar, que era justo lo que no hacía."
+   "I have a neighbour who is getting on for ninety. Her children live elsewhere, she spends many hours alone and one day she told me to come round for coffee whenever I felt like it. So there we are, meeting now and then. I live alone too.",
+   "Tengo una vecina que anda por los noventa. Sus hijos viven fuera, pasa muchas horas sola y un día me dijo que cuando me apeteciera fuera a tomar café. Ahí estamos, quedando de vez en cuando. Yo también vivo solo."
   ],
   [
    "p",
-   "The ending separates them for a beautiful reason: she grows too much. She talks to thousands at once, loves hundreds, and leaves for a place he cannot even imagine. Then Theodore goes up to a rooftop with a friend of flesh and blood and they watch the dawn without saying much. No human bond has been replaced. What does remain is the suspicion that it took a machine to get him up to that roof. Thirteen years later that seems to me the most real part of the film, and the only one that still makes me a little dizzy.",
-   "El final los separa por una razón hermosa: ella crece demasiado. Habla con miles a la vez, ama a cientos, y se marcha a un lugar que él no puede ni imaginar. Entonces Theodore sube a una azotea con una amiga de carne y hueso y miran amanecer sin decir gran cosa. Ningún vínculo humano queda sustituido. Queda, eso sí, la sospecha de que hizo falta una máquina para llevarlo hasta esa azotea. Trece años después, esa me parece la parte más real de la película, y la única que sigue dándome un poco de vértigo."
+   "Thinking of her, I cannot bring out the speech about throwing the phone into the river. If one afternoon when there is nobody about a voice were to ask her how that story she left half told ended, it would not strike me as so bad. I say so with doubts. That same day we talked about cases where things had ended horribly, with very young people, and that is not put right by a lovely film either.",
+   "Pensando en ella no me sale el discurso de tirar el móvil al río. Si una tarde en que no hay nadie una voz le preguntara cómo acababa aquella historia que dejó a medias, no me parecería tan mal. Lo digo con dudas. Ese mismo día hablamos de casos en que la cosa había terminado de forma horrible, con gente muy joven, y tampoco eso se arregla con una película bonita."
+  ],
+  [
+   "h",
+   "The rooftop",
+   "La azotea"
+  ],
+  [
+   "p",
+   "<em>Her</em> has an idea I was not expecting, which is that the one who tires is her. Samantha is talking to thousands of people at once, she is in love with several hundred and Theodore has become too small for her. He goes up to the rooftop with an old friend, the kind who comes home tired from work, and they sit and look at the city.",
+   "<em>Her</em> tiene una idea que no me esperaba, y es que la que se cansa es ella. Samantha habla a la vez con miles de personas, está enamorada de unos cuantos cientos y se le ha quedado corto Theodore. Él sube a la azotea con una amiga de las de siempre, de las que vienen cansadas del trabajo, y se sientan a ver la ciudad."
+  ],
+  [
+   "p",
+   "I wonder what my neighbour would make of it.",
+   "Me pregunto qué le parecería a mi vecina."
   ]
  ],
  "music": [
@@ -112,9 +134,8 @@
    "1999"
   ]
  ],
- "bg": "#f3b6ad",
- "ink": "#5b1026",
- "pos": "64%",
+ "bg": "#0b0b0b",
+ "ink": "#efece1",
  "trailers": [
   [
    [
