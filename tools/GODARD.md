@@ -14,12 +14,19 @@ Publicar uno: `python3 tools/godard_audio.py <número>` (transcribe), leer la tr
 - Todo dato (nombres, títulos, años, premios, cifras, rodaje) se comprueba en la web. La transcripción automática falla con los nombres propios. Si en antena hubo un error, se da el dato correcto sin señalarlo. Si no se puede comprobar, no se pone.
 - No publicar anécdotas de terceros identificables, datos personales, política de partidos ni acusaciones a personas reales. No reproducir letras, poemas ni párrafos ajenos.
 
+## El artículo va de la película (24 de diciembre de 2026, manda sobre lo demás)
+Iyán: «Quiero que los artículos sean sobre la peli, aunque de vez en cuando se referencie la conversación. El artículo es una entidad propia». Las crónicas del programa le parecieron falsas y frías.
+- Se entra por la película: una imagen, un gesto, un plano. Nunca por el estudio, por Samira ni por cómo fue el programa. Quien no haya oído la radio debe poder leerlo entero sin que le falte nada.
+- La conversación aparece como mucho una o dos veces, en una frase, y solo si aporta una idea. Las opiniones de Iyán sí mandan: son la tesis, contada como pensamiento propio y no como cita de sí mismo.
+- Calor: escribir desde lo que la película hace sentir y por qué, con cariño por los personajes. Nada de listas de datos ni de chistes colocados.
+- Referencia: `44.json` («La cocina»).
+
 ## Reescribir hasta que suene a persona
 La primera versión nunca se publica. Lo ha pedido Iyán: debe leerse como un cineasta que piensa en voz alta sobre cine. Mínimo tres pasadas, y las que hagan falta:
-1. **Oído.** Volver a la transcripción y rescatar cómo habla él: sus dudas, sus despistes, su humor, sus palabras. Al menos tres detalles del texto tienen que salir de lo que dijo ese día (un nombre que no le vino, algo que leyó, una manía). Es lo que ningún otro crítico podría escribir.
+1. **Oído.** Volver a la transcripción y rescatar cómo habla él: sus dudas, sus despistes, su humor, sus palabras. De ahí salen la tesis, el tono y lo que de verdad le importa de la película.
 2. **Oficio.** Mirar como quien rueda: dónde está la cámara, qué costó, qué habría pedido el productor, por qué no se corta. Una idea concreta vale más que tres adjetivos.
 3. **Tijera.** Leerlo en voz alta y quitar: frases que resumen lo ya dicho, cierres con moraleja, preguntas retóricas de adorno, series de tres, «no es X, es Y», dos puntos con revelación, aforismos al final de cada párrafo, adjetivos de contraportada, conectores de redacción escolar. Los párrafos no deben medir todos lo mismo. Caben una frase corta, una duda sin resolver y una pega a la película.
-Prueba final: si un párrafo pudiera firmarlo cualquiera, se reescribe o se borra. Mejor 550 palabras vivas que 800 correctas. No inventar vivencias para sonar humano. Tono de referencia, aprobado por Iyán: `26.json`. En la misma línea: `16.json`, `44.json` y `32.json`.
+Prueba final: si un párrafo pudiera firmarlo cualquiera, se reescribe o se borra. Mejor 550 palabras vivas que 800 correctas. No inventar vivencias para sonar humano. Tono de referencia: `44.json`.
 
 ## Campos
 - `audio`: [inicio, fin] en segundos de la sección de Iyán. Empieza cuando Samira lo presenta y acaba en la despedida, antes de la canción. Se afina con `python3 tools/godard_audio.py <número> cut <minuto:segundo>`, una vez para cada extremo. La web reproduce solo ese tramo de la grabación de la emisora en iVoox, sin copiarla.
