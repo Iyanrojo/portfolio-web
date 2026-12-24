@@ -1,21 +1,30 @@
-# Sección «Mamá, ¿quién es Godard?»
+# «Mamá, ¿quién es Godard?», blog de cine
 
-Cada programa es un archivo `tools/godard/<número>.json`. Publicar uno: `python3 tools/godard_audio.py <número>`, escribir el JSON (copia la forma de `46.json`), `python3 tools/build_es.py`, commit y push a main.
+El programa de radio es la semilla y el artículo es la obra. Cada programa en el que Iyán hable de cine da lugar a un artículo de autor, al nivel de una revista de crítica (Caimán, Cahiers du cinéma). No es un resumen del programa.
 
-Reglas del contenido
-- Textos en pares [inglés, español]. Español primero en calidad; frases cortas y sobrias. Se escribe SIEMPRE en primera persona del plural («hablamos de…», «nos gusta…», «recomendamos…»), en español y en inglés («we»). Nunca «Iyán…» en tercera persona. Entre comillas solo lo que dijo literalmente.
-- `talk`: solo lo que se dice en el programa. `more`: datos ampliados y comprobados en la web (biografías, rodaje, obra original). Si en antena hubo un dato inexacto, se da el correcto en `more` sin señalarlo.
-- La transcripción es automática: comprobar en la web todos los nombres propios, títulos y años.
-- No publicar anécdotas de terceros, datos personales, comentarios políticos ni alusiones a delitos o polémicas de personas reales.
-- Música: enlace al vídeo oficial de YouTube, comprobado con oembed. Si no se encuentra, enlace de búsqueda de YouTube. No reproducir letras.
-- `slug`: `godard-<tema>`. `minute`: minuto en que empieza la sección. `ivoox`: número `rf_` del enlace del episodio.
-- No usar fotogramas ni carteles: tienen derechos.
-- Si en un programa par no sale Iyán, no se crea entrada.
+Publicar uno: `python3 tools/godard_audio.py <número>` (transcribe), leer la transcripción completa de la sección, escribir `tools/godard/<número>.json` (copia la forma de `26.json`), dibujar la portada, `python3 tools/build_es.py`, `python3 tools/godard_cards.py <número>`, commit y push a main.
 
-Comentarios y boletín: `js/godard.js`, variable `API` (dirección del Apps Script; el código está en los documentos del proyecto WEBSITE).
+## El artículo (`body`)
+- Firma: Iyán Rojo. Voz: primera persona del singular («yo»), en español y en inglés. Nunca «Iyán…» en tercera persona ni «nosotros».
+- Extensión: 700-900 palabras en español. Forma: lista de bloques `["p", inglés, español]` y `["h", inglés, español]`. Dos párrafos de entrada y después tres o cuatro apartados con titular (de 2 a 6 palabras, concreto).
+- Punto de partida: lo que Iyán dijo. Sus juicios mandan (si algo le parece fallido, el artículo lo dice y lo argumenta). A partir de ahí hay libertad crítica: tesis propia, análisis formal (plano, montaje, luz, sonido, interpretación), contexto y comparaciones con otras películas.
+- Cada artículo sostiene una idea y la lleva hasta el final. Describe planos y escenas concretas. Incluye anécdotas de rodaje contrastadas. Admite reparos.
+- NUNCA inventar vivencias, viajes, recuerdos ni opiniones biográficas de Iyán: solo lo que cuente en la transcripción. Si dijo que no ha visto una película, el artículo no puede afirmar que la vio.
+- Estilo: frases claras, imágenes precisas, humor sobrio. Sin tópicos («obra maestra imprescindible», «no deja indiferente»), sin listas, sin muletillas, sin rayas largas. No destripar finales sin necesidad.
+- Todo dato (nombres, títulos, años, premios, cifras, rodaje) se comprueba en la web. La transcripción automática falla con los nombres propios. Si en antena hubo un error, se da el dato correcto sin señalarlo. Si no se puede comprobar, no se pone.
+- No publicar anécdotas de terceros identificables, datos personales, política de partidos ni acusaciones a personas reales. No reproducir letras, poemas ni párrafos ajenos.
 
-Estado: pública (desde el 23 de diciembre de 2026)
-- Está en el menú («Radio»), en el sitemap y abierta a buscadores. Cada entrada nueva entra sola en el índice, el sitemap y los datos estructurados al ejecutar build_es.py.
-- SEO de cada entrada: `title` con el nombre de la película o del cineasta; `seo` de 160 caracteres como máximo, con título, año y «Mamá, ¿quién es Godard?»; enlaces internos (`class="u"`) a otras entradas cuando se mencione algo ya tratado.
-- Diseño propio en `css/godard.css`. Campos visuales del JSON: `bg` (color de la portada), `ink` (color del texto encima), `pos` (parte de la portada que se ve en móvil), `trailers` [[título en inglés, título en español], id de YouTube, canal], siempre tráileres publicados por la distribuidora si existen. NUNCA poner fotografías de Iyán en las entradas: lo ha pedido expresamente.
-- Portada: ilustración original a todo color `photos/gd-<número>.svg` (viewBox 0 -50 1600 700, escena reconocible por el tema, el título va debajo) y su versión `photos/gd-<número>.png` (1200×630, se hace con `python3 tools/godard_cards.py <número>`). Nunca imitar el cartel, un personaje ni un plano concreto de la película.
+## Campos
+- `title` (tesis o imagen, con el nombre de la película o del cineasta), `lead` (una o dos frases que den ganas de leer), `seo` (160 caracteres como máximo: título, año, cineasta y «Mamá, ¿quién es Godard?»). Textos en pares [inglés, español].
+- `slug`: `godard-<tema>`; no cambiarlo nunca una vez publicado. `minute`: minuto en que empieza la sección. `ivoox`: número `rf_` del episodio. `modified`: fecha de la última revisión.
+- `music`: enlace al vídeo oficial de YouTube, comprobado con oembed. `films`: películas tratadas.
+- `trailers` [[título inglés, título español], id de YouTube, canal]: oficiales si existen y comprobados con oembed. Se colocan solos entre los apartados.
+- Enlaces internos `<a class="u" href="godard-….html">` a otros artículos cuando venga a cuento: uno o dos por texto.
+
+## Imágenes
+- Portada: ilustración original a todo color `photos/gd-<número>.svg` (viewBox 0 -50 1600 700, escena reconocible por el tema, sin texto) con `bg`, `ink` (contraste suficiente) y `pos` (parte visible en móvil). Nunca imitar el cartel, un personaje ni un plano concreto.
+- No usar fotogramas ni carteles: tienen derechos. Las imágenes reales las ponen los tráileres.
+- NUNCA poner fotografías de Iyán: lo ha pedido expresamente.
+
+## Estado
+Pública desde el 23 de diciembre de 2026: en el menú («Radio»), en el sitemap y con datos estructurados. Comentarios y boletín: `js/godard.js`, variable `API` (dirección del Apps Script; el código está en los documentos del proyecto WEBSITE). Si en un programa par no sale Iyán, no se crea artículo.

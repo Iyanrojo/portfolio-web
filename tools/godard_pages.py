@@ -68,41 +68,51 @@ def forms(slug):
         p = t('Which film, series or director should we talk about? Write to <a href="%s">hola@iyanrojo.com</a>.' % MAIL, '¿De qué película, serie o cineasta deberíamos hablar? Escribe a <a href="%s">hola@iyanrojo.com</a>.' % MAIL)
     else:
         h = t("What did you think?", "¿Qué te ha parecido?")
-        p = t('If you have seen it, tell us: <a href="%s">hola@iyanrojo.com</a>.' % MAIL, 'Si la has visto, cuéntanoslo: <a href="%s">hola@iyanrojo.com</a>.' % MAIL)
+        p = t('If you have seen it, tell me: <a href="%s">hola@iyanrojo.com</a>.' % MAIL, 'Si la has visto, cuéntamelo: <a href="%s">hola@iyanrojo.com</a>.' % MAIL)
     return '<section class="talkback"><div id="gd-comments" data-slug="%s"><h2>%s</h2><p>%s</p></div><div id="gd-news"></div></section>' % (slug, h, p)
 
 def entry(e, eps):
-    vids = "".join('<figure><iframe src="https://www.youtube-nocookie.com/embed/%s?rel=0" title="%s" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe><figcaption>%s</figcaption></figure>' % (
-        i, html.escape(n[1]), t("Trailer for %s (%s, YouTube)" % (html.escape(n[0], quote=False), b), "Tráiler de %s (%s, YouTube)" % (html.escape(n[1], quote=False), b))) for n, i, b in e.get("trailers", []))
+    """An article: cover, byline, player, text with the trailers between its sections, and the film and music lists."""
+    body = [["<h2>%s</h2>" if k == "h" else "<p>%s</p>", en, es] for k, en, es in e["body"]]
+    html_ = [b[0] % t(b[1], b[2]) for b in body]
+    last = 0; end = []   # each trailer goes after the first paragraph that names its film, never before the second one
+    for n, i, b in e.get("trailers", []):
+        v = '<figure class="vid"><iframe src="https://www.youtube-nocookie.com/embed/%s?rel=0" title="%s" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe><figcaption>%s</figcaption></figure>' % (
+            i, html.escape(n[1]), t("Trailer for %s (%s, YouTube)" % (html.escape(n[0], quote=False), b), "Tráiler de %s (%s, YouTube)" % (html.escape(n[1], quote=False), b)))
+        k = next((j for j, x in enumerate(body) if j > last and x[0].startswith("<p") and "<em>%s</em>" % n[1] in x[2]), None)
+        if k is None and last == 0 and not end: k = 1
+        if k is None: end.append(v)
+        else: html_[k] += v; last = k
+    body = html_ + end
+    mins = max(1, round(sum(len(b[2].split()) for b in e["body"]) / 200))
     songs = "".join('<li><a href="%s" target="_blank" rel="noopener"><b>%s</b> %s</a><span>%s</span></li>' % (html.escape(u), a, b, t(*c)) for a, b, u, c in e["music"])
     films = "".join("<li><b>%s</b><span>%s</span></li>" % (t(*f[0]), ", ".join(x for x in f[1:] if x)) for f in e["films"])
-    i = eps.index(e); other = eps[i + 1] if i + 1 < len(eps) else eps[0]
+    i = eps.index(e); more = [eps[(i + k) % len(eps)] for k in (1, 2)]
     out(e["slug"] + ".html", "\n".join([
-        '<a class="home" href="%s" style="--on:%s">%s</a>' % (INDEX, e["ink"], NAME), "<main>", cover(e, "h1"),
+        '<a class="home" href="%s">%s</a>' % (INDEX, NAME), "<main><article>", cover(e, "h1"),
+        '<p class="by"><span>%s</span><span>%s</span></p>' % (t("By Iyán Rojo", "Por Iyán Rojo"), t("%d-minute read" % mins, "%d minutos de lectura" % mins)),
+        '<div class="text">%s</div></article>' % "\n".join(body),
         '<section class="listen"><div><h2>%s</h2><p>%s</p></div><div class="gd-player" data-id="%s"><button type="button">%s</button></div></section>' % (
-            t("Listen to the programme", "Escucha el programa"),
+            t("Listen to the programme behind this article", "Escucha el programa del que nace este artículo"),
             t('The section starts around minute %s. Recording by Onda Occidental, <a href="%s" target="_blank" rel="noopener">on iVoox</a>.' % (e["minute"], e["link"]),
               'La sección empieza hacia el minuto %s. Grabación de Onda Occidental, <a href="%s" target="_blank" rel="noopener">en iVoox</a>.' % (e["minute"], e["link"])),
             e["ivoox"], t("Play", "Reproducir")),
-        '<section class="videos n%d">%s</section>' % (len(e.get("trailers", [])), vids) if vids else "",
-        '<section class="told"><h2>%s</h2><div>%s</div></section>' % (t("In the programme", "En el programa"), "".join("<p>%s</p>" % t(*x) for x in e["talk"])),
-        '<section class="more"><h2>%s</h2>%s</section>' % (t("To find out more", "Para saber más"), "".join("<div><h3>%s</h3><p>%s</p></div>" % (t(*h), t(*b)) for h, b in e["more"])),
         '<section class="lists"><div><h2>%s</h2><ul>%s</ul></div><div><h2>%s</h2><ul>%s</ul></div></section>' % (t("Films", "Películas"), films, t("Music, on YouTube", "Música, en YouTube"), songs),
-        forms(e["slug"]), cover(other, "h2", True), "</main>"]), e)
+        forms(e["slug"]), '<div class="next">%s</div>' % "".join(cover(m, "h2", True) for m in more), "</main>"]), e)
 
 def index(eps):
     out(INDEX, "\n".join(['<main><header class="front"><h1>%s</h1><p>%s</p></header>' % (NAME,
-        t("Every Thursday we talk about film on the radio, in Muy Nuestro, with Samira Hidalgo, on Onda Occidental Cantabria. Here you can listen to each programme and read on.",
-          "Cada jueves hablamos de cine en la radio, en Muy Nuestro, con Samira Hidalgo, en Onda Occidental Cantabria. Aquí puedes escuchar cada programa y seguir leyendo.")),
+        t("A film journal by Iyán Rojo. Every Thursday I talk about cinema with Samira Hidalgo in Muy Nuestro, on Onda Occidental Cantabria, and an article grows out of each programme.",
+          "Un cuaderno de cine de Iyán Rojo. Cada jueves hablo de películas con Samira Hidalgo en Muy Nuestro, en Onda Occidental Cantabria, y de cada programa nace un artículo.")),
         "".join(cover(e, "h2", True) for e in eps), forms("general"), "</main>"]))
 
 def setup(SEO):
     """Writes the English pages and returns (dictionary, structured data by page)."""
     eps = load()
-    SEO[INDEX] = ("Mamá, ¿quién es Godard? · Film on the radio · Iyán Rojo",
-        "Mamá, ¿quién es Godard?, the film section by Iyán Rojo in Muy Nuestro (Onda Occidental): recordings, summaries, background and music for every programme.",
-        "Mamá, ¿quién es Godard? · Cine en la radio · Iyán Rojo",
-        "Mamá, ¿quién es Godard?, la sección de cine de Iyán Rojo en Muy Nuestro (Onda Occidental): grabación, resumen, contexto y música de cada programa.", "photos/godard.png")
+    SEO[INDEX] = ("Mamá, ¿quién es Godard? · Film criticism · Iyán Rojo",
+        "Film criticism by Iyán Rojo: articles on Wenders, Varda, Sorrentino, Scorsese or Nolan that grow out of his radio section on Onda Occidental, with the audio.",
+        "Mamá, ¿quién es Godard? · Crítica de cine · Iyán Rojo",
+        "Crítica de cine de Iyán Rojo: artículos sobre Wenders, Varda, Sorrentino, Scorsese o Nolan que nacen de su sección de radio en Onda Occidental. Con el audio.", "photos/godard.png")
     index(eps)
     for e in eps:
         SEO[e["slug"] + ".html"] = (e["title"][0] + " · Mamá, ¿quién es Godard?", e["seo"][0], e["title"][1] + " · Mamá, ¿quién es Godard?", e["seo"][1], "photos/gd-%d.png" % e["n"])
@@ -124,7 +134,7 @@ def ld(page, lang, eps, url, me):
     if not e: return None
     u = url(page, lang)
     return [series, {"@type": "BlogPosting", "@id": u + "#post", "headline": e["title"][i], "description": e["seo"][i], "url": u, "mainEntityOfPage": u,
-             "inLanguage": lang, "datePublished": e["date"], "author": me, "image": D + "/photos/gd-%d.png" % e["n"],
+             "inLanguage": lang, "datePublished": e["date"], "dateModified": e.get("modified", e["date"]), "author": me, "publisher": me, "articleSection": "Cine", "wordCount": sum(len(b[1 + i].split()) for b in e["body"]), "image": D + "/photos/gd-%d.png" % e["n"],
              "about": [{"@type": "Movie", "name": f[0][i], **({"dateCreated": f[2]} if f[2] else {}), "director": {"@type": "Person", "name": f[1]}} for f in e["films"]],
              "isPartOf": {"@id": series["@id"]},
              "associatedMedia": {"@type": "RadioEpisode", "episodeNumber": e["n"], "name": "Muy Nuestro, programa %d" % e["n"], "url": e["link"], "datePublished": e["date"], "inLanguage": "es"}},

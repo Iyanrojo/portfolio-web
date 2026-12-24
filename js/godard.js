@@ -6,13 +6,13 @@
   var es = document.documentElement.lang === 'es', $ = function (id) { return document.getElementById(id); };
   var T = es ? {
     name: 'Nombre', email: 'Correo', mailc: 'Correo (no se publica)', text: 'Tu comentario o la película que propones', send: 'Enviar', sending: 'Enviando…',
-    ok: 'Gracias. Tu comentario aparecerá en cuanto lo revisemos.', bad: 'No se ha podido enviar. Prueba otra vez o escribe a hola@iyanrojo.com.',
+    ok: 'Gracias. Tu comentario aparecerá en cuanto lo revise.', bad: 'No se ha podido enviar. Prueba otra vez o escribe a hola@iyanrojo.com.',
     nh: 'Una película a la semana, en tu correo', np: 'Un correo por programa, con el resumen y la película de la que se ha hablado.', sub: 'Suscribirme',
     nok: 'Mira tu correo: te he enviado un enlace para confirmar la suscripción.',
     agree: 'Acepto que Iyán Rojo guarde estos datos solo para esto. Puedo pedir que se borren en hola@iyanrojo.com.', title: 'Reproductor del programa en iVoox'
   } : {
     name: 'Name', email: 'Email', mailc: 'Email (not published)', text: 'Your comment, or the film you suggest', send: 'Send', sending: 'Sending…',
-    ok: 'Thank you. Your comment will appear once we have read it.', bad: 'It could not be sent. Try again or write to hola@iyanrojo.com.',
+    ok: 'Thank you. Your comment will appear once I have read it.', bad: 'It could not be sent. Try again or write to hola@iyanrojo.com.',
     nh: 'One film a week, in your inbox', np: 'One email per programme, in Spanish, with the summary and the film we talked about.', sub: 'Subscribe',
     nok: 'Check your inbox: I have sent you a link to confirm your subscription.',
     agree: 'I agree to Iyán Rojo keeping this data only for this purpose. I can ask for it to be deleted at hola@iyanrojo.com.', title: 'Programme player on iVoox'

@@ -6,61 +6,72 @@
  "ivoox": "182574496",
  "link": "https://www.ivoox.com/episodio-28-muy-nuestro-samira-hidalgo-audios-mp3_rf_182574496_1.html",
  "title": [
-  "Agnès Varda: the woman who gleaned images",
-  "Agnès Varda: la mujer que espigaba imágenes"
+  "Agnès Varda: gleaning images",
+  "Agnès Varda: espigar imágenes"
  ],
  "seo": [
   "Agnès Varda on «Mamá, ¿quién es Godard?»: The Gleaners and I, Vagabond and documentary film, on the International Day of Rural Women. With audio and music.",
   "Agnès Varda en «Mamá, ¿quién es Godard?»: Los espigadores y la espigadora, Sin techo ni ley y el cine documental, en el Día de las Mujeres Rurales. Con audio."
  ],
  "lead": [
-  "On Rural Women’s Day, a filmmaker who picked up what others leave behind.",
-  "En el Día de las Mujeres Rurales, una cineasta que recogía lo que otros dejan atrás."
+  "‘The Gleaners and I’ picks up what others throw away, camera errors included. A lesson in cinema, in politics and in freedom.",
+  "«Los espigadores y la espigadora» recoge lo que otros tiran, incluidos los errores de cámara. Una lección de cine, de política y de libertad."
  ],
- "talk": [
+ "body": [
   [
-   "We come back from a van trip through Portugal, with music and no hurry, and the road takes us to Agnès Varda. First to <em>Vagabond</em>, about a young woman who walks alone and answers to nobody.",
-   "Volvemos de un viaje en furgoneta por Portugal, con música y sin prisa, y la carretera nos lleva a Agnès Varda. Primero a <em>Sin techo ni ley</em>, sobre una joven que camina sola y no rinde cuentas a nadie."
+   "p",
+   "I was driving back from Portugal in the van, with music and no hurry, and I remembered Mona. The heroine of <em>Vagabond</em> (1985) walks through the south of France in winter without explaining to anyone why or where to. The road in cinema usually promises something: a border, a love, a better version of oneself. Agnès Varda films a road that promises nothing. With that film she won the Golden Lion in Venice and proved that you can portray a woman without expecting us to like her or to understand her completely.",
+   "Volvía de Portugal en furgoneta, con música y sin prisa, y me acordé de Mona. La protagonista de <em>Sin techo ni ley</em> (1985) camina por el sur de Francia en invierno, sin explicar a nadie por qué ni hacia dónde. La carretera del cine suele prometer algo: una frontera, un amor, una versión mejor de uno mismo. Agnès Varda filma una carretera que no promete nada. Con aquella película ganó el León de Oro en Venecia y demostró que se puede retratar a una mujer sin pretender que nos caiga bien ni entenderla del todo."
   ],
   [
-   "Then to <em>The Gleaners and I</em>. It starts from Millet’s painting, with women picking up the ears of wheat left after the harvest, and looks for those who do it today, in fields and in city markets. The other gleaner is Varda, who collects images with a small camera.",
-   "Después, a <em>Los espigadores y la espigadora</em>. Parte del cuadro de Millet, con mujeres que recogen las espigas que quedan tras la cosecha, y busca a quienes lo hacen hoy, en los campos y en los mercados. La espigadora es la propia Varda, que recoge imágenes con una cámara pequeña."
+   "p",
+   "Fifteen years later, past seventy, Varda bought a small digital camera and took to the road herself. From that journey came <em>The Gleaners and I</em> (2000), which I recommended on Rural Women’s Day and would recommend on any other. I know few films as free as this one.",
+   "Quince años después, con más de setenta, Varda se compró una cámara digital pequeña y salió a la carretera ella misma. De ese viaje nació <em>Los espigadores y la espigadora</em> (2000), que recomendé el Día de las Mujeres Rurales y que recomendaría cualquier otro. Tiene un título torpe y es una de las películas más libres que conozco."
   ],
   [
-   "We love that she leaves in a shot filmed by accident, with the camera running and the lens cap dancing. And we insist on one idea: documentary is cinema too.",
-   "Nos encanta que deje dentro un plano rodado sin querer, con la cámara encendida y la tapa del objetivo bailando. E insistimos en una idea: el documental también es cine."
-  ]
- ],
- "more": [
-  [
-   [
-    "Agnès Varda (1928–2019)",
-    "Agnès Varda (1928–2019)"
-   ],
-   [
-    "Born in Ixelles, Belgium, she was a photographer before making <em>La Pointe Courte</em> in 1955, years before the Nouvelle Vague had a name. She won the Golden Lion in Venice for <em>Vagabond</em> (1985), and was the first woman director to receive an honorary Oscar and an honorary Palme d’Or.",
-    "Nacida en Ixelles, Bélgica, fue fotógrafa antes de rodar <em>La Pointe Courte</em> en 1955, años antes de que la Nouvelle Vague tuviera nombre. Ganó el León de Oro en Venecia con <em>Sin techo ni ley</em> (1985) y fue la primera directora con un Óscar honorífico y una Palma de Oro de honor."
-   ]
+   "h",
+   "From a painting to a skip",
+   "De un cuadro a un contenedor"
   ],
   [
-   [
-    "Millet’s gleaners",
-    "Las espigadoras de Millet"
-   ],
-   [
-    "Jean-François Millet painted <em>The Gleaners</em> in 1857. It is in the Musée d’Orsay, in Paris. The right to gather what the harvest leaves has centuries of history, and in the film a lawyer explains it standing in a field.",
-    "Jean-François Millet pintó <em>Las espigadoras</em> en 1857. Está en el Museo de Orsay, en París. El derecho a recoger lo que deja la cosecha tiene siglos de historia, y en la película lo explica un abogado de pie en medio de un campo."
-   ]
+   "p",
+   "It all starts with Millet. In <em>The Gleaners</em>, three women bent double pick up the grain left after the harvest. Varda goes to see them at the Musée d’Orsay and then asks herself who bends down today. She finds potatoes rejected for their size, grapes nobody harvests, markets that close and leave the ground covered in fruit. And she finds the people who collect them: out of hunger, habit, conviction or pleasure. A man in rubber boots lives on what the city throws away, and he has a job. Another eats at the stalls and in the evenings teaches French to immigrants for nothing.",
+   "Todo parte de Millet. En <em>Las espigadoras</em>, tres mujeres encorvadas recogen los granos que han quedado tras la siega. Varda va a verlas al Museo de Orsay y después se pregunta quién se agacha hoy. Encuentra patatas rechazadas por su tamaño, uvas que nadie vendimia, mercados que al cerrar dejan el suelo cubierto de fruta. Y encuentra a la gente que las recoge: por hambre, por costumbre, por convicción, por gusto. Un hombre con botas de goma se alimenta de lo que tira la ciudad y tiene un trabajo. Otro come en los puestos y por las tardes enseña francés gratis a inmigrantes."
   ],
   [
-   [
-    "A small camera",
-    "Una cámara pequeña"
-   ],
-   [
-    "Varda was over 70 when she filmed it in 2000 with a light digital camera. With it she could work almost alone, and film her own hand with the other one.",
-    "Varda había cumplido los 70 cuando la rodó, en 2000, con una cámara digital ligera. Con ella podía trabajar casi sola y filmar una de sus manos con la otra."
-   ]
+   "p",
+   "When I lived in Barcelona I did something similar. At a certain hour a very expensive supermarket put out on the street whatever was about to expire, and there we met, people who needed it and people who were leaving work and could not bear to see all that in the rubbish. I dined on custard apples I could never have bought. What I remember above all is the conversation, the small community that formed around a skip. Varda films exactly that. She makes a film about poverty and waste without turning anyone into an example of anything.",
+   "Cuando vivía en Barcelona hice algo parecido. A cierta hora, un supermercado muy caro sacaba a la calle lo que estaba a punto de caducar, y allí coincidíamos gente que lo necesitaba y gente que salía del trabajo y no soportaba ver aquello en la basura. Cené chirimoyas que jamás habría podido comprar. Recuerdo sobre todo la conversación, la pequeña comunidad que se formaba en torno a un contenedor. Varda filma exactamente eso. Hace una película sobre la pobreza y el despilfarro sin convertir a nadie en ejemplo de nada."
+  ],
+  [
+   "h",
+   "The dancing lens cap",
+   "La tapa que baila"
+  ],
+  [
+   "p",
+   "The original French title separates the gleaners from <em>the</em> gleaner, a woman, because she includes herself. Varda collects images. In one hand she holds the camera and with it she films the other, wrinkled and stained, and says out loud that the end is coming. She catches lorries on the motorway by closing her fingers in front of the lens, like a little girl. She takes home a clock without hands because it suits her: with it you do not notice time passing.",
+   "El título distingue entre los espigadores y <em>la</em> espigadora porque ella se incluye. Varda recoge imágenes. En una mano sostiene la cámara y con ella filma la otra, arrugada, manchada, y dice en voz alta que se acerca el final. Atrapa camiones en la autopista cerrando los dedos ante el objetivo, como una niña. Se lleva a casa un reloj sin agujas porque le va bien: con él no se nota que pasa el tiempo."
+  ],
+  [
+   "p",
+   "My favourite moment is a mistake. After an interview in a field she forgets to switch off the camera, which is left hanging and records the ground, her steps, the lens cap swinging. Anyone would have deleted it. She sets it to jazz and gives it a title: the dance of the lens cap. Her whole poetics is in that gesture. If you are going to make a film about what is discarded, you cannot discard your own outtakes. Form and content have seldom shaken hands so gracefully.",
+   "Mi momento favorito es un error. Al terminar una entrevista en el campo olvida apagar la cámara, que se queda colgando y graba el suelo, sus pasos, la tapa del objetivo que se balancea. Cualquiera lo habría borrado. Ella le pone una música de jazz y lo titula: la danza de la tapa. En ese gesto está toda su poética. Si vas a hacer una película sobre lo que se desecha, no puedes desechar tus propios descartes. Pocas veces la forma y el fondo se han dado la mano con tanta gracia."
+  ],
+  [
+   "h",
+   "Documentary is cinema",
+   "El documental es cine"
+  ],
+  [
+   "p",
+   "At film school those of us who studied documentary were a little like outcasts. “You don’t make films,” they told us. Varda has been my answer ever since. She was a photographer before she was a filmmaker, she shot <em>La Pointe Courte</em> in 1955, when the boys of the Nouvelle Vague were still writing reviews, and she spent decades being introduced as a footnote to that group of men. She received her honorary Oscar at 89. She danced as she collected it.",
+   "En la escuela de cine, los que estudiábamos documental éramos un poco los repudiados. «Vosotros no hacéis películas», nos decían. Varda es mi respuesta desde entonces. Fue fotógrafa antes que cineasta, rodó <em>La Pointe Courte</em> en 1955, cuando los muchachos de la Nouvelle Vague todavía escribían críticas, y pasó décadas presentada como una nota al pie de aquel grupo de hombres. Recibió el Óscar honorífico a los 89 años. Lo recogió bailando."
+  ],
+  [
+   "p",
+   "It seems to me that her independence came from a simple idea: the world is already full of valuable things and the work consists of bending down. It is the opposite of inspiration understood as lightning that strikes the chosen. Gleaning takes time, a strong back and attention, and it brings no prestige. It is also a way of being in the world that I find almost revolutionary today, because we spend our days producing new images and hardly ever pick up the ones that are there. Since I saw this film I check twice what I was about to delete. Sometimes, among the leftovers, there is a lens cap dancing.",
+   "Me parece que su independencia venía de una idea sencilla: el mundo ya está lleno de cosas valiosas y el trabajo consiste en agacharse. Es lo contrario de la inspiración entendida como un rayo que cae sobre los elegidos. Espigar requiere tiempo, espalda y atención, y no da prestigio. También es una manera de estar en el mundo que hoy me resulta casi revolucionaria, porque nos pasamos el día produciendo imágenes nuevas y casi nunca recogemos las que hay. Desde que vi esta película reviso dos veces lo que iba a borrar. A veces, entre los restos, hay una tapa bailando."
   ]
  ],
  "music": [
@@ -112,5 +123,6 @@
    "yzxeMdKnpyc",
    "BFI"
   ]
- ]
+ ],
+ "modified": "2026-12-24"
 }
