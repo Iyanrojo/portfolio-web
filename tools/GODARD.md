@@ -6,7 +6,7 @@ Publicar uno: `python3 tools/godard_audio.py <número>` (transcribe), leer la tr
 
 ## El artículo (`body`)
 - Firma: Iyán Rojo. Voz: primera persona del singular («yo»), en español y en inglés. Nunca «Iyán…» en tercera persona ni «nosotros».
-- Extensión: entre 480 y 750 palabras en español; el largo lo pide el texto. Forma: lista de bloques `["p", inglés, español]` y `["h", inglés, español]`. Dos párrafos de entrada y después tres o cuatro apartados con titular (de 2 a 6 palabras, concreto).
+- Extensión: entre 450 y 650 palabras en español; el largo lo pide el texto. Forma: lista de bloques `["p", inglés, español]` y `["h", inglés, español]`. Dos párrafos de entrada y después tres o cuatro apartados con titular (de 2 a 6 palabras, concreto).
 - Punto de partida: lo que Iyán dijo. Sus juicios mandan (si algo le parece fallido, el artículo lo dice y lo argumenta). A partir de ahí hay libertad crítica: tesis propia, análisis formal (plano, montaje, luz, sonido, interpretación), contexto y comparaciones con otras películas.
 - Cada artículo sostiene una idea y la lleva hasta el final. Describe planos y escenas concretas. Incluye anécdotas de rodaje contrastadas. Admite reparos.
 - NUNCA inventar vivencias, viajes, recuerdos ni opiniones biográficas de Iyán: solo lo que cuente en la transcripción. Si dijo que no ha visto una película, el artículo no puede afirmar que la vio.
@@ -19,7 +19,10 @@ Iyán: «Quiero que los artículos sean sobre la peli, aunque de vez en cuando s
 - Se entra por la película: una imagen, un gesto, un plano. Nunca por el estudio, por Samira ni por cómo fue el programa. Quien no haya oído la radio debe poder leerlo entero sin que le falte nada.
 - La conversación aparece como mucho una o dos veces, en una frase, y solo si aporta una idea. Las opiniones de Iyán sí mandan: son la tesis, contada como pensamiento propio y no como cita de sí mismo.
 - Calor: escribir desde lo que la película hace sentir y por qué, con cariño por los personajes. Nada de listas de datos ni de chistes colocados.
-- Referencia: `44.json` («La cocina»).
+- POESÍA. Iyán: «Más poesía, el programa es poético». Se escribe con imágenes y con silencios: una imagen concreta de la película que abre, se transforma y vuelve al final. Frases cortas junto a otras largas, párrafos de una línea cuando haga falta aire, verbos físicos, objetos (una lata de café, una escoba, una verja). La emoción sale de la cosa mirada, nunca de adjetivos ni de palabras como «alma», «magia», «mágico» o «inolvidable».
+- La poesía no afloja los datos: las escenas descritas tienen que existir. Si no se puede confirmar un detalle, se quita. Tampoco se inventan recuerdos de Iyán.
+- El final se queda en una imagen, sin explicarla. Largo habitual: unas 500 palabras.
+- Referencias: `44.json` («La cocina»), `10.json` («Deseando amar»), `26.json` («Perfect Days»).
 
 ## Reescribir hasta que suene a persona
 La primera versión nunca se publica. Lo ha pedido Iyán: debe leerse como un cineasta que piensa en voz alta sobre cine. Mínimo tres pasadas, y las que hagan falta:
