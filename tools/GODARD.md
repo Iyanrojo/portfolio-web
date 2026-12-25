@@ -53,3 +53,11 @@ Lo eligió Iyán el 24 de diciembre de 2026 (opción C): hueso `#efece1`, rojo `
 
 ## Estado
 Pública desde el 23 de diciembre de 2026: en el menú («Radio»), en el sitemap y con datos estructurados. Comentarios y boletín: `js/godard.js`, variable `API` (dirección del Apps Script; el código está en los documentos del proyecto WEBSITE). Si en un programa par no sale Iyán, no se crea artículo.
+
+## SEO (25 de diciembre de 2026)
+El titular visible puede ser poético; lo que lee Google, no. Cada artículo lleva en su JSON:
+- `seo_title` [en, es]: «Película, de Director: crítica | Iyán Rojo». Título con el que la gente la busca en España, hasta 66 caracteres. Si el tema es un cineasta, su nombre va primero.
+- `seo` [en, es]: descripción de 120 a 160 caracteres sobre el ARTÍCULO (no sobre el programa): «Crítica de Película (año), de Director: ...» con dos o tres cosas concretas que estén en el texto.
+- `related` [n, n]: dos artículos afines (mismo oficio, tema o cineasta), que salen al final.
+- `films`: primero la película principal. Las que se nombran en el texto salen en la línea «Sobre...» y como tema en los datos estructurados; las demás, solo como mención.
+El titular visible sigue siendo el que se ve al compartir en redes. No poner estrellas ni notas inventadas, ni repetir palabras clave en el texto.

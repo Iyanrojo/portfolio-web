@@ -56,11 +56,25 @@ def when(e):
     return t("Programme %d, %s" % (e["n"], date(e)[0]), "Programa %d, %s" % (e["n"], date(e)[1]))
 
 def art(e, eager=False):
-    return '<img src="photos/gd-%d.svg" alt="%s" width="400" height="500"%s>' % (e["n"], t("Illustration for the programme: %s" % e["title"][0], "Ilustración del programa: %s" % e["title"][1]), "" if eager else ' loading="lazy"')
+    return '<img src="photos/gd-%d.svg" alt="%s" width="400" height="500"%s>' % (e["n"], t("Illustration for the article on %s, by %s" % (e["films"][0][0][0], e["films"][0][1]), "Ilustración del artículo sobre %s, de %s" % (e["films"][0][0][1], e["films"][0][1])), "" if eager else ' loading="lazy"')
 
 def tile(e, cls="", eager=False):
     """A printed tile: original artwork photos/gd-<n>.svg over a panel of ink (bg, ink) with the title."""
     return '<a class="tile %s" href="%s.html" style="--bg:%s;--on:%s">%s<h2>%s</h2></a>' % (cls, e["slug"], e["bg"], e["ink"], art(e, eager), t(*e["title"]))
+
+def named(e):
+    """The films the article is really about (named in its text), and the ones only mentioned on the radio."""
+    text = " ".join(b[2] for b in e["body"]).lower()
+    a = [f for f in e["films"] if f[0][1].lower() in text] or e["films"][:1]
+    return a, [f for f in e["films"] if f not in a]
+
+def about(e):
+    """Visible line under the byline: film, director and year."""
+    fs = named(e)[0][:3]
+    en = ", ".join("<em>%s</em> (%s)" % (f[0][0], f[2]) for f in fs); es = ", ".join("<em>%s</em> (%s)" % (f[0][1], f[2]) for f in fs)
+    d = list(dict.fromkeys(f[1] for f in fs))
+    if len(d) == 1 and d[0] != "Iyán Rojo": en += ", by " + " and ".join(d[0].rsplit(", ", 1)); es += ", de " + " y ".join(d[0].rsplit(", ", 1))
+    return t("On " + en, "Sobre " + es)
 
 def forms(slug):
     if slug == "general":
@@ -97,10 +111,10 @@ def entry(e, eps):
     mins = max(1, round(sum(len(b[2].split()) for b in e["body"]) / 200))
     songs = "".join('<li><a href="%s" target="_blank" rel="noopener"><b>%s</b> %s</a><span>%s</span></li>' % (html.escape(u), a, b, t(*c)) for a, b, u, c in e["music"])
     films = "".join("<li><b>%s</b><span>%s</span></li>" % (t(*f[0]), ", ".join(x for x in f[1:] if x)) for f in e["films"])
-    i = eps.index(e); more = [eps[(i + k) % len(eps)] for k in (1, 2)]
+    i = eps.index(e); more = [x for n in e.get("related", []) for x in eps if x["n"] == n][:2] or [eps[(i + k) % len(eps)] for k in (1, 2)]
     out(e["slug"] + ".html", "\n".join([
-        '<main><article><header class="head"><a class="home" href="%s">%s</a><div class="ti"><h1>%s</h1><p class="lead">%s</p><p class="by"><b>%s</b><span>%s</span></p></div>' % (INDEX, NAME, t(*e["title"]), t(*e["lead"]),
-            t("By Iyán Rojo", "Por Iyán Rojo"), t("%d-minute read" % mins, "%d minutos de lectura" % mins)),
+        '<main><article><header class="head"><a class="home" href="%s">%s</a><div class="ti"><h1>%s</h1><p class="lead">%s</p><p class="by"><b>%s</b><span>%s</span><span>%s</span></p></div>' % (INDEX, NAME, t(*e["title"]), t(*e["lead"]),
+            t("By Iyán Rojo", "Por Iyán Rojo"), about(e), t("%d-minute read" % mins, "%d minutos de lectura" % mins)),
         '<div class="art">%s<p class="side">%s</p></div></header>' % (art(e, True), when(e)),
         player(e), '<div class="text">%s</div></article>' % "\n".join(body),
         '<section class="lists"><div><h2>%s</h2><ul>%s</ul></div><div><h2>%s</h2><ul>%s</ul></div></section>' % (t("Films", "Películas"), films, t("Music, on YouTube", "Música, en YouTube"), songs),
@@ -140,13 +154,13 @@ def feed(eps):
 def setup(SEO):
     """Writes the English pages and returns (dictionary, structured data by page)."""
     eps = load(); feed(eps)
-    SEO[INDEX] = ("Mamá, ¿quién es Godard? · Film criticism · Iyán Rojo",
-        "Film criticism by Iyán Rojo: articles on Wenders, Varda, Sorrentino, Scorsese or Nolan that grow out of his radio section on Onda Occidental, with the audio.",
-        "Mamá, ¿quién es Godard? · Crítica de cine · Iyán Rojo",
-        "Crítica de cine de Iyán Rojo: artículos sobre Wenders, Varda, Sorrentino, Scorsese o Nolan que nacen de su sección de radio en Onda Occidental. Con el audio.", "photos/godard.png")
+    SEO[INDEX] = ("Film criticism: Mamá, ¿quién es Godard? | Iyán Rojo",
+        "Film criticism by filmmaker Iyán Rojo: essays on Wenders, Varda, Sorrentino, Wong Kar-wai, Scorsese and Nolan, and his weekly radio section on Onda Occidental.",
+        "Crítica de cine: Mamá, ¿quién es Godard? | Iyán Rojo",
+        "Críticas y ensayos de cine de Iyán Rojo: Wenders, Varda, Sorrentino, Wong Kar-wai, Scorsese o Nolan. Un artículo a partir de cada programa de radio.", "photos/godard.png")
     index(eps)
     for e in eps:
-        SEO[e["slug"] + ".html"] = (e["title"][0] + " · Mamá, ¿quién es Godard?", e["seo"][0], e["title"][1] + " · Mamá, ¿quién es Godard?", e["seo"][1], "photos/gd-%d.png" % e["n"])
+        SEO[e["slug"] + ".html"] = (e["seo_title"][0], e["seo"][0], e["seo_title"][1], e["seo"][1], "photos/gd-%d.png" % e["n"])
         entry(e, eps)
     json.dump([dict(n=e["n"], date=e["date"], title=e["title"][1], lead=e["lead"][1], url=D + "/es/" + e["slug"] + ".html") for e in eps],
               open("godard.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -163,10 +177,13 @@ def ld(page, lang, eps, url, me):
                 for k, e in enumerate(sorted(eps.values(), key=lambda e: -e["n"]))]}]
     e = eps.get(page)
     if not e: return None
+    me = {"@type": "Person", **me, "name": "Iyán Rojo", "url": url("index.html", lang)}
+    movie = lambda f: {"@type": "TVSeries" if "–" in f[2] or f[0][1] == "Segunda temporada" else "Movie", "name": f[0][i], **({"alternateName": f[0][1 - i]} if f[0][0] != f[0][1] else {}),
+                       **({"dateCreated": f[2][:4]} if f[2] else {}), ("creator" if "–" in f[2] else "director"): [{"@type": "Person", "name": x} for x in f[1].split(", ")]}
     u = url(page, lang)
     return [series, {"@type": "BlogPosting", "@id": u + "#post", "headline": e["title"][i], "description": e["seo"][i], "url": u, "mainEntityOfPage": u,
              "inLanguage": lang, "datePublished": e["date"], "dateModified": e.get("modified", e["date"]), "author": me, "publisher": me, "articleSection": "Cine", "wordCount": sum(len(b[1 + i].split()) for b in e["body"]), "image": D + "/photos/gd-%d.png" % e["n"],
-             "about": [{"@type": "Movie", "name": f[0][i], **({"dateCreated": f[2]} if f[2] else {}), "director": {"@type": "Person", "name": f[1]}} for f in e["films"]],
+             "about": [movie(f) for f in named(e)[0]], **({"mentions": [movie(f) for f in named(e)[1]]} if named(e)[1] else {}), "alternativeHeadline": e["seo_title"][i].split(" | ")[0],
              "isPartOf": {"@id": series["@id"]},
              "associatedMedia": {"@type": "RadioEpisode", "episodeNumber": e["n"], "name": "Muy Nuestro, programa %d" % e["n"], "url": e["link"], "datePublished": e["date"], "inLanguage": "es"}},
             {"@type": "BreadcrumbList", "itemListElement": [

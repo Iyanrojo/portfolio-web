@@ -290,14 +290,20 @@ def seo_block(page, lang):
       '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">',
       '<link rel="icon" href="/assets/favicon-96.png" type="image/png" sizes="96x96">',
       '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">',
-      '<meta property="og:type" content="website">',
+      '<meta property="og:type" content="%s">' % ("article" if page in GODARD else "website"),
       '<meta property="og:site_name" content="Iyán Rojo">',
       '<meta property="og:locale" content="%s">' % ("es_ES" if lang == "es" else "en_GB"),
-      '<meta property="og:title" content="%s">' % html.escape(t),
+      '<meta property="og:title" content="%s">' % html.escape(GODARD[page]["title"][1 if lang == "es" else 0] if page in GODARD else t),
       '<meta property="og:description" content="%s">' % html.escape(d),
       '<meta property="og:url" content="%s">' % url(page, lang),
       '<meta property="og:image" content="%s/%s">' % (D, img),
       '<meta name="twitter:card" content="summary_large_image">']
+    if page in GODARD:
+        e = GODARD[page]
+        out += ['<meta property="article:published_time" content="%s">' % e["date"], '<meta property="article:modified_time" content="%s">' % e.get("modified", e["date"]),
+                '<meta property="article:author" content="%s">' % D, '<meta name="author" content="Iyán Rojo">']
+    if page in GODARD or page == godard_pages.INDEX:
+        out.append('<link rel="alternate" type="application/rss+xml" title="Mamá, ¿quién es Godard?" href="%s/es/godard.xml">' % D)
     if page in ("index.html", "contact.html"):
         out.append('<script type="application/ld+json">%s</script>' % json.dumps(BUSINESS, ensure_ascii=False))
     ld = project_ld(page, lang)
@@ -376,7 +382,12 @@ def build():
         if os.path.exists(extra):
             x = open(extra, encoding="utf-8").read(); open(extra, "w", encoding="utf-8").write(bust(x))
 
-    # sitemap with language alternates
+    # sitemap with language alternates; lastmod only moves when the page itself has changed since the last commit
+    old = dict(re.findall(r"<loc>(.*?)</loc><lastmod>(.*?)</lastmod>", open("sitemap.xml").read())) if os.path.exists("sitemap.xml") else {}
+    def lastmod(page, lang):
+        f = ("es/" if lang == "es" else "") + page; strip = lambda x: re.sub(r"\?v=\w+", "", x)
+        was = subprocess.run(["git", "show", "HEAD:" + f], capture_output=True, text=True).stdout
+        return old.get(url(page, lang), today) if strip(was) == strip(open(f, encoding="utf-8").read()) else today
     rows = []
     for page in SEO:
         if page in HIDDEN: continue
@@ -384,7 +395,7 @@ def build():
             rows.append('  <url><loc>%s</loc><lastmod>%s</lastmod>'
                         '<xhtml:link rel="alternate" hreflang="en" href="%s"/>'
                         '<xhtml:link rel="alternate" hreflang="es" href="%s"/></url>'
-                        % (url(page, lang), today, url(page, "en"), url(page, "es")))
+                        % (url(page, lang), lastmod(page, lang), url(page, "en"), url(page, "es")))
     open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
         + "\n".join(rows) + "\n</urlset>\n")

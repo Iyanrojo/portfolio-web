@@ -14,8 +14,8 @@
   "«Días del cielo»: la hora en que se va el sol"
  ],
  "seo": [
-  "Days of Heaven (1978) and Néstor Almendros on «Mamá, ¿quién es Godard?»: how an Oscar was won with one hour of natural light a day. With audio and music.",
-  "Días del cielo (1978) y Néstor Almendros en «Mamá, ¿quién es Godard?»: cómo ganar un Óscar rodando una hora al día con luz natural. Con audio y música."
+  "Days of Heaven (1978), by Terrence Malick: a review about the magic-hour light of Néstor Almendros, the wheat, the locusts and the fire.",
+  "Crítica de Días del cielo (1978), de Terrence Malick: la hora mágica de Néstor Almendros, el trigo, las langostas y el fuego."
  ],
  "lead": [
   "A house alone in the middle of the wheat and a light that lasted twenty minutes a day. Terrence Malick and Néstor Almendros waited for it.",
@@ -161,5 +161,13 @@
    "BFI"
   ]
  ],
- "modified": "2026-12-24"
+ "modified": "2026-12-24",
+ "seo_title": [
+  "Days of Heaven, by Terrence Malick: review | Iyán Rojo",
+  "Días del cielo, de Terrence Malick: crítica | Iyán Rojo"
+ ],
+ "related": [
+  18,
+  26
+ ]
 }

@@ -14,8 +14,8 @@
   "Agnès Varda: agacharse a recoger el mundo"
  ],
  "seo": [
-  "Agnès Varda on «Mamá, ¿quién es Godard?»: The Gleaners and I, Vagabond and documentary film, on the International Day of Rural Women. With audio and music.",
-  "Agnès Varda en «Mamá, ¿quién es Godard?»: Los espigadores y la espigadora, Sin techo ni ley y el cine documental, en el Día de las Mujeres Rurales. Con audio."
+  "The Gleaners and I (2000), by Agnès Varda: a review about heart-shaped potatoes, a clock without hands and the beauty of what others throw away.",
+  "Crítica de Los espigadores y la espigadora (2000), de Agnès Varda: patatas con forma de corazón, un reloj sin agujas y la belleza de lo que se tira."
  ],
  "lead": [
   "A potato in the shape of a heart, a clock without hands and a hand growing old. Agnès Varda made a film out of what others throw away.",
@@ -166,5 +166,13 @@
    "BFI"
   ]
  ],
- "modified": "2026-12-24"
+ "modified": "2026-12-24",
+ "seo_title": [
+  "The Gleaners and I, by Agnès Varda: review | Iyán Rojo",
+  "Los espigadores y la espigadora, de Varda: crítica | Iyán Rojo"
+ ],
+ "related": [
+  16,
+  12
+ ]
 }

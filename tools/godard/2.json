@@ -14,8 +14,8 @@
   "¿Quién es Godard? Una nuca al sol"
  ],
  "seo": [
-  "Who is Jean-Luc Godard? The first programme of «Mamá, ¿quién es Godard?»: Breathless, the Arles photography festival and Park Chan-wook. With audio.",
-  "¿Quién es Jean-Luc Godard? Primer programa de «Mamá, ¿quién es Godard?»: Al final de la escapada, los Encuentros de Arlés y Park Chan-wook. Con audio."
+  "Who was Jean-Luc Godard? An essay on Breathless (1960), its jump cuts and See You Friday, Robinson, starting from a child’s question in Arles.",
+  "¿Quién es Jean-Luc Godard? Un ensayo sobre Al final de la escapada (1960), el corte que cambió el montaje y À vendredi, Robinson, por Iyán Rojo."
  ],
  "lead": [
   "The nape of a neck in the sun, a convertible and a filmmaker who cut where nobody cut. I go back to Godard with a child’s question.",
@@ -165,5 +165,13 @@
    "MUBI"
   ]
  ],
- "modified": "2026-12-24"
+ "modified": "2026-12-24",
+ "seo_title": [
+  "Breathless and Jean-Luc Godard: who is Godard? | Iyán Rojo",
+  "Al final de la escapada y Jean-Luc Godard: ¿quién fue? | Iyán Rojo"
+ ],
+ "related": [
+  36,
+  6
+ ]
 }

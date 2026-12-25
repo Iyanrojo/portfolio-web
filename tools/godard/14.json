@@ -14,8 +14,8 @@
   "«Caro diario»: agosto, una Vespa, nadie"
  ],
  "seo": [
-  "Dear Diary (1993), by Nanni Moretti, on «Mamá, ¿quién es Godard?»: the diary, autofiction and the pleasure of telling your own life. With audio and music.",
-  "Caro diario (1993), de Nanni Moretti, en «Mamá, ¿quién es Godard?»: el diario íntimo, la autoficción y el gusto de contar la propia vida. Con audio y música."
+  "Dear Diary (Caro diario, 1993), by Nanni Moretti: a review about a Vespa in an empty Rome, the road to Pasolini and a glass of water.",
+  "Crítica de Caro diario (1993), de Nanni Moretti: una Vespa por la Roma vacía de agosto, el camino hasta Pasolini y un vaso de agua."
  ],
  "lead": [
   "An empty Rome, a white helmet and a man looking at houses. Nanni Moretti writes his diary with a scooter.",
@@ -149,5 +149,13 @@
    "Cineteca di Bologna"
   ]
  ],
- "modified": "2026-12-24"
+ "modified": "2026-12-24",
+ "seo_title": [
+  "Dear Diary (Caro diario), by Nanni Moretti: review | Iyán Rojo",
+  "Caro diario, de Nanni Moretti: crítica | Iyán Rojo"
+ ],
+ "related": [
+  16,
+  4
+ ]
 }

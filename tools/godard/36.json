@@ -14,8 +14,8 @@
   "«Soy Cuba»: palmeras blancas"
  ],
  "seo": [
-  "I Am Cuba (1964), by Mikhail Kalatozov, on «Mamá, ¿quién es Godard?»: impossible camera moves, thirty years forgotten and its rediscovery. With audio and music.",
-  "Soy Cuba (1964), de Mijaíl Kalatózov, en «Mamá, ¿quién es Godard?»: planos imposibles, treinta años de olvido y su redescubrimiento. Con audio y música."
+  "I Am Cuba (Soy Cuba, 1964), by Mikhail Kalatozov: a review about infrared palm trees, impossible shots and thirty years in a drawer.",
+  "Crítica de Soy Cuba (1964), de Mijaíl Kalatózov: palmeras blancas en infrarrojo, planos imposibles y treinta años olvidada en un cajón."
  ],
  "lead": [
   "Havana and Moscow paid half each for a dream and hid it in a drawer. Thirty years later the palm trees were still white.",
@@ -158,5 +158,13 @@
    "Potemkine Films"
   ]
  ],
- "modified": "2026-12-24"
+ "modified": "2026-12-24",
+ "seo_title": [
+  "I Am Cuba (Soy Cuba), by Kalatozov: review | Iyán Rojo",
+  "Soy Cuba, de Mijaíl Kalatózov: crítica | Iyán Rojo"
+ ],
+ "related": [
+  38,
+  2
+ ]
 }

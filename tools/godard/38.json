@@ -14,8 +14,8 @@
   "Un barco en lo alto de un monte"
  ],
  "seo": [
-  "Films about film shoots on «Mamá, ¿quién es Godard?»: Hearts of Darkness, Burden of Dreams and Megadoc, or how Coppola and Herzog risked it all. With audio.",
-  "Películas sobre rodajes en «Mamá, ¿quién es Godard?»: Corazones en tinieblas, Burden of Dreams y Megadoc. Coppola y Herzog, al límite. Con audio y música."
+  "Films about film shoots: Hearts of Darkness, Burden of Dreams and Megadoc. What Apocalypse Now and Fitzcarraldo cost, seen from a small camera.",
+  "Documentales sobre rodajes: Corazones en tinieblas, Burden of Dreams y Megadoc. Lo que costaron Apocalypse Now y Fitzcarraldo, visto de cerca."
  ],
  "lead": [
   "Coppola in a typhoon, Herzog hauling a boat and two small cameras looking closely at what a dream costs.",
@@ -207,5 +207,13 @@
    "Filmin"
   ]
  ],
- "modified": "2026-12-24"
+ "modified": "2026-12-24",
+ "seo_title": [
+  "Hearts of Darkness and Burden of Dreams: on set | Iyán Rojo",
+  "Corazones en tinieblas y Burden of Dreams: rodajes | Iyán Rojo"
+ ],
+ "related": [
+  36,
+  46
+ ]
 }

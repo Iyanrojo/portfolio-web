@@ -14,8 +14,8 @@
   "«Uno de los nuestros» y «Los Soprano»: una mesa y unos patos"
  ],
  "seo": [
-  "Mafia films on the radio section «Mamá, ¿quién es Godard?»: Goodfellas, The Sopranos, James Gandolfini and what Breaking Bad owes them. With audio and music.",
-  "Cine de mafia en «Mamá, ¿quién es Godard?»: Uno de los nuestros, Los Soprano, James Gandolfini y lo que les debe Breaking Bad. Con audio y música."
+  "Goodfellas (1990) and The Sopranos: an essay on the Copacabana shot, Tony’s ducks and what it costs to be given the best table.",
+  "Uno de los nuestros (1990) y Los Soprano: un ensayo sobre el plano del Copacabana, los patos de Tony y lo que cuesta la mejor mesa."
  ],
  "lead": [
   "A man goes in through the kitchen and has a table put in front of the band for him. Another looks at an empty swimming pool and falls to the ground.",
@@ -181,5 +181,13 @@
    "HBO"
   ]
  ],
- "modified": "2026-12-24"
+ "modified": "2026-12-24",
+ "seo_title": [
+  "Goodfellas and The Sopranos: an essay on the mob | Iyán Rojo",
+  "Uno de los nuestros y Los Soprano: cine de mafia | Iyán Rojo"
+ ],
+ "related": [
+  8,
+  4
+ ]
 }
