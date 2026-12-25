@@ -154,10 +154,10 @@ def feed(eps):
 def setup(SEO):
     """Writes the English pages and returns (dictionary, structured data by page)."""
     eps = load(); feed(eps)
-    SEO[INDEX] = ("Film criticism: Mamá, ¿quién es Godard? | Iyán Rojo",
-        "Film criticism by filmmaker Iyán Rojo: essays on Wenders, Varda, Sorrentino, Wong Kar-wai, Scorsese and Nolan, and his weekly radio section on Onda Occidental.",
-        "Crítica de cine: Mamá, ¿quién es Godard? | Iyán Rojo",
-        "Críticas y ensayos de cine de Iyán Rojo: Wenders, Varda, Sorrentino, Wong Kar-wai, Scorsese o Nolan. Un artículo a partir de cada programa de radio.", "photos/godard.png")
+    SEO[INDEX] = ("Mamá, ¿quién es Godard? | Film criticism by Iyán Rojo",
+        "Mamá, ¿quién es Godard? is Iyán Rojo’s film section on Muy Nuestro (Onda Occidental): essays on Wenders, Varda, Sorrentino, Scorsese and Nolan.",
+        "Mamá, ¿quién es Godard? | Crítica de cine de Iyán Rojo",
+        "Mamá, ¿quién es Godard? es la sección de cine de Iyán Rojo en Muy Nuestro (Onda Occidental): críticas de Wenders, Varda, Sorrentino, Scorsese o Nolan.", "photos/godard.png")
     index(eps)
     for e in eps:
         SEO[e["slug"] + ".html"] = (e["seo_title"][0], e["seo"][0], e["seo_title"][1], e["seo"][1], "photos/gd-%d.png" % e["n"])
