@@ -71,7 +71,7 @@ def named(e):
 def about(e):
     """Visible line under the byline: film, director and year."""
     fs = named(e)[0][:3]
-    en = ", ".join("<em>%s</em> (%s)" % (f[0][0], f[2]) for f in fs); es = ", ".join("<em>%s</em> (%s)" % (f[0][1], f[2]) for f in fs)
+    en = ", ".join("<em>%s</em>%s" % (f[0][0], f[2] and " (%s)" % f[2]) for f in fs); es = ", ".join("<em>%s</em>%s" % (f[0][1], f[2] and " (%s)" % f[2]) for f in fs)
     d = list(dict.fromkeys(f[1] for f in fs))
     if len(d) == 1 and d[0] != "Iyán Rojo": en += ", by " + " and ".join(d[0].rsplit(", ", 1)); es += ", de " + " y ".join(d[0].rsplit(", ", 1))
     return t("On " + en, "Sobre " + es)
