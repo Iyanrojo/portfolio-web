@@ -75,7 +75,7 @@
       var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
       var h = a.getAttribute('href') || '';
       if (a.classList.contains('player') || /vimeo\.com|youtube\.com|youtu\.be/.test(h)) {
-        irTrack('film_play', { film: (a.getAttribute('aria-label') || a.textContent || h).replace(/^(Play|Reproducir)\s+/, '').replace(/\s+on (Vimeo|YouTube)$/, '').trim().slice(0, 90), url: h });
+        irTrack('film_play', { film: (a.getAttribute('aria-label') || a.textContent || h).replace(/^(Play|Reproducir)\s+/, '').replace(/\s+(?:on|en) (Vimeo|YouTube)$/, '').trim().slice(0, 90), url: h });
       } else if (/instagram\.com/.test(h)) irTrack('instagram_click', { url: h });
       else if (/^tel:/.test(h)) irTrack('phone_click', {});
       else if (/^https?:/.test(h) && h.indexOf(location.host) < 0) irTrack('link_out', { url: h.slice(0, 100) });

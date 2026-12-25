@@ -32,14 +32,14 @@ SEO = {
    "Fotografía analógica de Iyán Rojo, fotógrafo en Cantabria: 35 mm y medio formato, en blanco y negro y en color. Copias de autor disponibles.",
    "photos/28.jpg"),
  "calima.html": ("CALIMA · Analogue photography series · Iyán Rojo",
-   "CALIMA: a 35 mm colour film series by Iyán Rojo shot in Gran Canaria in 2022, when Saharan dust tints the most touristic coast of the Canary Islands orange.",
+   "CALIMA: a 35 mm colour film series by Iyán Rojo shot in Gran Canaria and Tenerife (2022–2024), when Saharan dust turns the tourist coast orange.",
    "CALIMA · Serie de fotografía analógica · Iyán Rojo",
-   "CALIMA: serie en película de color de 35 mm de Iyán Rojo, fotografiada en Gran Canaria en 2022, cuando el polvo del Sáhara tiñe de naranja la costa más turística de Canarias.",
+   "CALIMA: serie en película de color de 35 mm de Iyán Rojo, en Gran Canaria y Tenerife (2022–2024), cuando el polvo del Sáhara tiñe de naranja la costa turística.",
    "photos/22.jpg"),
- "prints.html": ("Prints · Iyán Rojo",
-   "Fine art prints of analogue photographs by Iyán Rojo signed and numbered, limited editions of 15.",
-   "Copias · Iyán Rojo",
-   "Copias fine art de fotografías analógicas de Iyán Rojo firmadas y numeradas, ediciones limitadas de 15.",
+ "prints.html": ("Fine art photography prints, signed and numbered · Iyán Rojo",
+   "Fine art prints of analogue photographs by Iyán Rojo on Hahnemühle cotton paper: signed, numbered, limited editions of 15. Shipped from Cantabria, Spain.",
+   "Comprar fotografía de autor: copias fine art · Iyán Rojo",
+   "Copias fine art de las fotografías analógicas de Iyán Rojo en papel de algodón Hahnemühle: firmadas, numeradas y en edición limitada de 15 ejemplares.",
    "photos/02.jpg"),
  "dos-amigos.html": ("2 amigos · Analogue photography series · Iyán Rojo",
    "2 amigos: a medium-format film series by Iyán Rojo about Pedro and Tino ‘el Tigre’. Exhibited at the Centro Nacional de Fotografía, Torrelavega (Cantabria).",
@@ -91,7 +91,7 @@ SEO = {
    "Birle Cup 2025 · Vídeos solidarios en Cantabria · Iyán Rojo",
    "Tres piezas solidarias para la Birle Cup 2025 (Postureo Cántabro): ASCASAM, ASPROAN y Apapachando. Guion, realización y montaje. Míralas aquí.",
    "photos/bc-card.jpg"),
- "fcce.html": ("Festival Confinado de Cinema Experimental 2020 · Iyán Rojo",
+ "fcce.html": ("Festival Confinado de Cinema Experimental: lockdown shorts · Iyán Rojo",
    "A festival of one-minute experimental films made in the 2020 lockdown: ~300 entries, a jury with Pucho and Mauro Herce, prizes with Filmin.",
    "Festival Confinado de Cinema Experimental 2020 · Iyán Rojo",
    "Festival de cortos experimentales de un minuto hechos en el confinamiento de 2020: unos 300 cortos, jurado con Pucho y Mauro Herce, premios con Filmin.",
@@ -111,9 +111,9 @@ SEO = {
    "El Free Tour de la Trata · Campaña · Iyán Rojo",
    "El Free Tour de la Trata: campaña de sensibilización sobre la trata en Santander en forma de visita guiada. Más de 4 millones de visualizaciones.",
    "photos/film-09.jpg"),
- "bienvenido-al-futuro.html": ("Bienvenido al futuro · Calidad Rural · Iyán Rojo",
+ "bienvenido-al-futuro.html": ("Bienvenido al futuro · Rural life film, Calidad Rural · Iyán Rojo",
    "Bienvenido al futuro: a short film for Calidad Rural that presents rural life like a product launch. Filmed in Cantabria. More than 300,000 organic views.",
-   "Bienvenido al futuro · Calidad Rural · Iyán Rojo",
+   "Bienvenido al futuro · Vídeo para Calidad Rural · Iyán Rojo",
    "Bienvenido al futuro: pieza para Calidad Rural que presenta la vida rural como el lanzamiento de un producto. Rodada en Cantabria. Más de 300.000 visualizaciones orgánicas.",
    "photos/film-08.jpg"),
  "remesal.html": ("Remesal · Documentary on the fencer Ana Remesal · Iyán Rojo",
@@ -147,7 +147,7 @@ BUSINESS = {
    "jobTitle": ["Fotógrafo", "Realizador audiovisual", "Photographer", "Filmmaker"],
    "knowsAbout": ["Fotografía analógica", "Producción de vídeo", "Grabación de vídeo", "Documental", "Analogue photography", "Video production"],
    "address": {"@type": "PostalAddress", "addressLocality": "Torrelavega", "addressRegion": "Cantabria", "addressCountry": "ES"},
-   "sameAs": ["https://www.instagram.com/iyanrojo_/", "https://vimeo.com/341890221", "https://www.youtube.com/watch?v=FFCa6GAHRDk"],
+   "sameAs": ["https://www.instagram.com/iyanrojo_/", "https://www.linkedin.com/in/iyanrojo/", "https://www.youtube.com/@chicorojo_", "https://eldesvelo.es/autor/iyan-rojo-greciet"],
    "email": "hola@iyanrojo.com", "telephone": "+34649925806",
    "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Universidad Carlos III de Madrid"},
                 {"@type": "CollegeOrUniversity", "name": "ESCAC, Escola Superior de Cinema i Audiovisuals de Catalunya"},
@@ -259,6 +259,29 @@ def project_ld(page, lang):
                           {"@type": "NGO", "name": "Apapachando", "url": "https://asociacionapapachando.es/"}],
                 "locationCreated": {"@type": "Place", "name": "Cantabria"}, "hasPart": parts}
         return [work, _crumbs(page, lang, ("Work", "work.html"), ("Encargos", "work.html"), "Birle Cup")]
+    # Remaining project pages: the work itself plus its place in the site
+    PH = (("Photography", "gallery.html"), ("Fotografía", "gallery.html")); WK = (("Work", "work.html"), ("Encargos", "work.html"))
+    simple = {
+      "calima.html": ("CreativeWork", "Calima", PH, {"dateCreated": "2022/2024", "locationCreated": [{"@type": "Place", "name": "Gran Canaria"}, {"@type": "Place", "name": "Tenerife"}]}),
+      "tierra-de-nadie.html": ("CreativeWork", "Tierra de nadie", PH, {"dateCreated": "2026", "locationCreated": {"@type": "Place", "name": "Tierra de Campos"}}),
+      "dos-amigos.html": ("CreativeWork", "2 amigos", PH, {"dateCreated": "2026", "locationCreated": {"@type": "Place", "name": "Torrelavega, Cantabria"}}),
+      "street-photography.html": ("ImageGallery", "Street Photography", PH, {}),
+      "portraits.html": ("ImageGallery", "Retratos" if es else "Portraits", PH, {}),
+      "tierra.html": ("Movie", "TIERRA", FILMS, {"dateCreated": "2019", "genre": "Documentary", "inLanguage": "es", "director": ME, "editor": ME,
+                      "locationCreated": {"@type": "Place", "name": "Sahelices del Río"}, "sameAs": "https://www.youtube.com/watch?v=FFCa6GAHRDk"}),
+      "remesal.html": ("Movie", "Remesal", FILMS, {"genre": "Documentary", "inLanguage": "es", "about": {"@type": "Person", "name": "Ana Remesal"}}),
+      "golf-santa-marina.html": ("CreativeWork", "Golf Santa Marina", WK, {"dateCreated": "2026", "about": {"@type": "Organization", "name": "Golf Santa Marina"}}),
+      "bienvenido-al-futuro.html": ("CreativeWork", "Bienvenido al futuro", WK, {"dateCreated": "2026", "sourceOrganization": {"@type": "Organization", "name": "Calidad Rural"}, "sameAs": "https://www.youtube.com/watch?v=132hLmZ727E"}),
+      "eurosocial.html": ("CreativeWork", "EUROsociAL+", WK, {"dateCreated": "2022", "sourceOrganization": {"@type": "Organization", "name": "EUROsociAL+"}}),
+      "nueva-vida.html": ("CreativeWork", "Asociación Nueva Vida", WK, {"about": {"@type": "NGO", "name": "Asociación Nueva Vida"}}),
+      "free-tour.html": ("CreativeWork", "El Free Tour de la Trata", WK, {"dateCreated": "2025-09", "sourceOrganization": {"@type": "NGO", "name": "Asociación Nueva Vida"}}),
+    }
+    if page in simple:
+        kind, name, parent, extra = simple[page]
+        work = {"@type": kind, "@id": u + "#work", "name": name, "url": u, "inLanguage": L, "description": SEO[page][3 if es else 1],
+                "image": D + "/" + SEO[page][4], "creator": ME}
+        work.update({k: v for k, v in extra.items() if v})
+        return [work, _crumbs(page, lang, *parent, name)]
     return None
 
 ASSET_PREFIXES = ("css/", "js/", "photos/", "docs/", "cv/", "assets/")
@@ -298,6 +321,8 @@ def seo_block(page, lang):
       '<meta property="og:url" content="%s">' % url(page, lang),
       '<meta property="og:image" content="%s/%s">' % (D, img),
       '<meta name="twitter:card" content="summary_large_image">']
+    if page not in GODARD and page != godard_pages.INDEX and page not in HIDDEN:  # the radio pages carry their own
+        out.append('<meta name="robots" content="index, follow, max-image-preview:large">')
     if page in GODARD:
         e = GODARD[page]
         out += ['<meta property="article:published_time" content="%s">' % e["date"], '<meta property="article:modified_time" content="%s">' % e.get("modified", e["date"]),
@@ -336,6 +361,8 @@ def build():
     for k, v in list(es_dict().items()) + list(radio.items()):
         ES[norm(k)] = v
         ES[norm(BeautifulSoup(k, "html.parser").decode())] = v  # same markup as BeautifulSoup writes it
+    attr_es = json.load(open("tools/alt_es.json", encoding="utf-8"))   # alt and aria-label texts, English: Spanish
+    attr_es.update({en: es_ for en, es_ in json.load(open("tools/photo_alts.json", encoding="utf-8")).values()})
     os.makedirs("es", exist_ok=True)
     today = datetime.date.today().isoformat()
     missing = {}
@@ -371,7 +398,9 @@ def build():
                 tag["srcset"] = re.sub(r"(^|, )(?=%s)" % "|".join(map(re.escape, ASSET_PREFIXES)), r"\1../", tag["srcset"])
             for attr in ("alt", "aria-label"):
                 v = tag.get(attr)
-                if v and ES.get(norm(v), v) != v and "<" not in ES[norm(v)]:
+                if v in attr_es:
+                    tag[attr] = attr_es[v]
+                elif v and ES.get(norm(v), v) != v and "<" not in ES[norm(v)]:
                     tag[attr] = html.unescape(ES[norm(v)])
         root = soup.new_tag("script"); root.string = "window.ROOT='../';"
         soup.head.append(root)
@@ -388,16 +417,21 @@ def build():
         f = ("es/" if lang == "es" else "") + page; strip = lambda x: re.sub(r"\?v=\w+", "", x)
         was = subprocess.run(["git", "show", "HEAD:" + f], capture_output=True, text=True).stdout
         return old.get(url(page, lang), today) if strip(was) == strip(open(f, encoding="utf-8").read()) else today
+    def images(page, lang):
+        f = ("es/" if lang == "es" else "") + page
+        src = [i.get("src", "") for i in BeautifulSoup(open(f, encoding="utf-8").read(), "html.parser").select("main img")]
+        src = dict.fromkeys(re.sub(r"^\.\./", "", x) for x in src)
+        return "".join("<image:image><image:loc>%s/%s</image:loc></image:image>" % (D, x) for x in src if x.startswith("photos/"))
     rows = []
     for page in SEO:
         if page in HIDDEN: continue
         for lang in ("en", "es"):
             rows.append('  <url><loc>%s</loc><lastmod>%s</lastmod>'
                         '<xhtml:link rel="alternate" hreflang="en" href="%s"/>'
-                        '<xhtml:link rel="alternate" hreflang="es" href="%s"/></url>'
-                        % (url(page, lang), lastmod(page, lang), url(page, "en"), url(page, "es")))
+                        '<xhtml:link rel="alternate" hreflang="es" href="%s"/>%s</url>'
+                        % (url(page, lang), lastmod(page, lang), url(page, "en"), url(page, "es"), images(page, lang)))
     open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
         + "\n".join(rows) + "\n</urlset>\n")
     print("Built", len(SEO), "Spanish pages in es/")
 

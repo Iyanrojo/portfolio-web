@@ -12,7 +12,10 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 
+ALTS = json.load(open("tools/photo_alts.json", encoding="utf-8"))  # file: [English, Spanish] description of each photo
+
 def ph(f, alt=""):
+    if not alt and f in ALTS: alt = ALTS[f][0]
     w, h = Image.open("photos/" + f).size
     return (f, alt, w, h)
 
@@ -22,9 +25,7 @@ def from_list(tag):
     for m in re.finditer(r'\{"f": "([^"]+)"([^}]*)\}', s):
         f, rest = m.group(1), m.group(2)
         if '"p": "%s"' % tag not in rest: continue
-        place = re.search(r'"le": "([^"]+)"', rest); year = re.search(r'"y": (\d+)', rest)
-        alt = "Analogue photograph by Iyán Rojo, ref. IR-" + f[:-4]
-        if place: alt += ", " + place.group(1) + (", " + year.group(1) if year else "")
+        alt = ALTS[f][0] if f in ALTS else "Analogue photograph by Iyán Rojo, ref. IR-" + f[:-4]
         out.append(ph(f, alt))
     return out
 
@@ -144,8 +145,8 @@ for p in PROJECTS:
     open(p["page"], "w").write(s)
 
 # Photography index: the projects, scattered; the title only shows on hover.
-cards = "\n".join('      <a class="sc sc-%d" href="%s"><span class="sc-im"><img src="photos/%s" alt="" width="%d" height="%d"%s></span><span class="sc-t">%s</span></a>' %
-                  (i + 1, p["page"], p["cover"], *Image.open("photos/" + p["cover"]).size,
+cards = "\n".join('      <a class="sc sc-%d" href="%s"><span class="sc-im"><img src="photos/%s" alt="%s" width="%d" height="%d"%s></span><span class="sc-t">%s</span></a>' %
+                  (i + 1, p["page"], p["cover"], esc(p["photos"][0][1]), *Image.open("photos/" + p["cover"]).size,
                    "" if i < 3 else ' loading="lazy"', p["title"]) for i, p in enumerate(PROJECTS))
 g = shell
 g = g.replace("<main></main>", '''<main class="sc-main">
