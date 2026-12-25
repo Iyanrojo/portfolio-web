@@ -106,6 +106,9 @@ def entry(e, eps):
         if k is None: end.append(v)
         else: html_[k] += v; last = k
     hs = [j for j, x in enumerate(body) if x[0].startswith("<h2")]
+    for q, j in enumerate(hs, 1): html_[j] = html_[j].replace("<h2>", '<h2 id="q%d">' % q, 1)      # targets of the list of questions
+    asks = '<nav class="qs" aria-label="%s"><p>%s</p><ul>%s</ul></nav>' % (t("Questions in this article", "Preguntas de este artículo"), t("In this article", "En este artículo"),
+        "".join('<li><a href="#q%d">%s</a></li>' % (q, t(body[j][1], body[j][2])) for q, j in enumerate(hs, 1)))
     if e.get("pull") and len(hs) > 2: html_[hs[2]] = '<blockquote class="band"><p>%s</p></blockquote>' % t(*e["pull"]) + html_[hs[2]]
     body = html_ + end
     mins = max(1, round(sum(len(b[2].split()) for b in e["body"]) / 200))
@@ -116,7 +119,7 @@ def entry(e, eps):
         '<main><article><header class="head"><a class="home" href="%s">%s</a><div class="ti"><h1>%s</h1><p class="lead">%s</p><p class="by"><b>%s</b><span>%s</span><span>%s</span></p></div>' % (INDEX, NAME, t(*e["title"]), t(*e["lead"]),
             t("By Iyán Rojo", "Por Iyán Rojo"), about(e), t("%d-minute read" % mins, "%d minutos de lectura" % mins)),
         '<div class="art">%s<p class="side">%s</p></div></header>' % (art(e, True), when(e)),
-        player(e), '<div class="text">%s</div></article>' % "\n".join(body),
+        asks, player(e), '<div class="text">%s</div></article>' % "\n".join(body),
         '<section class="lists"><div><h2>%s</h2><ul>%s</ul></div><div><h2>%s</h2><ul>%s</ul></div></section>' % (t("Films", "Películas"), films, t("Music, on YouTube", "Música, en YouTube"), songs),
         forms(e["slug"]), '<div class="next">%s</div>' % "".join(tile(m) for m in more), "</main>"]), e)
 

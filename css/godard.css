@@ -65,6 +65,13 @@ img{display:block;max-width:100%}
 .text>p{font-size:clamp(18px,1.3vw,20px);line-height:1.6;margin-bottom:1.1em}
 .text>p:first-child{font-size:clamp(21px,1.75vw,26px);line-height:1.45}
 .text>h2{font:500 clamp(33px,3.2vw,50px)/1.06 Newsreader,Palatino,Georgia,serif;letter-spacing:-.02em;margin-top:1.35em;margin-bottom:.55em}
+.text>h2{scroll-margin-top:24px}
+.qs{max-width:728px;margin:clamp(30px,3.4vw,56px) auto 0;padding-inline:24px}
+.qs p{font-size:15px;font-weight:600;margin-bottom:4px}
+.qs ul{list-style:none;border-top:2px solid var(--k)}
+.qs li{border-bottom:1px solid var(--k)}
+.qs a{display:block;padding:13px 0;font-size:clamp(18px,1.3vw,20px);line-height:1.3;letter-spacing:-.015em;color:inherit;text-decoration:none}
+.qs a:hover,.qs a:focus-visible{color:var(--r);text-decoration:underline;text-underline-offset:.2em}
 .band{margin:clamp(40px,5vw,80px) 0;padding:clamp(36px,6vw,110px) clamp(24px,8vw,150px);background:var(--r);color:#fff}
 .band p{max-width:min(1150px,17em);margin-inline:auto;font:400 clamp(38px,5.6vw,92px)/1.02 Newsreader,Palatino,Georgia,serif;letter-spacing:-.025em;text-wrap:balance}
 .vid{max-width:1028px;margin:clamp(34px,4vw,60px) auto;padding-inline:24px}
