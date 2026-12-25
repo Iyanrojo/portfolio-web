@@ -1088,6 +1088,8 @@ body.pp-page header{background:transparent}
 .pp-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(28px,4vw,72px);max-width:1640px;margin:0 auto;padding:clamp(10px,1.5vw,24px) clamp(14px,2vw,28px) clamp(40px,6vw,90px)}
 .pp-photos figure{margin:0 0 clamp(10px,1.1vw,16px)}
 .pp-photos img{display:block;width:auto;max-width:100%;height:auto;max-height:88vh;background:var(--slot)}
+/* The room of each photo is kept before it loads (--w, --r: width in px and ratio, written by tools/responsive.py); same size as width:auto, and lazy loading works. */
+.pp-photos>figure>img{width:min(var(--w)*1px,100%,88vh*var(--r))}
 .pp-text{position:sticky;top:clamp(80px,9vh,110px);align-self:start;max-height:calc(100vh - 120px);overflow:auto;scrollbar-width:none;font-size:14px;line-height:1.6;color:var(--ink-2)}
 .pp-text::-webkit-scrollbar{display:none}
 .pp-text .back{display:inline-block;margin-bottom:clamp(22px,3vw,40px);color:var(--muted);text-decoration:none}

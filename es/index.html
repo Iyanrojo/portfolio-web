@@ -29,7 +29,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&amp;family=Hanken+Grotesk:wght@500;600&amp;family=Cormorant+Garamond:ital,wght@1,400;1,500&amp;display=swap" rel="stylesheet"/>
-<link href="../css/site.css?v=ba13eeb5" rel="stylesheet"/>
+<link href="../css/site.css?v=2c226ec0" rel="stylesheet"/>
 <script>(function(){try{var t=localStorage.getItem("site-theme")}catch(e){}if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t==="dark")document.documentElement.setAttribute("data-theme","dark")})();</script>
 <script src="../js/stats.js?v=f78453dc"></script>
 <script>window.ROOT='../';</script></head>
@@ -66,6 +66,7 @@
 <img alt="" id="lb-img"/>
 </div>
 <script src="../js/photos.js?v=9756fa79"></script>
+<script src="../js/photo-data.js?v=082fc87b"></script>
 <script>
 // A photo appears when its file exists; otherwise the empty mount stays.
 document.querySelectorAll('.ph img').forEach(function (img) {
@@ -92,30 +93,37 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape') clos
 (function(){
   var cur=null, timer=null, playing=true;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function list(){ return [].slice.call(document.querySelectorAll('.slide.has-img')); }
-  function show(n){ var L=list(); if(!L.length) return;
-    var i=(n+L.length)%L.length;
+  // Photos load as they are needed: the one on show and the next two.
+  var AHEAD=2, all=[], want=null;
+  function show(sl){ if(!sl) return;
+    if(!sl.classList.contains('has-img')){ want=sl; load(sl); return; }   // still loading: it is shown as soon as it arrives
+    want=null;
     document.querySelectorAll('.slide.on').forEach(function(s){s.classList.remove('on');});
-    cur=L[i]; cur.classList.add('on');
- }
-  function idx(){ return Math.max(0,list().indexOf(cur)); }
+    cur=sl; cur.classList.add('on');
+    for(var k=1;k<=AHEAD;k++) load(step(k));
+  }
+  function step(d){ var n=all.length; return n ? all[((Math.max(0,all.indexOf(want||cur))+d)%n+n)%n] : null; }
+  function load(sl){ if(!sl || sl.asked) return; sl.asked=true;
+    var img=sl.querySelector('img'), f=sl.getAttribute('data-f'), d=(window.PHOTO_DATA||{})[f];
+    function ok(){ sl.classList.add('has-img'); if(want===sl) show(sl); }
+    function fail(){ var i=all.indexOf(sl), w=want===sl; if(i<0) return; all.splice(i,1); sl.remove(); if(w){ want=null; if(all.length) show(all[i%all.length]); } }
+    img.addEventListener('load',ok); img.addEventListener('error',fail);
+    if(d){ var r=(d.r[d.r.length-2]/d.r[d.r.length-1]).toFixed(3); img.sizes='min(96vw, calc((100vh - 170px) * '+r+'))'; img.srcset=photoSet(f); }
+    img.src=(window.ROOT||'')+'photos/'+f;
+  }
   function stop(){ if(timer){clearInterval(timer);timer=null;} }
-  function start(){ stop(); if(playing && !reduce) timer=setInterval(function(){show(idx()+1);},4000); }
-  function go(d){ show(idx()+d); start(); }
+  function start(){ stop(); if(playing && !reduce) timer=setInterval(function(){ if(!want) show(step(1)); },4000); }
+  function go(d){ show(step(d)); start(); }
   // Build the slides from the photo list, in random order on every visit.
   var stage=document.querySelector('.stage');
   (window.PHOTOS||[]).filter(function(p){return !p.nohome;}).forEach(function(p){
-    var f=document.createElement('figure'); f.className='slide'; f.setAttribute('data-n',p.f.slice(0,2));
-    var img=document.createElement('img'); img.alt=(document.documentElement.lang==='es'?'Fotografía analógica de Iyán Rojo, ref. IR-':'Analogue photograph by Iyán Rojo, ref. IR-')+p.f.replace('.jpg',''); img.src=(window.ROOT||'')+'photos/'+p.f; f.appendChild(img); stage.appendChild(f);
+    var f=document.createElement('figure'); f.className='slide'; f.setAttribute('data-n',p.f.slice(0,2)); f.setAttribute('data-f',p.f);
+    var img=document.createElement('img'); img.alt=(window.photoAlt&&photoAlt(p.f))||((document.documentElement.lang==='es'?'Fotografía analógica de Iyán Rojo, ref. IR-':'Analogue photograph by Iyán Rojo, ref. IR-')+p.f.replace('.jpg','')); f.appendChild(img); stage.appendChild(f);
   });
-  var all=[].slice.call(stage.querySelectorAll('.slide'));
+  all=[].slice.call(stage.querySelectorAll('.slide'));
   for(var k=all.length-1;k>0;k--){ var r=Math.floor(Math.random()*(k+1)); var t=all[k]; all[k]=all[r]; all[r]=t; }
   all.forEach(function(sl){ sl.classList.remove('on'); stage.appendChild(sl); });
-  var slides=all;
-  slides.forEach(function(sl){ sl.classList.remove('on'); var img=sl.querySelector('img');
-    function ok(){ sl.classList.add('has-img'); if(!cur || list().indexOf(cur)<0) show(0); else show(idx()); }
-    function fail(){ sl.remove(); }
-    if(img.complete){img.naturalWidth?ok():fail();} else {img.addEventListener('load',ok);img.addEventListener('error',fail);} });
+  show(all[0]);
   document.querySelector('.nav-btn').onclick=function(){go(1);};
   var box=document.querySelector('.show');
   var x0=null; box.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});

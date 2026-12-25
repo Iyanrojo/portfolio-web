@@ -11,7 +11,7 @@ Edit the English pages, then run this script again: never edit /es/ by hand.
 import datetime, html, json, os, re, subprocess, sys
 from bs4 import BeautifulSoup
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import godard_pages
+import godard_pages, responsive
 
 D = "https://iyanrojo.com"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -57,9 +57,9 @@ SEO = {
    "Fotografía de calle en película analógica de Iyán Rojo: calles, lugares y gente, en 35 mm y medio formato, en blanco y negro y en color.",
    "photos/04.jpg"),
  "portraits.html": ("Portraits · Analogue film · Iyán Rojo",
-   "Portraits on analogue film by Iyán Rojo, in 35 mm and medium format, black-and-white and colour.",
+   "Portraits on analogue film by Iyán Rojo, photographer based in Cantabria, Spain: 35 mm and medium format, in black-and-white and in colour.",
    "Retratos · Fotografía analógica · Iyán Rojo",
-   "Retratos en película analógica de Iyán Rojo, en 35 mm y medio formato, en blanco y negro y en color.",
+   "Retratos en película analógica de Iyán Rojo, fotógrafo en Cantabria: 35 mm y medio formato, en blanco y negro y en color.",
    "photos/47.jpg"),
  "arborea.html": ("ARBÓREA · Collective photography project · Iyán Rojo",
    "ARBÓREA: a visual cartography of the singular trees of Santander, a collective photography workshop by Campo Visible in which Iyán Rojo took part.",
@@ -82,16 +82,16 @@ SEO = {
    "Producción de vídeo y campañas en Cantabria para ONG, instituciones y marcas: Nueva Vida, Birle Cup, Calidad Rural, EUROsociAL+. Mira los proyectos.",
    "photos/film-09.jpg"),
  "nueva-vida.html": ("Asociación Nueva Vida · Documentary and campaigns · Iyán Rojo",
-   "Documentary filmmaker for Asociación Nueva Vida for more than three years: the stories of the people it supports, its programmes and campaigns such as El Free Tour de la Trata.",
+   "Documentary filmmaker for Asociación Nueva Vida for over three years: people’s stories, programmes and campaigns such as El Free Tour de la Trata.",
    "Asociación Nueva Vida · Documental y campañas · Iyán Rojo",
-   "Más de tres años como realizador documental de la Asociación Nueva Vida: las historias de las personas usuarias, sus programas y campañas como El Free Tour de la Trata.",
+   "Más de tres años como realizador documental de la Asociación Nueva Vida: historias de personas, programas y campañas como El Free Tour de la Trata.",
    "photos/film-09.jpg"),
  "birle-cup.html": ("Birle Cup 2025 · Solidarity videos in Cantabria · Iyán Rojo",
    "Three solidarity films for the Birle Cup 2025 (Postureo Cántabro) for ASCASAM, ASPROAN and Apapachando. Script, direction and editing. Watch them.",
    "Birle Cup 2025 · Vídeos solidarios en Cantabria · Iyán Rojo",
    "Tres piezas solidarias para la Birle Cup 2025 (Postureo Cántabro): ASCASAM, ASPROAN y Apapachando. Guion, realización y montaje. Míralas aquí.",
    "photos/bc-card.jpg"),
- "fcce.html": ("Festival Confinado de Cinema Experimental: lockdown shorts · Iyán Rojo",
+ "fcce.html": ("Festival Confinado de Cinema Experimental, 2020 · Iyán Rojo",
    "A festival of one-minute experimental films made in the 2020 lockdown: ~300 entries, a jury with Pucho and Mauro Herce, prizes with Filmin.",
    "Festival Confinado de Cinema Experimental 2020 · Iyán Rojo",
    "Festival de cortos experimentales de un minuto hechos en el confinamiento de 2020: unos 300 cortos, jurado con Pucho y Mauro Herce, premios con Filmin.",
@@ -114,7 +114,7 @@ SEO = {
  "bienvenido-al-futuro.html": ("Bienvenido al futuro · Rural life film, Calidad Rural · Iyán Rojo",
    "Bienvenido al futuro: a short film for Calidad Rural that presents rural life like a product launch. Filmed in Cantabria. More than 300,000 organic views.",
    "Bienvenido al futuro · Vídeo para Calidad Rural · Iyán Rojo",
-   "Bienvenido al futuro: pieza para Calidad Rural que presenta la vida rural como el lanzamiento de un producto. Rodada en Cantabria. Más de 300.000 visualizaciones orgánicas.",
+   "Vídeo para Calidad Rural que presenta la vida rural como el lanzamiento de un producto. Rodado en Cantabria. Más de 300.000 visualizaciones orgánicas.",
    "photos/film-08.jpg"),
  "remesal.html": ("Remesal · Documentary on the fencer Ana Remesal · Iyán Rojo",
    "Remesal: a black-and-white documentary piece by Iyán Rojo on the fencer Ana Remesal, from the piste to the moments when she is alone. Watch it.",
@@ -127,15 +127,15 @@ SEO = {
    "Vídeo de promoción del 25 aniversario de Golf Santa Marina, con Onda Occidental, en Cantabria. Realización y montaje de Iyán Rojo. Mira el vídeo.",
    "photos/gsm-cover.jpg"),
  "eurosocial.html": ("EUROsociAL+ · Video campaigns · Iyán Rojo",
-   "Two video campaigns directed by Iyán Rojo for EUROsociAL+, the European Union programme for social cohesion in Latin America, on its cooperation with Central America.",
+   "Two video campaigns directed by Iyán Rojo for EUROsociAL+, the EU programme for social cohesion in Latin America, on cooperation with Central America.",
    "EUROsociAL+ · Campañas en vídeo · Iyán Rojo",
-   "Dos campañas en vídeo dirigidas por Iyán Rojo para EUROsociAL+, el programa de la Unión Europea para la cohesión social en América Latina, sobre su cooperación con Centroamérica.",
+   "Dos campañas en vídeo dirigidas por Iyán Rojo para EUROsociAL+, programa europeo de cohesión social en América Latina: la cooperación con Centroamérica.",
    "photos/film-03.jpg"),
  "cookies.html": ("Cookies · Iyán Rojo", "How this website uses analytics cookies.", "Cookies · Iyán Rojo", "Cómo usa esta web las cookies de análisis.", "photos/28.jpg"),
  "contact.html": ("Contact · Photographer and video production in Cantabria · Iyán Rojo",
    "Contact Iyán Rojo, photographer and filmmaker in Cantabria (Santander, Torrelavega): video production and filming, analogue photography, campaigns and prints.",
    "Contacto · Fotógrafo y producción de vídeo en Cantabria · Iyán Rojo",
-   "Contacta con Iyán Rojo, fotógrafo y realizador en Cantabria (Santander, Torrelavega): producción y grabación de vídeo, fotografía analógica, campañas y copias de autor.",
+   "Contacta con Iyán Rojo, fotógrafo y realizador en Cantabria (Santander, Torrelavega): grabación de vídeo, fotografía analógica, campañas y copias de autor.",
    "assets/portrait.jpg"),
 }
 
@@ -259,6 +259,27 @@ def project_ld(page, lang):
                           {"@type": "NGO", "name": "Apapachando", "url": "https://asociacionapapachando.es/"}],
                 "locationCreated": {"@type": "Place", "name": "Cantabria"}, "hasPart": parts}
         return [work, _crumbs(page, lang, ("Work", "work.html"), ("Encargos", "work.html"), "Birle Cup")]
+    if page == "prints.html":   # sizes, prices and links are read from js/shop.js, so they always match the shop
+        shop = open("js/shop.js", encoding="utf-8").read()
+        rows = re.findall(r'en: "([^"]+)",\s*es: "([^"]+)", dims: "([^"]+)"(?:, dims_es: "([^"]+)")?, price: ([\d.]+), link: "([^"]+)"', shop)
+        offers = [{"@type": "Offer", "name": "%s, %s" % ((s, ds or d) if es else (n, d)), "price": p, "priceCurrency": "EUR",
+                   "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": u, "seller": ME}
+                  for n, s, d, ds, p, link in rows if link]
+        item = {"@type": "Product", "@id": u + "#print", "url": u, "description": SEO[page][3 if es else 1],
+                "name": "Copia fine art firmada y numerada, edición de 15 · Iyán Rojo" if es else "Signed and numbered fine art print, edition of 15 · Iyán Rojo",
+                "image": [D + "/photos/print/%s.jpg" % n for n in ("22", "05", "16", "02", "15")],
+                "brand": {"@type": "Brand", "name": "Iyán Rojo"}, "category": "Fine art photography print",
+                "material": "Hahnemühle Photo Rag", "offers": offers}
+        crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Inicio" if es else "Home", "item": url("index.html", lang)},
+            {"@type": "ListItem", "position": 2, "name": "Fotografía" if es else "Photography", "item": url("gallery.html", lang)},
+            {"@type": "ListItem", "position": 3, "name": "Copias" if es else "Prints", "item": u}]}
+        return ([item] if offers else []) + [crumbs]
+    if page in ("gallery.html", "films.html", "work.html"):   # index pages: the list of projects, in the order of the page
+        links = [a["href"] for a in BeautifulSoup(open(page, encoding="utf-8").read(), "html.parser").select("main a[href]")]
+        links = [l for l in dict.fromkeys(links) if l in SEO and l not in ("contact.html", "prints.html", page)]
+        return [{"@type": "CollectionPage", "@id": u + "#page", "url": u, "name": SEO[page][2 if es else 0], "description": SEO[page][3 if es else 1], "inLanguage": L, "author": ME,
+                 "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": url(l, lang)} for i, l in enumerate(links)]}}]
     # Remaining project pages: the work itself plus its place in the site
     PH = (("Photography", "gallery.html"), ("Fotografía", "gallery.html")); WK = (("Work", "work.html"), ("Encargos", "work.html"))
     simple = {
@@ -354,6 +375,25 @@ def bust(s):
         return '%s?v=%s"' % (p, h)
     return re.sub(r'((?:css|js)/[\w.-]+\.(?:css|js))(?:\?v=\w+)?"', rep, s)
 
+def photo_data():
+    """js/photo-data.js: descriptions (English, Spanish) and smaller copies of the photographs that the slideshow and the shop load."""
+    names = re.findall(r'"f": "([\w-]+\.jpg)"', open("js/photos.js", encoding="utf-8").read())
+    alts = json.load(open("tools/photo_alts.json", encoding="utf-8"))
+    es_ = json.load(open("tools/alt_es.json", encoding="utf-8"))
+    for page in SEO:                                  # the rest are described on their project page
+        for i in BeautifulSoup(open(page, encoding="utf-8").read(), "html.parser").select('main img[src^="photos/"]'):
+            f, a = i["src"][7:], i.get("alt", "")
+            if f in names and f not in alts and a in es_: alts[f] = [a, es_[a]]
+    data = {f: {"alt": alts.get(f), "r": responsive.data("photos/" + f), "p": responsive.data("photos/print/" + f)} for f in names}
+    open("js/photo-data.js", "w", encoding="utf-8").write("""/* Written by tools/build_es.py: do not edit. "r": copies in photos/r/ (widths, then width and height of the original); "p": the same for photos/print/. */
+window.PHOTO_DATA=%s;
+/* srcset of a photograph; print=true for the shop version */
+window.photoSet=function(f,print){var d=PHOTO_DATA[f]; if(!d) return ''; d=print?d.p:d.r; var R=window.ROOT||'',n=f.replace('.jpg','');
+  return d.slice(0,-2).map(function(w){return R+'photos/r/'+(print?'print_':'')+n+'-'+w+'.jpg '+w+'w';}).concat(R+(print?'photos/print/':'photos/')+f+' '+d[d.length-2]+'w').join(', ');};
+window.photoAlt=function(f){var d=PHOTO_DATA[f]; return d&&d.alt?d.alt[document.documentElement.lang==='es'?1:0]:'';};
+""" % json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+    print("No description:", [f for f in names if not data[f]["alt"]])
+
 def build():
     ES = {}
     radio, eps = godard_pages.setup(SEO)   # writes the English pages of the radio section
@@ -365,9 +405,10 @@ def build():
     attr_es.update({en: es_ for en, es_ in json.load(open("tools/photo_alts.json", encoding="utf-8")).values()})
     os.makedirs("es", exist_ok=True)
     today = datetime.date.today().isoformat()
-    missing = {}
+    photo_data()
     for page in SEO:
         src = open(page, encoding="utf-8").read()
+        if page not in GODARD and page != godard_pages.INDEX: src = responsive.add_srcset(src)
         src = bust(set_head(src, page, "en"))
         open(page, "w", encoding="utf-8").write(src)
 

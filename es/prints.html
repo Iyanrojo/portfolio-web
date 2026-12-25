@@ -24,11 +24,12 @@
 <meta property="og:image" content="https://iyanrojo.com/photos/02.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index, follow, max-image-preview:large">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Product", "@id": "https://iyanrojo.com/es/prints.html#print", "url": "https://iyanrojo.com/es/prints.html", "description": "Copias fine art de las fotografías analógicas de Iyán Rojo en papel de algodón Hahnemühle: firmadas, numeradas y en edición limitada de 15 ejemplares.", "name": "Copia fine art firmada y numerada, edición de 15 · Iyán Rojo", "image": ["https://iyanrojo.com/photos/print/22.jpg", "https://iyanrojo.com/photos/print/05.jpg", "https://iyanrojo.com/photos/print/16.jpg", "https://iyanrojo.com/photos/print/02.jpg", "https://iyanrojo.com/photos/print/15.jpg"], "brand": {"@type": "Brand", "name": "Iyán Rojo"}, "category": "Fine art photography print", "material": "Hahnemühle Photo Rag", "offers": [{"@type": "Offer", "name": "Pequeña, 10 × 10 cm", "price": "25", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://iyanrojo.com/es/prints.html", "seller": {"@id": "https://iyanrojo.com/#person"}}, {"@type": "Offer", "name": "Mediana, 21 × 29,7 cm (A4)", "price": "50", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://iyanrojo.com/es/prints.html", "seller": {"@id": "https://iyanrojo.com/#person"}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://iyanrojo.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Fotografía", "item": "https://iyanrojo.com/es/gallery.html"}, {"@type": "ListItem", "position": 3, "name": "Copias", "item": "https://iyanrojo.com/es/prints.html"}]}]}</script>
 <!-- /SEO -->
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&amp;family=Hanken+Grotesk:wght@500;600&amp;family=Cormorant+Garamond:ital,wght@1,400;1,500&amp;display=swap" rel="stylesheet"/>
-<link href="../css/site.css?v=ba13eeb5" rel="stylesheet"/>
+<link href="../css/site.css?v=2c226ec0" rel="stylesheet"/>
 <script>(function(){try{var t=localStorage.getItem("site-theme")}catch(e){}if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t==="dark")document.documentElement.setAttribute("data-theme","dark")})();</script>
 <script src="../js/stats.js?v=f78453dc"></script>
 <script>window.ROOT='../';</script></head>
@@ -103,6 +104,7 @@
 <div class="wrap small"><span>© 2026 Iyán Rojo Greciet · Fotógrafo y realizador audiovisual · Cantabria</span><span class="foot-links"><a class="lang" href="../prints.html" hreflang="en" id="lang" lang="en" title="View in English"><b>ES</b> / EN</a><a class="foot-ig" href="https://www.instagram.com/iyanrojo_/" rel="noopener" target="_blank">Instagram</a></span><a href="#top" style="text-decoration:none">Volver arriba ↑</a></div>
 </footer>
 <script src="../js/photos.js?v=9756fa79"></script>
+<script src="../js/photo-data.js?v=082fc87b"></script>
 <script src="../js/shop.js?v=f4ed8d9b"></script>
 <script src="../js/share.js?v=90b21d1d"></script>
 <script>
@@ -111,11 +113,13 @@
   var only=(S.only||[]).map(String);
   var ex=(S.exclude||[]).map(String);
   var list=(window.PHOTOS||[]).filter(function(p){ var r=p.f.replace('.jpg',''); return (!only.length || only.indexOf(r)>-1) && ex.indexOf(r)<0; });
+  function altOf(p){ var a=photoAlt(p.f); return (a?a+' · ':'')+'IR-'+p.f.replace('.jpg',''); }
   var grid=document.getElementById('shop-grid');
   list.forEach(function(p){
     var b=document.createElement('button'); b.type='button'; b.className='shop-item';
     var ref='IR-'+p.f.replace('.jpg','');
-    b.innerHTML='<span class="shop-thumb"><img loading="lazy" alt="'+ref+'" src="'+R+'photos/print/'+p.f+'"></span><span class="shop-cap small">'+ref+'</span>';
+    b.innerHTML='<span class="shop-thumb"><img loading="lazy"></span><span class="shop-cap small">'+ref+'</span>';
+    var im=b.querySelector('img'), d=PHOTO_DATA[p.f].p; im.alt=altOf(p); im.width=d[d.length-2]; im.height=d[d.length-1]; im.sizes='(max-width:420px) 94vw, 280px'; im.srcset=photoSet(p.f,true); im.src=R+'photos/print/'+p.f;
     b.addEventListener('click',function(){ open(p); });
     grid.appendChild(b);
   });
@@ -162,7 +166,7 @@
   function open(p){
     cur=p; size=S.sizes[0]||null;
     var go=document.getElementById('gift-on'); if(go){ go.checked=false; document.getElementById('gift-box').hidden=true; document.getElementById('gift-msg').value=''; document.getElementById('gift-count').textContent='0/240'; }
-    img.src=R+'photos/print/'+p.f; img.alt='IR-'+p.f.replace('.jpg','');
+    img.src=R+'photos/print/'+p.f; img.alt=altOf(p);
     var sb=document.querySelector('.mock-toggle [data-side=scene]'); sb.style.display='none'; document.getElementById('scene-img').onload=function(){ sb.style.display=''; }; document.getElementById('scene-img').onerror=function(){ sb.style.display='none'; side('front'); }; sceneSrc(); document.getElementById('scene-img').alt='IR-'+p.f.replace('.jpg','')+(es?' como copia fine art en su funda':' as a fine art print in its sleeve');
     var mock=document.getElementById('mock'); mock.style.setProperty('--ar', p.w/p.h); img.onload=function(){ if(img.naturalWidth) mock.style.setProperty('--ar', img.naturalWidth/img.naturalHeight); }; side('front');
     refEl.textContent='Ref. IR-'+p.f.replace('.jpg','');
