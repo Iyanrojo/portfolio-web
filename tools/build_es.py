@@ -186,7 +186,7 @@ BUSINESS = {
 ME = {"@id": D + "/#person"}
 def _yt(vid, name, desc, date):
     return {"@type": "VideoObject", "name": name, "description": desc,
-            "thumbnailUrl": "https://i.ytimg.com/vi/%s/hqdefault.jpg" % vid, "uploadDate": date,
+            "thumbnailUrl": "https://i.ytimg.com/vi/%s/hqdefault.jpg" % vid, "uploadDate": date + "T12:00:00Z",  # Google wants time and time zone; only the day is known
             "embedUrl": "https://www.youtube.com/embed/%s" % vid, "url": "https://www.youtube.com/watch?v=%s" % vid}
 def _crumbs(page, lang, parent, parent_es, name):
     pn = parent_es if lang == "es" else parent
@@ -220,7 +220,7 @@ def project_ld(page, lang):
         parts = [_yt("cUrrxTSb4hE", vp + "Wimi", d, "2026-12-03"), _yt("uuPpSrmrOdI", vp + "Ahmed", d, "2022-03-07"),
                  _yt("t8fbjzf-xaI", vp + "Rebeca Monasterio", d, "2026-12-03"),
                  {"@type": "VideoObject", "name": vp + "Sasha Asensio", "description": d, "thumbnailUrl": D + "/photos/reg-sasha-cover.jpg",
-                  "uploadDate": "2026-12-03", "contentUrl": D + "/photos/reg-sasha.mp4"}]
+                  "uploadDate": "2026-12-03T12:00:00Z", "contentUrl": D + "/photos/reg-sasha.mp4"}]
         work = {"@type": "CreativeWork", "@id": u + "#work", "name": "Regards", "url": u, "inLanguage": L, "description": d,
                 "dateCreated": "2020", "image": D + "/photos/reg-card.jpg", "creator": ME,
                 "locationCreated": {"@type": "Place", "name": "Barcelona"}, "hasPart": parts}

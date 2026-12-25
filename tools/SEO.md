@@ -31,6 +31,8 @@ Guía de trabajo y registro. La lee la tarea semanal de los lunes antes de tocar
 - Perfiles oficiales en los datos de autor: Instagram, LinkedIn, YouTube y El Desvelo.
 - La página 404 apuntaba a Contacto como dirección principal: corregido.
 - IndexNow configurado.
+- Fechas de los vídeos con hora y zona horaria, como pedía el aviso de Search Console del 5 de diciembre.
+- Dato de Search Console (correo del 13 de diciembre): 10 clics desde Google en 28 días.
 
 ### Pendiente
 - Peso de las fotos: unas 15 pasan de 600 KB. Servir versiones por tamaño (`srcset`) sin pérdida visible.
