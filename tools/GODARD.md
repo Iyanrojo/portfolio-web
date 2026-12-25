@@ -1,12 +1,12 @@
 # «Mamá, ¿quién es Godard?», blog de cine
 
-El programa de radio es la semilla y el artículo es la obra. Cada programa en el que Iyán hable de cine da lugar a un artículo de autor, al nivel de una revista de crítica (Caimán, Cahiers du cinéma). No es un resumen del programa.
+Cada programa en el que Iyán hable de cine da lugar a un artículo de autor, al nivel de una revista de crítica (Caimán, Cahiers du cinéma). Parte de lo hablado en antena, lo cita y lo une a una investigación propia.
 
 Publicar uno: `python3 tools/godard_audio.py <número>` (transcribe), leer la transcripción completa de la sección, escribir `tools/godard/<número>.json` (copia la forma de `26.json`), dibujar la portada, `python3 tools/build_es.py`, `python3 tools/godard_cards.py <número>`, commit y push a main.
 
 ## El artículo (`body`)
 - Firma: Iyán Rojo. Voz: primera persona del singular («yo»), en español y en inglés. Nunca «Iyán…» en tercera persona ni «nosotros».
-- Extensión: entre 450 y 650 palabras en español; el largo lo pide el texto. Forma: lista de bloques `["p", inglés, español]` y `["h", inglés, español]`. Dos párrafos de entrada y después tres o cuatro apartados con titular (de 2 a 6 palabras, concreto).
+- Forma: lista de bloques `["p", inglés, español]` y `["h", inglés, español]`. Dos o tres párrafos de entrada y después tres o cuatro apartados con titular.
 - Punto de partida: lo que Iyán dijo. Sus juicios mandan (si algo le parece fallido, el artículo lo dice y lo argumenta). A partir de ahí hay libertad crítica: tesis propia, análisis formal (plano, montaje, luz, sonido, interpretación), contexto y comparaciones con otras películas.
 - Cada artículo sostiene una idea y la lleva hasta el final. Describe planos y escenas concretas. Incluye anécdotas de rodaje contrastadas. Admite reparos.
 - NUNCA inventar vivencias, viajes, recuerdos ni opiniones biográficas de Iyán: solo lo que cuente en la transcripción. Si dijo que no ha visto una película, el artículo no puede afirmar que la vio.
@@ -14,22 +14,27 @@ Publicar uno: `python3 tools/godard_audio.py <número>` (transcribe), leer la tr
 - Todo dato (nombres, títulos, años, premios, cifras, rodaje) se comprueba en la web. La transcripción automática falla con los nombres propios. Si en antena hubo un error, se da el dato correcto sin señalarlo. Si no se puede comprobar, no se pone.
 - No publicar anécdotas de terceros identificables, datos personales, política de partidos ni acusaciones a personas reales. No reproducir letras, poemas ni párrafos ajenos.
 
-## El artículo va de la película (24 de diciembre de 2026, manda sobre lo demás)
-Iyán: «Quiero que los artículos sean sobre la peli, aunque de vez en cuando se referencie la conversación. El artículo es una entidad propia». Las crónicas del programa le parecieron falsas y frías.
-- Se entra por la película: una imagen, un gesto, un plano. Nunca por el estudio, por Samira ni por cómo fue el programa. Quien no haya oído la radio debe poder leerlo entero sin que le falte nada.
-- La conversación aparece como mucho una o dos veces, en una frase, y solo si aporta una idea. Las opiniones de Iyán sí mandan: son la tesis, contada como pensamiento propio y no como cita de sí mismo.
-- Calor: escribir desde lo que la película hace sentir y por qué, con cariño por los personajes. Nada de listas de datos ni de chistes colocados.
-- POESÍA. Iyán: «Más poesía, el programa es poético». Se escribe con imágenes y con silencios: una imagen concreta de la película que abre, se transforma y vuelve al final. Frases cortas junto a otras largas, párrafos de una línea cuando haga falta aire, verbos físicos, objetos (una lata de café, una escoba, una verja). La emoción sale de la cosa mirada, nunca de adjetivos ni de palabras como «alma», «magia», «mágico» o «inolvidable».
-- La poesía no afloja los datos: las escenas descritas tienen que existir. Si no se puede confirmar un detalle, se quita. Tampoco se inventan recuerdos de Iyán.
-- El final se queda en una imagen, sin explicarla. Largo habitual: unas 500 palabras.
-- Referencias: `44.json` («La cocina»), `10.json` («Deseando amar»), `26.json` («Perfect Days»).
+## La premisa (25 de diciembre de 2026, manda sobre todo lo demás)
+Iyán: «Los textos suenan muy IA. Mantén el headline al inicio, luego haz referencia al programa: esta semana hablamos… No puede ser tan abstracto. Investiga sobre cada peli, coteja otros artículos, fusiona eso con lo hablado en el programa. Eres un articulista de Cahiers du cinéma que se inspira en lo hablado en mi programa y lo referencia». Y después: «Tiene que generar visitas para poner publicidad en el futuro».
 
-## Reescribir hasta que suene a persona
-La primera versión nunca se publica. Lo ha pedido Iyán: debe leerse como un cineasta que piensa en voz alta sobre cine. Mínimo tres pasadas, y las que hagan falta:
-1. **Oído.** Volver a la transcripción y rescatar cómo habla él: sus dudas, sus despistes, su humor, sus palabras. De ahí salen la tesis, el tono y lo que de verdad le importa de la película.
-2. **Oficio.** Mirar como quien rueda: dónde está la cámara, qué costó, qué habría pedido el productor, por qué no se corta. Una idea concreta vale más que tres adjetivos.
-3. **Tijera.** Leerlo en voz alta y quitar: frases que resumen lo ya dicho, cierres con moraleja, preguntas retóricas de adorno, series de tres, «no es X, es Y», dos puntos con revelación, aforismos al final de cada párrafo, adjetivos de contraportada, conectores de redacción escolar. Los párrafos no deben medir todos lo mismo. Caben una frase corta, una duda sin resolver y una pega a la película.
-Prueba final: si un párrafo pudiera firmarlo cualquiera, se reescribe o se borra. Mejor 550 palabras vivas que 800 correctas. No inventar vivencias para sonar humano. Tono de referencia: `44.json`.
+Sustituye a las normas anteriores de «entrar por la película» y «más poesía».
+1. **Titular** (`title`): se mantiene arriba y puede ser sugerente. Debajo, el `lead`: dos o tres frases informativas, de qué va el artículo y qué se va a encontrar el lector.
+2. **Arranque**: «Esta semana hablamos de…», con el motivo real de ese programa (una fecha, un chiste, algo que le había pasado a Iyán) y la película con su año y su director antes del tercer párrafo.
+3. **El programa va por dentro del texto**, no solo en la entrada: lo que Iyán dijo, sus anécdotas, sus bromas y las respuestas de Samira aparecen donde ayudan a hablar de la película («en antena dije…», «Samira lo resumió así»). Sus opiniones son la tesis.
+4. **Documentación**: antes de escribir, buscar al menos cuatro críticas o artículos serios (Cahiers, Caimán, Sight and Sound, El País, The Guardian, New Yorker, RogerEbert.com, entrevistas, American Cinematographer…) y datos de rodaje. Citar a dos o más críticos por su nombre o su medio, con sus palabras resumidas, y decir en qué está de acuerdo Iyán y en qué no. Buscar también a quien no le gustó. Nada de citas inventadas ni atribuciones de memoria; citas literales, muy cortas o ninguna.
+5. **Concreto, nunca abstracto**: escenas contadas de forma que las entienda quien no la ha visto (quién, dónde, qué hace la cámara, qué se oye), cifras, fechas, nombres, cómo se rodó. Un argumento explicado en un párrafo. Si una frase no se puede comprobar, ni discutir, ni imaginar, sobra.
+6. **Tres o cuatro apartados** con titulares claros; al menos dos responden a lo que la gente busca: «De qué va X», «Qué significa el final», «Cómo se rodó la escena de…», «Qué es la hora mágica», «Por qué…». El texto contesta de verdad en las dos primeras frases del apartado.
+7. **Extensión**: de 580 a 680 palabras en español. Uno o dos enlaces a otros artículos.
+8. **Final**: una recomendación, una broma o una opinión. Nada de imagen poética.
+
+Prohibido, porque suena a IA: párrafos de una línea con efecto, aforismos al cerrar párrafo, «no es X, es Y», series de tres, metáforas generales («como quien…», «un país entero cabe en…»), silencios, luces y huecos usados como símbolos, preguntas retóricas de adorno, adjetivos de contraportada, rayas largas. Tampoco inventar recuerdos, gestos o rutinas de Iyán para sonar cercano: si no está en la transcripción, no se escribe.
+No escribir en el artículo que la sección está hecha sin inteligencia artificial.
+Referencias: `6.json` («Memento»), `22.json` («Días del cielo»), `34.json` («Gaspar Noé»), `44.json` («La cocina»).
+
+## Revisar antes de publicar
+1. **Oído**: volver a la transcripción y rescatar palabras suyas (humor, dudas, despistes). 
+2. **Datos**: cada nombre, año, cifra y atribución, comprobado. Lo dudoso se quita.
+3. **Tijera**: leer en voz alta y borrar lo que podría ir en la crítica de cualquier otra película.
 
 ## Campos
 - `audio`: [inicio, fin] en segundos de la sección de Iyán. Empieza cuando Samira lo presenta y acaba en la despedida, antes de la canción. Se afina con `python3 tools/godard_audio.py <número> cut <minuto:segundo>`, una vez para cada extremo. La web reproduce solo ese tramo de la grabación de la emisora en iVoox, sin copiarla.
@@ -56,7 +61,7 @@ Pública desde el 23 de diciembre de 2026: en el menú («Radio»), en el sitema
 
 ## SEO (25 de diciembre de 2026)
 El titular visible puede ser poético; lo que lee Google, no. Cada artículo lleva en su JSON:
-- `seo_title` [en, es]: «Película, de Director: crítica | Iyán Rojo». Título con el que la gente la busca en España, hasta 66 caracteres. Si el tema es un cineasta, su nombre va primero.
+- `seo_title` [en, es]: «Película, de Director: crítica | Iyán Rojo», o con lo que más se busca de ella («Deseando amar: crítica y final explicado | Iyán Rojo») si el artículo lo responde. Título con el que la gente la busca en España, hasta 66 caracteres. Si el tema es un cineasta, su nombre va primero.
 - `seo` [en, es]: descripción de 120 a 160 caracteres sobre el ARTÍCULO (no sobre el programa): «Crítica de Película (año), de Director: ...» con dos o tres cosas concretas que estén en el texto.
 - `related` [n, n]: dos artículos afines (mismo oficio, tema o cineasta), que salen al final.
 - `films`: primero la película principal. Las que se nombran en el texto salen en la línea «Sobre...» y como tema en los datos estructurados; las demás, solo como mención.
