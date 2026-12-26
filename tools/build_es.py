@@ -44,7 +44,7 @@ SEO = {
  "dos-amigos.html": ("2 amigos · Analogue photography series · Iyán Rojo",
    "2 amigos: a medium-format film series by Iyán Rojo about Pedro and Tino ‘el Tigre’. Exhibited at the Centro Nacional de Fotografía, Torrelavega (Cantabria).",
    "2 amigos · Serie de fotografía analógica · Iyán Rojo",
-   "2 amigos: serie en película de medio formato de Iyán Rojo sobre Pedro y Tino ‘el Tigre’. Expuesta en el Centro Nacional de Fotografía de Torrelavega (Cantabria).",
+   "2 amigos: serie en película de medio formato de Iyán Rojo sobre Pedro y Tino ‘el Tigre’. Expuesta en el Centro Nacional de Fotografía, en Torrelavega.",
    "photos/2a-cover.jpg"),
  "tierra-de-nadie.html": ("Tierra de nadie · Photo-poetry book · Iyán Rojo",
    "Tierra de nadie: a photo-poetry book by Iyán Rojo inspired by Tierra de Campos, with black-and-white 6×6 medium-format film photographs.",
@@ -111,7 +111,7 @@ SEO = {
    "El Free Tour de la Trata · Campaña · Iyán Rojo",
    "El Free Tour de la Trata: campaña de sensibilización sobre la trata en Santander en forma de visita guiada. Más de 4 millones de visualizaciones.",
    "photos/film-09.jpg"),
- "bienvenido-al-futuro.html": ("Bienvenido al futuro · Rural life film, Calidad Rural · Iyán Rojo",
+ "bienvenido-al-futuro.html": ("Bienvenido al futuro · Film for Calidad Rural · Iyán Rojo",
    "Bienvenido al futuro: a short film for Calidad Rural that presents rural life like a product launch. Filmed in Cantabria. More than 300,000 organic views.",
    "Bienvenido al futuro · Vídeo para Calidad Rural · Iyán Rojo",
    "Vídeo para Calidad Rural que presenta la vida rural como el lanzamiento de un producto. Rodado en Cantabria. Más de 300.000 visualizaciones orgánicas.",
@@ -132,9 +132,9 @@ SEO = {
    "Dos campañas en vídeo dirigidas por Iyán Rojo para EUROsociAL+, programa europeo de cohesión social en América Latina: la cooperación con Centroamérica.",
    "photos/film-03.jpg"),
  "cookies.html": ("Cookies · Iyán Rojo", "How this website uses analytics cookies.", "Cookies · Iyán Rojo", "Cómo usa esta web las cookies de análisis.", "photos/28.jpg"),
- "contact.html": ("Contact · Photographer and video production in Cantabria · Iyán Rojo",
+ "contact.html": ("Contact · Photographer and filmmaker in Cantabria · Iyán Rojo",
    "Contact Iyán Rojo, photographer and filmmaker in Cantabria (Santander, Torrelavega): video production and filming, analogue photography, campaigns and prints.",
-   "Contacto · Fotógrafo y producción de vídeo en Cantabria · Iyán Rojo",
+   "Contacto · Fotógrafo y realizador en Cantabria · Iyán Rojo",
    "Contacta con Iyán Rojo, fotógrafo y realizador en Cantabria (Santander, Torrelavega): grabación de vídeo, fotografía analógica, campañas y copias de autor.",
    "assets/portrait.jpg"),
 }
@@ -142,6 +142,8 @@ SEO = {
 BUSINESS = {
  "@context": "https://schema.org",
  "@graph": [
+  {"@type": "WebSite", "@id": D + "/#website", "name": "Iyán Rojo", "alternateName": ["Iyán Rojo Greciet", "iyanrojo.com"],
+   "url": D + "/", "inLanguage": ["es", "en"], "publisher": {"@id": D + "/#person"}},
   {"@type": "Person", "@id": D + "/#person", "name": "Iyán Rojo Greciet", "alternateName": ["Iyán Rojo", "Iyan Rojo", "Iyan Rojo Greciet"],
    "url": D + "/", "image": D + "/assets/portrait.jpg",
    "jobTitle": ["Fotógrafo", "Realizador audiovisual", "Photographer", "Filmmaker"],
@@ -183,11 +185,15 @@ BUSINESS = {
 
 
 # Structured data for project pages (built per language). Only real facts; VideoObject only where the upload date is known.
-ME = {"@id": D + "/#person"}
+ME = {"@type": "Person", "@id": D + "/#person", "name": "Iyán Rojo", "url": D + "/"}   # with name: Google reads each page on its own
 def _yt(vid, name, desc, date):
     return {"@type": "VideoObject", "name": name, "description": desc,
             "thumbnailUrl": "https://i.ytimg.com/vi/%s/hqdefault.jpg" % vid, "uploadDate": date + "T12:00:00Z",  # Google wants time and time zone; only the day is known
             "embedUrl": "https://www.youtube.com/embed/%s" % vid, "url": "https://www.youtube.com/watch?v=%s" % vid}
+def _mp4(file, name, desc, date, duration, thumb):
+    """A film hosted here; date = the day it was put on the site."""
+    return {"@type": "VideoObject", "name": name, "description": desc, "thumbnailUrl": D + "/photos/" + thumb,
+            "uploadDate": date + "T12:00:00Z", "duration": duration, "contentUrl": D + "/photos/" + file}
 def _crumbs(page, lang, parent, parent_es, name):
     pn = parent_es if lang == "es" else parent
     home = "Inicio" if lang == "es" else "Home"
@@ -290,8 +296,10 @@ def project_ld(page, lang):
       "portraits.html": ("ImageGallery", "Retratos" if es else "Portraits", PH, {}),
       "tierra.html": ("Movie", "TIERRA", FILMS, {"dateCreated": "2019", "genre": "Documentary", "inLanguage": "es", "director": ME, "editor": ME,
                       "locationCreated": {"@type": "Place", "name": "Sahelices del Río"}, "sameAs": "https://www.youtube.com/watch?v=FFCa6GAHRDk"}),
-      "remesal.html": ("Movie", "Remesal", FILMS, {"genre": "Documentary", "inLanguage": "es", "about": {"@type": "Person", "name": "Ana Remesal"}}),
-      "golf-santa-marina.html": ("CreativeWork", "Golf Santa Marina", WK, {"dateCreated": "2026", "about": {"@type": "Organization", "name": "Golf Santa Marina"}}),
+      "remesal.html": ("Movie", "Remesal", FILMS, {"genre": "Documentary", "inLanguage": "es", "about": {"@type": "Person", "name": "Ana Remesal"},
+                       "video": _mp4("rem-film.mp4", "Remesal", SEO[page][3 if es else 1], "2026-12-23", "PT3M31S", "rem-cover.jpg")}),
+      "golf-santa-marina.html": ("CreativeWork", "Golf Santa Marina", WK, {"dateCreated": "2026", "about": {"@type": "Organization", "name": "Golf Santa Marina"},
+                                "video": _mp4("gsm-film-2.mp4", "Golf Santa Marina, vídeo del 25 aniversario" if es else "Golf Santa Marina, 25th anniversary film", SEO[page][3 if es else 1], "2026-12-23", "PT1M4S", "gsm-film.jpg")}),
       "bienvenido-al-futuro.html": ("CreativeWork", "Bienvenido al futuro", WK, {"dateCreated": "2026", "sourceOrganization": {"@type": "Organization", "name": "Calidad Rural"}, "sameAs": "https://www.youtube.com/watch?v=132hLmZ727E"}),
       "eurosocial.html": ("CreativeWork", "EUROsociAL+", WK, {"dateCreated": "2022", "sourceOrganization": {"@type": "Organization", "name": "EUROsociAL+"}}),
       "nueva-vida.html": ("CreativeWork", "Asociación Nueva Vida", WK, {"about": {"@type": "NGO", "name": "Asociación Nueva Vida"}}),

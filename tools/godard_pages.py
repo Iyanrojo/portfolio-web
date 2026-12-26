@@ -40,7 +40,7 @@ SHELL = """<!DOCTYPE html>
 </head>
 <body%s>
 %s
-<footer><a href="index.html">Iyán Rojo</a><a class="lang" id="lang" href="es/%s" hreflang="es" lang="es" title="Ver en español">ES / <b>EN</b></a></footer>
+<footer><a href="./">Iyán Rojo</a><a class="lang" id="lang" href="es/%s" hreflang="es" lang="es" title="Ver en español">ES / <b>EN</b></a></footer>
 <script src="js/lang.js"></script>
 <script src="js/godard.js"></script>
 </body>

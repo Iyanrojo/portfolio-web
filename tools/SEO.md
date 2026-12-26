@@ -26,6 +26,16 @@ Guía de trabajo y registro. La lee la tarea semanal de los lunes antes de tocar
 
 ## Registro (lo más reciente, arriba)
 
+### 26 de diciembre de 2026
+- Portada: el nombre de la cabecera (y del pie en Radio) enlazaba a `index.html`, una segunda dirección de la portada, desde 92 páginas; la dirección buena (`/` y `/es/`) solo recibía el enlace de idioma. Ahora todas enlazan a `./`. No volver a escribir `href="index.html"`. Puede explicar parte del aviso «Página alternativa con etiqueta canónica», sin confirmar: el correo no dice qué páginas son.
+- Golf Santa Marina: el vídeo bajaba 11,55 MB al abrir la página, también en el móvil. Copia de 1280 px (3,1 MB) hasta 860 px de ancho; en ordenador sigue el original, que se conserva.
+- Datos estructurados: nombre del sitio (`WebSite`) en portada y contacto; nombre del autor en todas las fichas (antes solo un identificador que se definía en otra página); `VideoObject` de Remesal y Golf (alojados aquí, fecha de subida a la web: 23 de diciembre).
+- Títulos más cortos en Contacto (68 y 67 → 60 y 58) y Bienvenido al futuro en inglés (65 → 57). Descripción de 2 amigos en español, por debajo de 160.
+- Auditoría en vivo: 94 páginas del sitemap con respuesta 200, sin enlaces rotos ni títulos o descripciones repetidos; privadas con `noindex`. Mismo diseño que antes en 8 páginas, dos idiomas, 390 y 1440 px.
+- Search Console: ningún correo nuevo desde el 13 de diciembre (10 clics en 28 días). Sin Chrome.
+- Buscador distinto de Google, 9 búsquedas: iyanrojo.com no salió; solo su LinkedIn, en una. En fotografía en Cantabria mandan bodas.net y trustlocal. En «La bola negra», medios grandes; JustWatch usa preguntas concretas sobre el final como apartados.
+- Propuesta de enlaces externos hecha este mes (Ayuntamiento de Santander, Campo Visible, Nueva Vida). La siguiente, a partir del 26 de enero.
+
 ### 25 de diciembre de 2026 (segunda ronda)
 - Velocidad. La portada bajaba sus 63 fotos de golpe: ahora la que se ve y las dos siguientes. Copias por tamaño en Fotografía, Films, Encargos y la tienda. En las series, la carga diferida no funcionaba porque las fotos no reservaban su hueco: corregido.
 - Peso de las fotos al abrir, medido con Playwright (390 px, pantalla 3x; la portada varía porque el orden es al azar): portada 17,85 MB → 0,5-1,3; Street Photography 8,24 → 1,64; Copias 8,61 → 2,2; Retratos 3,18 → 1,23; Calima 4,57 → 3,09. A 1440 px: Calima 4,57 → 1,48; Tierra de nadie 3,51 → 1,76; Work 1,17 → 0,33.
@@ -53,3 +63,4 @@ Guía de trabajo y registro. La lee la tarea semanal de los lunes antes de tocar
 - Ver en Search Console qué páginas están excluidas y pedir la indexación de portada, Copias, Encargos y los artículos de cine.
 - Validar el producto de Copias en la prueba de resultados enriquecidos de Google. Faltan política de devoluciones y países de envío (los tiene que dar Iyán).
 - Artículos de cine con solo dos enlaces entrantes (La cocina, La bola negra, Adrover, Memento...): los textos son firmados, proponerlo antes.
+- Tráileres de los artículos de cine: YouTube descarga unos 2,5 MB por artículo en el móvil. Se puede cargar el reproductor solo al pulsar, pero cambia un poco el aspecto: proponerlo antes.
