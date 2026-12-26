@@ -78,6 +78,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pbox .tx{margin:44px 0 0;font-size:17px;max-width:52ch}.pbox .g-form{margin:26px 0 0;max-width:460px}.pbox .g-form input{letter-spacing:.02em;text-transform:none;font-size:16px}.pbox .g-form input::placeholder{letter-spacing:.02em}
 .cjn{color:var(--soft);margin-bottom:12px}#cjs{text-transform:none;letter-spacing:.02em;font-size:15px;line-height:1.6;max-width:30em}
 .cmb{position:fixed;right:22px;bottom:20px;z-index:7;display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);background:rgba(239,232,218,.94);color:var(--ink)}
+body:not(.cmok) .ask{display:none}[data-cm]{display:none!important}.cmok [data-cm]{display:flex!important}.cmok .vt .cmv{display:grid!important;position:relative}.cmok .btn[data-cm]{display:inline-block!important}
+.cmv.has:after{content:attr(data-k);position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font:400 11px/18px 'IBM Plex Sans',Helvetica,sans-serif;text-align:center}
+#cml{display:grid;gap:14px;max-height:34vh;overflow:auto}#cml:not(:empty){padding-bottom:16px;border-bottom:1px solid var(--line)}
+.cm1 p{margin:0 0 3px;font:400 19px/1.4 'Cormorant Garamond',serif;white-space:pre-line;overflow-wrap:anywhere}.cm1 .mono{color:var(--soft);text-transform:none;letter-spacing:.01em;font-size:12px}.cm1 b{font-weight:400;color:var(--ink)}
 .cmb svg,.vt .cmv svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round}
 #gal .cmb{position:absolute}
 @media(hover:hover){.cmb:hover{border-color:var(--ink)}}
@@ -351,8 +355,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <div class="ov" id="ov-loose"><button class="x mono">Volver al mapa ✕</button><h2>Por años</h2><p class="lead mono">Todas las fotos, con lugar o sin él · las fechas son aproximadas</p><div class="loose" id="loosebody"></div></div>
 
 <div id="cms" role="dialog" aria-modal="true" aria-labelledby="cmt"><form id="cmf"><button type="button" class="cx" aria-label="Cerrar">✕</button><h3 id="cmt">Añadir un comentario</h3><div class="mono on2" id="cmo"></div>
-  <div id="cmi"><label class="mono" for="cmx">¿Qué hay que cambiar o añadir?</label><textarea id="cmx" required maxlength="2000" placeholder="Quién sale, dónde es, qué año, un error…"></textarea>
-  <label class="mono" for="cmn">Tu nombre</label><input id="cmn" type="text" required maxlength="60" autocomplete="name"><button class="btn" type="submit">Enviar a Iyán →</button></div><div class="st mono" id="cmst" role="status"></div></form></div>
+  <div id="cml"></div><div id="cmi"><label class="mono" for="cmx">¿Qué hay que cambiar o añadir?</label><textarea id="cmx" required maxlength="2000" placeholder="Quién sale, dónde es, qué año, un error…"></textarea>
+  <label class="mono" for="cmn">Tu nombre</label><input id="cmn" type="text" required maxlength="60" autocomplete="name"><button class="btn" type="submit">Dejar el comentario →</button></div><div class="st mono" id="cmst" role="status"></div></form></div>
 <script>
 const SALT='Z9glGpLUu481c/nAD2izvw==',ITER=210000,MAIL='hola@iyanrojo.com';
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -360,7 +364,7 @@ let KEY=null,D=null;const cache={};
 async function derive(pw){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
  return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(SALT),iterations:ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt'])}
 let DKEY=null;const LOCK=new Set();
-async function dec(name){const r=await fetch('a/'+name+'.bin'+(name=='d'?'?v=a88ec4a4':''));if(!r.ok)throw 0;const buf=new Uint8Array(await r.arrayBuffer());
+async function dec(name){const r=await fetch('a/'+name+'.bin'+(name=='d'?'?v=b02af8e9':''));if(!r.ok)throw 0;const buf=new Uint8Array(await r.arrayBuffer());
  return crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},LOCK.has(name)?DKEY:KEY,buf.slice(12))}
 function imgURL(name){if(!cache[name])cache[name]=dec(name).then(b=>URL.createObjectURL(new Blob([b],{type:'image/jpeg'})));return cache[name]}
 async function tryPw(pw){KEY=await derive(pw.trim().toUpperCase());D=JSON.parse(new TextDecoder().decode(await dec('d')))}
@@ -489,7 +493,7 @@ function setFull(on){vw.classList.toggle('full',on);if(!on)stopPlay();resetZoom(
 $('#big').onclick=()=>setFull(!vw.classList.contains('full'));
 $('#play').onclick=()=>{if(playT)return stopPlay();setFull(true);vw.classList.add('play');playT=setInterval(()=>{if(Z==1)mv(1)},4000)};
 addEventListener('resize',()=>{if(AL){resetZoom(false);fitImg()}});
-async function show(){const n=AL.photos[cur],p=D.photos[n];
+async function show(){const n=AL.photos[cur],p=D.photos[n];cmBadge();
  const tk=++showT,u=await imgURL(p.th),pre=new Image();pre.src=u;try{await pre.decode()}catch(_){}
  if(tk!=showT||!AL)return;
  // cross-fade: the outgoing photo stays exactly where it was while the new one comes in
@@ -604,27 +608,30 @@ function buildCaj(){const ov=$('#ov-caj'),st=$('#cjs'),inp=$('#cji');$('#cjt').t
   else if(net)st.textContent='No se ha podido abrir. Vuelve a probar.';
   else{st.innerHTML=esc(NO[bad%NO.length])+'<br>Pista: '+esc(RID.hints[Math.min(bad,RID.hints.length-1)]);bad++}}}
 /* comments: a button on every screen. They go to Iyán's sheet and inbox; if that is not reachable, to the visitor's own mail app */
-let CAN=false,CTX=null,CAP;
+let CAN=false,CTX=null,CAP,CMS=[];
+/* comments of one photo follow it into every album; the rest belong to their page */
+const cmFor=c=>CMS.filter(m=>c.n?m.f==c.n:!m.f&&m.p==c.p);
+function cmList(){const L=cmFor(CTX);$('#cml').innerHTML=L.map(m=>`<div class="cm1"><p>${esc(m.t)}</p><div class="mono"><b>${esc(m.n)}</b>${m.d?' · '+new Date(m.d).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}):''}</div></div>`).join('')}
+function cmBadge(){const b=$('.cmv');if(!b||!AL)return;const k=cmFor({n:AL.photos[cur]}).length;b.dataset.k=k||'';b.classList.toggle('has',k>0)}
 function where(){const on=q=>$(q)&&$(q).classList.contains('on'),ov=document.querySelector('.ov.on');
  if(ov)return{p:ov.querySelector('h2').textContent};
  if($('#gal').classList.contains('on')&&AL)return{p:'Álbum: '+AL.title};
  if(on('#vw')&&AL){const n=AL.photos[cur];return{p:'Foto '+String(n).padStart(3,'0')+' · '+AL.title,n}}
  const I=$('#intro');if(I&&!I.classList.contains('out'))return{p:'Biografía de Esteban'};
  return{p:'Mapa'}}
-function buildCm(){CAP=fetch(D.avisos.u+'?familia='+encodeURIComponent(D.avisos.k)).then(r=>r.json());CAP.then(r=>{CAN=!!(r.ok&&r.comentarios)}).catch(()=>{});
+function buildCm(){CAP=fetch(D.avisos.u+'?familia='+encodeURIComponent(D.avisos.k)).then(r=>r.json());CAP.then(r=>{CAN=!!(r.ok&&r.comentarios);if(CAN){CMS=r.list||[];document.body.classList.add('cmok');cmBadge()}}).catch(()=>{});
  const box=$('#cms'),f=$('#cmf'),st=$('#cmst'),B='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v10H9l-4 3v-3H3z"/></svg>Comentar';let back=null;
  ['#intro','#app','#gal','.ov'].forEach(q=>document.querySelectorAll(q).forEach(e=>{const b=document.createElement('button');b.className='cmb mono';b.dataset.cm='';b.innerHTML=B;e.appendChild(b)}));
  try{$('#cmn').value=localStorage.getItem('esteban-nombre')||''}catch(_){}
  const close=()=>{box.classList.remove('on');if(back)back.focus({preventScroll:true})};
- document.addEventListener('click',e=>{const b=e.target.closest('[data-cm]');if(!b)return;e.stopPropagation();back=b;if(typeof stopPlay=='function')stopPlay();CTX=where();$('#cmo').textContent=CTX.p;$('#cmi').hidden=false;st.textContent='';box.classList.add('on');$('#cmx').focus()},true);
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-cm]');if(!b)return;e.stopPropagation();back=b;if(typeof stopPlay=='function')stopPlay();CTX=where();$('#cmo').textContent=CTX.p;cmList();st.textContent='';box.classList.add('on');$('#cmx').focus()},true);
  $('#cms .cx').onclick=close;box.onclick=e=>{if(e.target==box&&!$('#cmx').value.trim())close()};
  ['keydown','keyup'].forEach(k=>box.addEventListener(k,e=>{e.stopPropagation();if(k=='keydown'&&e.key=='Escape')close()}));
  f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('.btn'),t=$('#cmx').value.trim(),n=$('#cmn').value.trim();if(!t||!n||b.disabled)return;
   try{localStorage.setItem('esteban-nombre',n)}catch(_){}
-  if(!CAN){location.href='mailto:hola@iyanrojo.com?subject='+encodeURIComponent('Comentario del archivo: '+CTX.p)+'&body='+encodeURIComponent(t+'\n\n'+n);st.textContent='Se abre tu correo con el comentario escrito. Solo falta que le des a enviar.';return}
   b.disabled=true;st.textContent='Enviando…';
   try{const r=await(await fetch(D.avisos.u,{method:'POST',body:JSON.stringify({k:D.avisos.k,comentario:t,nombre:n,pagina:CTX.p,foto:CTX.n||''})})).json();if(!r.ok)throw 0;
-   $('#cmx').value='';$('#cmi').hidden=true;st.textContent='Gracias, '+n+'. Le ha llegado a Iyán.';$('#cms .cx').focus()}
+   CMS.push({n,p:CTX.p,f:CTX.n||0,t,d:Date.now()});cmList();cmBadge();$('#cmx').value='';st.textContent='Gracias, '+n+'. Tu comentario ya está aquí.';$('#cml').lastElementChild.scrollIntoView({block:'nearest'});$('#cms .cx').focus()}
   catch(_){st.textContent='No se ha podido enviar. Vuelve a probar dentro de un momento.'}b.disabled=false}}
 function buildOverlays(){
  buildPend();buildCaj();
