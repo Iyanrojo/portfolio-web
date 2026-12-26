@@ -231,7 +231,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .top{flex-direction:column;gap:11px}.nav{width:100%}.nav button{flex-grow:1;white-space:nowrap}
   /* phone: just the percentage, top right; the rest opens on tap */
   .pend{left:auto;right:14px;width:auto;top:calc(1px + env(safe-area-inset-top));padding:8px 0 8px 22px;border:0;background:none;backdrop-filter:none;z-index:6}.pend .r1,.pend .pl2,.pend .pt{display:none}.pend .r2{font-size:16px}
-  .hint{right:142px}
   .cmb{right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}#cms{place-items:start center;padding:12px}#cms form{padding:20px 18px}#cms h3{font-size:29px}
   .brand{font-size:21px;line-height:1}.brand small{display:none}
   .nav{flex-wrap:nowrap;gap:5px}.nav button{padding:7px 8px;font-size:10.5px;letter-spacing:.04em}
@@ -302,6 +301,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 @media(max-width:400px){#vw .btn{padding:11px 11px;font-size:11px;letter-spacing:.04em}#vw .ppls summary{gap:7px;font-size:11px}.ppls summary .st i:nth-child(4){display:none}}
 #vw.full .side{display:none!important}
+@media(max-width:385px){.hint{bottom:calc(66px + env(safe-area-inset-bottom))!important}}
 </style>
 </head>
 <body>
