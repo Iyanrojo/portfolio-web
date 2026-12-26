@@ -364,7 +364,7 @@ let KEY=null,D=null;const cache={};
 async function derive(pw){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
  return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(SALT),iterations:ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt'])}
 let DKEY=null;const LOCK=new Set();
-async function dec(name){const r=await fetch('a/'+name+'.bin'+(name=='d'?'?v=b02af8e9':''));if(!r.ok)throw 0;const buf=new Uint8Array(await r.arrayBuffer());
+async function dec(name){const r=await fetch('a/'+name+'.bin'+(name=='d'?'?v=f5bc39c3':''));if(!r.ok)throw 0;const buf=new Uint8Array(await r.arrayBuffer());
  return crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},LOCK.has(name)?DKEY:KEY,buf.slice(12))}
 function imgURL(name){if(!cache[name])cache[name]=dec(name).then(b=>URL.createObjectURL(new Blob([b],{type:'image/jpeg'})));return cache[name]}
 async function tryPw(pw){KEY=await derive(pw.trim().toUpperCase());D=JSON.parse(new TextDecoder().decode(await dec('d')))}
@@ -619,7 +619,15 @@ function where(){const on=q=>$(q)&&$(q).classList.contains('on'),ov=document.que
  if(on('#vw')&&AL){const n=AL.photos[cur];return{p:'Foto '+String(n).padStart(3,'0')+' · '+AL.title,n}}
  const I=$('#intro');if(I&&!I.classList.contains('out'))return{p:'Biografía de Esteban'};
  return{p:'Mapa'}}
-function buildCm(){CAP=fetch(D.avisos.u+'?familia='+encodeURIComponent(D.avisos.k)).then(r=>r.json());CAP.then(r=>{CAN=!!(r.ok&&r.comentarios);if(CAN){CMS=r.list||[];document.body.classList.add('cmok');cmBadge()}}).catch(()=>{});
+/* the mailbox keeps only encrypted text; name, photo and comment are readable just inside this page */
+let CK;const b64e=u=>{let t='';for(const x of u)t+=String.fromCharCode(x);return btoa(t)};
+const box_=o=>fetch(D.buzon.u,{method:'POST',body:JSON.stringify({k:D.buzon.k,...o})}).then(r=>r.json());
+async function cmLoad(){CK=await crypto.subtle.importKey('raw',b64(D.buzon.c),'AES-GCM',false,['encrypt','decrypt']);const r=await box_({op:'list'});if(!r.ok)throw 0;const L=[];
+ for(const m of r.list){try{const b=b64(m.blob);L.push({...JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},CK,b.slice(12)))),d:m.ts})}catch(_){}}
+ CMS=L;CAN=true;document.body.classList.add('cmok');cmBadge()}
+async function cmSend(o){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},CK,new TextEncoder().encode(JSON.stringify(o)))),u=new Uint8Array(12+c.length);u.set(iv);u.set(c,12);
+ const r=await box_({op:'add',blob:b64e(u)});if(!r.ok)throw 0}
+function buildCm(){CAP=fetch(D.avisos.u+'?familia='+encodeURIComponent(D.avisos.k)).then(r=>r.json());cmLoad().catch(()=>setTimeout(()=>cmLoad().catch(()=>{}),4000));
  const box=$('#cms'),f=$('#cmf'),st=$('#cmst'),B='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v10H9l-4 3v-3H3z"/></svg>Comentar';let back=null;
  ['#intro','#app','#gal','.ov'].forEach(q=>document.querySelectorAll(q).forEach(e=>{const b=document.createElement('button');b.className='cmb mono';b.dataset.cm='';b.innerHTML=B;e.appendChild(b)}));
  try{$('#cmn').value=localStorage.getItem('esteban-nombre')||''}catch(_){}
@@ -630,7 +638,7 @@ function buildCm(){CAP=fetch(D.avisos.u+'?familia='+encodeURIComponent(D.avisos.
  f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('.btn'),t=$('#cmx').value.trim(),n=$('#cmn').value.trim();if(!t||!n||b.disabled)return;
   try{localStorage.setItem('esteban-nombre',n)}catch(_){}
   b.disabled=true;st.textContent='Enviando…';
-  try{const r=await(await fetch(D.avisos.u,{method:'POST',body:JSON.stringify({k:D.avisos.k,comentario:t,nombre:n,pagina:CTX.p,foto:CTX.n||''})})).json();if(!r.ok)throw 0;
+  try{await cmSend({n,p:CTX.p,f:CTX.n||0,t});
    CMS.push({n,p:CTX.p,f:CTX.n||0,t,d:Date.now()});cmList();cmBadge();$('#cmx').value='';st.textContent='Gracias, '+n+'. Tu comentario ya está aquí.';$('#cml').lastElementChild.scrollIntoView({block:'nearest'});$('#cms .cx').focus()}
   catch(_){st.textContent='No se ha podido enviar. Vuelve a probar dentro de un momento.'}b.disabled=false}}
 function buildOverlays(){
