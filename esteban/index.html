@@ -244,7 +244,7 @@ body:not(.cmok) .ask{display:none}[data-cm]{display:none!important}.cmok [data-c
   .top{flex-direction:column;gap:11px}.nav{width:100%}.nav button{flex-grow:1;white-space:nowrap}
   /* phone: just the percentage, top right; the rest opens on tap */
   .pend{left:auto;right:14px;width:auto;top:calc(1px + env(safe-area-inset-top));padding:8px 0 8px 22px;border:0;background:none;backdrop-filter:none;z-index:6}.pend .r1,.pend .pl2,.pend .pt{display:none}.pend .r2{font-size:16px}
-  .cmb{right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}#cms{place-items:start center;padding:12px}#cms form{padding:20px 18px}#cms h3{font-size:29px}
+  .cmb{right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}#app .back{left:14px;right:auto;top:88px;bottom:auto}#cms{place-items:start center;padding:12px}#cms form{padding:20px 18px}#cms h3{font-size:29px}
   .brand{font-size:21px;line-height:1}.brand small{display:none}
   .nav{flex-wrap:nowrap;gap:5px}.nav button{padding:7px 8px;font-size:10.5px;letter-spacing:.04em}
   .hint{left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));gap:10px 16px}.hint .hand{font-size:20px;width:100%}
@@ -337,7 +337,7 @@ body:not(.cmok) .ask{display:none}[data-cm]{display:none!important}.cmok [data-c
     <nav class="nav mono"><button id="lal">Las fotos de tía Lalín</button><button data-ov="ov-ppl">Personas</button><button data-ov="ov-loose" id="nloose">Por años</button></nav></div>
   <button class="pend mono" data-ov="ov-pend" id="pend"></button>
   <button class="back mono" id="back">← Todo el mapa</button>
-  <div class="hint"><span class="hand" id="hinttxt">Pulsa un lugar para abrir sus fotos</span><span class="leg mono"><span class="a">fotografió</span>&nbsp;&nbsp;&nbsp;<span class="b">vivió</span></span></div>
+  <div class="hint"><span class="hand" id="hinttxt">Pulsa un lugar para abrir sus fotos</span></div>
 </div>
 
 <div id="vw" role="dialog" aria-modal="true">
@@ -418,10 +418,11 @@ function tweenVB(to,ms=1100){cancelAnimationFrame(anim);const from=VB.slice(),t0
 function fit(box,padf=.35){ // box=[x0,y0,x1,y1] -> viewBox keeping screen aspect
  const sw=innerWidth,sh=innerHeight,ar=sw/sh;let w=(box[2]-box[0])*(1+padf*2),h=(box[3]-box[1])*(1+padf*2);
  w=Math.max(w,30);h=Math.max(h,30);if(w/h<ar)w=h*ar;else h=w/ar;const cx=(box[0]+box[2])/2,cy=(box[1]+box[3])/2;return [cx-w/2,cy-h/2,w,h]}
-function worldVB(){const xs=M.pins.map(p=>p.xy[0]),ys=M.pins.map(p=>p.xy[1]);return fit([Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)],innerWidth<700?.26:.32)}
-function groupVB(g){const ps=M.pins.filter(p=>GROUPS[g].ids.includes(p.id)||((g=='es'||g=='eu')&&p.v&&p.id!='santaclara'));const xs=ps.map(p=>p.xy[0]),ys=ps.map(p=>p.xy[1]);return fit([Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)],innerWidth<700?.5:.6)}
+function worldVB(){const xs=[innerWidth<700?404:452,...M.pins.map(p=>p.xy[0])],ys=M.pins.map(p=>p.xy[1]);return fit([Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)],innerWidth<700?.26:.32)}
+function groupVB(g){const ps=M.pins.filter(p=>GROUPS[g].ids.includes(p.id));const xs=ps.map(p=>p.xy[0]),ys=ps.map(p=>p.xy[1]);return fit([Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)],innerWidth<700?.5:.6)}
 function buildMap(){
- M=D.map;svg=$('#map');svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+ M=D.map;M.pins=M.pins.filter(p=>placeById(p.id));  // only places with photos
+ svg=$('#map');svg.setAttribute('preserveAspectRatio','xMidYMid meet');
  svg.innerHTML=`<path class="land" d="${M.land}"/><path class="land det" d="${M.det}"/>${INF}${TCS}<g id="pins"></g>`;
  setVB(worldVB());
  addEventListener('resize',()=>{if(level=='world')setVB(worldVB());else if(curGroup)setVB(groupVB(curGroup))});
@@ -456,8 +457,7 @@ function drawPins(){
   for(const [k,G] of Object.entries(GROUPS)){if(k=='eu')continue;const ps=M.pins.filter(p=>G.ids.includes(p.id));
    mk.push({x:ps.reduce((a,p)=>a+p.xy[0],0)/ps.length,y:ps.reduce((a,p)=>a+p.xy[1],0)/ps.length,label:G.name,count:G.ids.reduce((a,id)=>a+(placeById(id)?.photos.length||0),0),cls:'grp',act:'g:'+k})}
   const ny=M.pins.find(p=>p.id=='nuevayork');mk.push({x:ny.xy[0],y:ny.xy[1],label:'Nueva York',count:placeById('nuevayork').photos.length,cls:'',act:'p:nuevayork'});
-  const sc=M.pins.find(p=>p.id=='santaclara');mk.push({x:sc.xy[0],y:sc.xy[1],label:mob?'Santa Clara':'Santa Clara, Cuba · nació aquí',count:0,cls:'v',act:''});
- } else M.pins.forEach(p=>{const pl=placeById(p.id);mk.push({x:p.xy[0],y:p.xy[1],label:(p.v&&mob&&!pl)?'':p.name+(p.v&&!mob?' · vivió':''),count:pl?pl.photos.length:0,cls:p.v&&!pl?'v':'',act:pl?'p:'+p.id:''})});
+ } else M.pins.forEach(p=>{const pl=placeById(p.id);mk.push({x:p.xy[0],y:p.xy[1],label:p.name,count:pl?pl.photos.length:0,cls:'',act:pl?'p:'+p.id:''})});
  // screen coords + relaxation so markers never overlap
  mk.forEach(m=>{m.sx=(m.x-ox)/s;m.sy=(m.y-oy)/s;m.px=m.sx;m.py=m.sy});
  const R=mk.filter(m=>m.count),minD=mob?30:28;
