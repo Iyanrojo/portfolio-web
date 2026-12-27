@@ -202,7 +202,6 @@ body:not(.cmok) .ask{display:none}[data-cm]{display:none!important}.cmok [data-c
 @keyframes drift{from{scale:1}to{scale:1.07}}
 #home button:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(18,14,10,0) 45%,rgba(18,14,10,.72))}
 #home b{position:absolute;left:22px;right:14px;bottom:20px;font:300 clamp(34px,3.5vw,56px)/1 'Cormorant Garamond',serif;letter-spacing:-.01em;text-shadow:0 1px 18px rgba(10,7,4,.5)}
-#home small{display:block;margin-top:9px;min-height:1.3em;font:400 24px/1.1 'Caveat',cursive;letter-spacing:0;opacity:.92}
 @media(hover:hover){#home button:hover{flex-grow:1.45}}#home button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 #app.home .pend{left:auto;right:28px;top:20px;width:auto;border:0;background:none;backdrop-filter:none;padding:8px 0}#app.home .pend .r1,#app.home .pend .pl2{display:none}#app.home .pend .r2{font-size:13px}
 @media(prefers-reduced-motion:reduce){#home .pic img{animation:none}#home button{transition:none}}
@@ -262,7 +261,7 @@ body:not(.cmok) .ask{display:none}[data-cm]{display:none!important}.cmok [data-c
   .top{flex-direction:column;gap:11px}.nav{width:100%}.nav button{flex-grow:1;white-space:nowrap}
   /* phone: just the percentage, top right; the rest opens on tap */
   .pend{left:auto;right:14px;width:auto;top:calc(1px + env(safe-area-inset-top));padding:8px 0 8px 22px;border:0;background:none;backdrop-filter:none;z-index:6}.pend .r1,.pend .pl2,.pend .pt{display:none}.pend .r2{font-size:16px}
-  #home{flex-direction:column;gap:7px;padding:calc(46px + env(safe-area-inset-top)) 12px calc(66px + env(safe-area-inset-bottom))}#home b{left:16px;bottom:12px;font-size:clamp(30px,8.6vw,38px)}#home small{display:inline;margin:0 0 0 12px;font-size:21px}#app.home .pend{right:14px;top:calc(1px + env(safe-area-inset-top))}#app.home .pend .r2{font-size:16px}.nav{justify-content:flex-start}.nav #gohome{flex-grow:0;padding:8px 12px;font-size:12px}
+  #home{flex-direction:column;gap:7px;padding:calc(46px + env(safe-area-inset-top)) 12px calc(66px + env(safe-area-inset-bottom))}#home b{left:16px;bottom:12px;font-size:clamp(30px,8.6vw,38px)}#app.home .pend{right:14px;top:calc(1px + env(safe-area-inset-top))}#app.home .pend .r2{font-size:16px}.nav{justify-content:flex-start}.nav #gohome{flex-grow:0;padding:8px 12px;font-size:12px}
   .cmb{right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}#app .back{left:14px;right:auto;top:88px;bottom:auto}#cms{place-items:start center;padding:12px}#cms form{padding:20px 18px}#cms h3{font-size:29px}
   .brand{font-size:21px;line-height:1}.brand small{display:none}
   .nav{flex-wrap:nowrap;gap:5px}.nav button{padding:7px 8px;font-size:10.5px;letter-spacing:.04em}
@@ -354,7 +353,7 @@ body:not(.cmok) .ask{display:none}[data-cm]{display:none!important}.cmok [data-c
   <svg id="map" xmlns="http://www.w3.org/2000/svg"></svg>
   <div class="top"><div class="brand">Esteban Greciet<small class="mono">los lugares de sus diapositivas</small></div>
     <nav class="nav mono"><button id="gohome">← Inicio</button></nav></div>
-  <nav id="home" aria-label="Inicio"><button data-go="map"><b>El mapa<small></small></b></button><button data-ov="ov-ppl"><b>Personas<small></small></b></button><button data-ov="ov-loose"><b>Años<small></small></b></button><button data-go="new"><b>Nuevas del álbum<small></small></b></button></nav>
+  <nav id="home" aria-label="Inicio"><button data-go="map"><b>El mapa</b></button><button data-ov="ov-ppl"><b>Personas</b></button><button data-ov="ov-loose"><b>Años</b></button><button data-go="new"><b>Nuevas del álbum</b></button></nav>
   <button class="pend mono" data-ov="ov-pend" id="pend"></button>
   <button class="back mono" id="back">← Todo el mapa</button>
   <div class="hint"><span class="hand" id="hinttxt">Pulsa un lugar para abrir sus fotos</span></div>
@@ -386,7 +385,7 @@ let KEY=null,D=null;const cache={};
 async function derive(pw){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
  return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(SALT),iterations:ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt'])}
 let DKEY=null;const LOCK=new Set();
-async function dec(name){const r=await fetch('a/'+name+'.bin'+(name=='d'?'?v=6fbe22ab':''));if(!r.ok)throw 0;const buf=new Uint8Array(await r.arrayBuffer());
+async function dec(name){const r=await fetch('a/'+name+'.bin'+(name=='d'?'?v=ce3c1a83':''));if(!r.ok)throw 0;const buf=new Uint8Array(await r.arrayBuffer());
  return crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},LOCK.has(name)?DKEY:KEY,buf.slice(12))}
 function imgURL(name){if(!cache[name])cache[name]=dec(name).then(b=>URL.createObjectURL(new Blob([b],{type:'image/jpeg'})));return cache[name]}
 async function tryPw(pw){KEY=await derive(pw.trim().toUpperCase());D=JSON.parse(new TextDecoder().decode(await dec('d')))}
@@ -401,38 +400,54 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const pad=n=>String(n).padStart(3,'0');
 const $=s=>document.querySelector(s);
 let started=false;
-/* entrance player: old photos cut into layers (background, sometimes a near plane, and the people), filmed by a slow camera.
-   Each scene: [aspect, depth of the people, focus x, focus y, box of the people x0 y0 x1 y1, has a near plane] */
-(()=>{const G=[[1.519,0.849,0.435,0.659,0.318333,0.487764,0.552222,1.0,1],[1.5241,0.946,0.339,0.661,0.27944,0.49111,0.39833,1.0,0],[1.5267,0.477,0.65,0.695,0.61056,0.6056,0.695,0.92282,0],[1.626,0.796,0.2,0.66,0.0,0.49051,0.29722,1.0,0],[1.5332,0.917,0.6,0.714,0.57833,0.57155,0.73722,1.0,0],[1.6057,0.576,0.253,0.642,0.13111,0.46298,0.375,1.0,0],[1.5901,0.724,0.63,0.608,0.55389,0.41254,0.70556,1.0,0],[1.6071,0.94,0.459,0.678,0.38333,0.51696,0.535,1.0,0],[1.0193,0.589,0.48,0.661,0.395,0.51246,0.57333,0.9581,0],[1.6484,0.499,0.52,0.573,0.36833,0.44505,0.78333,0.82875,0]],g=$('#pgal'),gate=$('#gate'),SHOW=5000,FADE=1100;
- const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=t=>new Promise(r=>setTimeout(r,t)),nn=i=>'e3/'+String(i+1).padStart(2,'0');
+/* entrance player: old photos cut into layers and filmed by a slow camera. From back to front: background with its relief, dust / snow / leaves,
+   the people's shadow, the people, and in front a branch or some reeds (cut from other photos of the archive) with more dust.
+   Each scene: [aspect, depth of the people, focus x, focus y, box of the people x0 y0 x1 y1, front object, particles 0 dust 1 snow 2 leaves, b/w, light] */
+(()=>{const G=[[1.519,0.85,0.436,0.72,0.32,0.4903,0.55278,1.0,["c1","b","r",0.62,0,1.5],0,0,-1],[1.5241,0.946,0.341,0.672,0.27944,0.48603,0.40333,1.0,["r2","t","r",0.62,0,1.45],2,0,1],[1.5267,0.495,0.652,0.72,0.60833,0.60475,0.695,0.92282,0,0,0,1],[1.626,0.792,0.149,0.72,0.0,0.48419,0.29722,1.0,0,0,0,-1],[1.5332,0.918,0.658,0.72,0.57833,0.56814,0.73778,1.0,["r1","t","l",0.72,0,1.5],0,0,1],[1.6057,0.579,0.254,0.718,0.13222,0.4612,0.37611,1.0,["r2","t","r",0.66,0,1.5],0,0,-1],[1.5901,0.729,0.629,0.615,0.55278,0.40989,0.70556,1.0,["r1","t","l",0.7,0,1.5],2,1,1],[1.6071,0.94,0.46,0.719,0.38333,0.5125,0.53667,1.0,0,2,1,-1],[1.0193,0.587,0.484,0.694,0.39444,0.51019,0.57389,0.95866,0,1,1,1],[1.6484,0.497,0.564,0.65,0.36889,0.43864,0.75833,0.82875,["c1","b","l",0.6,1,1.4],0,1,1]],g=$('#pgal'),gate=$('#gate'),SHOW=5000,FADE=1100;
+ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,wait=t=>new Promise(r=>setTimeout(r,t)),nn=i=>'e4/'+String(i+1).padStart(2,'0');
  const Q=G.map((_,i)=>i);for(let i=Q.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[Q[i],Q[j]]=[Q[j],Q[i]]}
  try{if(+localStorage.getItem('eg3')==Q[0]+1)Q.push(Q.shift());localStorage.setItem('eg3',Q[0]+1)}catch(_){}
  const img=u=>new Promise((ok,no)=>{const m=new Image();m.alt='';m.onload=()=>(m.decode?m.decode().catch(()=>{}):Promise.resolve()).then(()=>ok(m));m.onerror=no;m.src=u});
- const VS=`attribute vec2 q;uniform sampler2D dep;uniform vec4 box;uniform vec3 cam;uniform vec2 foc,win,off;uniform float S,K,ch,ov;varying vec2 uv;
-void main(){vec2 a=ov>0.?q*(1.+2.*ov)-ov:q;uv=a;vec2 p=mix(box.xy,box.zw,a);vec4 e=texture2DLod(dep,clamp(p,0.,1.),0.);float k=K>=0.?K:(ch<.5?e.r:e.g);
+ const VS=`attribute vec2 q;uniform sampler2D dep;uniform vec4 box;uniform vec3 cam;uniform vec2 foc,win,off;uniform float S,K,ov;varying vec2 uv;
+void main(){vec2 a=ov>0.?q*(1.+2.*ov)-ov:q;uv=a;vec2 p=mix(box.xy,box.zw,a);vec4 e=texture2DLod(dep,clamp(p,0.,1.),0.);float k=K>=0.?K:e.r;
  vec2 v=(foc+(p-foc)*(S+cam.z*k)+cam.xy*(k-.4)-off)/win;gl_Position=vec4(v.x*2.-1.,1.-v.y*2.,0.,1.);}`,
- FS=`precision mediump float;varying vec2 uv;uniform sampler2D tex;void main(){vec4 t=texture2D(tex,clamp(uv,0.002,.998));gl_FragColor=vec4(t.rgb*t.a,t.a);}`;
+ FS=`precision mediump float;varying vec2 uv;uniform sampler2D tex;uniform float op,gr;void main(){vec4 t=texture2D(tex,clamp(uv,0.002,.998));t.a*=op;vec3 c=mix(t.rgb,vec3(dot(t.rgb,vec3(.3,.59,.11))),gr);gl_FragColor=vec4(c*t.a,t.a);}`,
+  // floating bits: q = random numbers of each one; kr = farthest and nearest depth of this group
+  VP=`attribute vec4 q;uniform vec3 cam;uniform vec2 foc,win,off,kr;uniform vec4 face;uniform float S,t,kind,hpx;varying vec4 sd;varying float kk,fa;
+void main(){sd=q;float k=mix(kr.x,kr.y,q.z);kk=k;vec2 vel=kind<.5?vec2(.006,-.007):kind<1.5?vec2(.012,.055):vec2(.02,.045);float f=.6+k*.9;
+ vec2 w=fract(q.xy+vel*t*f+vec2(sin(t*(.3+q.w)+q.w*40.)*.012,0.))*1.3-.15;vec2 p=off+win*w;vec2 v=(foc+(p-foc)*(S+cam.z*k)+cam.xy*(k-.4)-off)/win;gl_Position=vec4(v.x*2.-1.,1.-v.y*2.,0.,1.);
+ fa=1.;if(k>1.){vec2 g=(p-face.xy)/face.zw;fa=smoothstep(1.,1.5,length(g));} // what floats in front never crosses a face
+ float b=kind<.5?.0045:kind<1.5?.0105:.017;gl_PointSize=hpx*b*(.6+q.w*.8)*(.45+k*k*1.5);}`,
+  FP=`precision mediump float;varying vec4 sd;varying float kk,fa;uniform float tf,kf,gr;void main(){vec2 p=gl_PointCoord*2.-1.;float a;vec3 c;float soft=clamp(abs(kk-.8)*1.1,.15,1.);
+ if(kf>1.5){float g=sd.w*6.3+tf*(.5+sd.x);p=mat2(cos(g),-sin(g),sin(g),cos(g))*p;p.y/=.25+.75*abs(cos(tf*(.7+sd.y)+sd.x*9.));float e=abs(p.y)-.42*(1.-p.x*p.x);a=(1.-smoothstep(-.12,.02+.3*soft,e))*step(abs(p.x),1.)*.85;c=mix(vec3(.72,.42,.12),vec3(.86,.66,.25),sd.x)*(.7+.3*sd.y);c*=1.-.14*(1.-smoothstep(0.,.1,abs(p.y)));if(gr>.5)c=vec3(dot(c,vec3(.3,.59,.11))*.75);}
+ else{a=1.-smoothstep(1.-soft,1.,length(p));if(kf>.5){c=vec3(.97);a*=mix(1.,.6,smoothstep(.7,1.6,kk));}else{c=gr>.5?vec3(1.):vec3(1.,.93,.78);a*=.42*(.55+.45*sin(tf*(.6+sd.x)+sd.y*20.));}}
+
+ a*=fa;gl_FragColor=vec4(c*a,a);}`;
  let look=[0,0],to=[0,0];gate.addEventListener('pointermove',e=>{to=[-(e.clientX/innerWidth-.5)*.03,-(e.clientY/innerHeight-.5)*.014]});
  function Screen(){const c=document.createElement('canvas'),gl=c.getContext('webgl',{alpha:false,antialias:true});if(!gl||!gl.getParameter(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS))return null;
-  const sh=(t,x)=>{const o=gl.createShader(t);gl.shaderSource(o,x);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o},P=gl.createProgram();
-  gl.attachShader(P,sh(gl.VERTEX_SHADER,VS));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS));gl.bindAttribLocation(P,0,'q');gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))throw gl.getProgramInfoLog(P);gl.useProgram(P);
-  const u={};for(const n of ['dep','tex','box','cam','foc','win','off','S','K','ch','ov'])u[n]=gl.getUniformLocation(P,n);
+  const sh=(t,x)=>{const o=gl.createShader(t);gl.shaderSource(o,x);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o},prog=(a,b,L)=>{const P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,a));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,b));gl.bindAttribLocation(P,0,'q');gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))throw gl.getProgramInfoLog(P);const u={P};for(const n of L)u[n]=gl.getUniformLocation(P,n);return u},
+   u=prog(VS,FS,['dep','tex','box','cam','foc','win','off','S','K','ov','op','gr']),up=prog(VP,FP,['cam','foc','win','off','kr','face','S','t','tf','kind','kf','hpx','gr']);gl.useProgram(u.P);
   const X=140,Y=92,v=[],ix=[];for(let y=0;y<=Y;y++)for(let x=0;x<=X;x++)v.push(x/X,y/Y);for(let y=0;y<Y;y++)for(let x=0;x<X;x++){const a=y*(X+1)+x,b=a+X+1;ix.push(a,b,a+1,a+1,b,b+1)}
-  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  const VB=gl.createBuffer(),PB=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,PB);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(560).map(Math.random),gl.STATIC_DRAW);gl.bindBuffer(gl.ARRAY_BUFFER,VB);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);
   gl.uniform1i(u.tex,0);gl.uniform1i(u.dep,1);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);
-  const mk=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const [a,b] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,b);return t},T=[mk(),mk(),mk(),mk()];
-  let sc=null,t0=0,dir=1;
-  return{c,set(i,m){sc=G[i];dir=i%2?-1:1;m.forEach((im,k)=>{if(!im)return;gl.activeTexture(k==3?gl.TEXTURE1:gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,T[k]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im)});t0=0},
+  const mk=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const [a,b] of [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,a,b);return t},T=[mk(),mk(),mk(),mk(),mk()];
+  let sc=null,t0=0,dir=1,fgr=1;
+  return{c,set(i,m){sc=G[i];dir=i%2?-1:1;m.forEach((im,k)=>{if(!im)return;if(k==4)fgr=im.width/im.height;gl.activeTexture(k==3?gl.TEXTURE1:gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,T[k]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im)});t0=0},
    play(){t0=performance.now()},pose(x){t0=performance.now()-x*(SHOW+FADE)},
-   draw(now){if(!sc)return;const [ar,k,fx,fy,a,b,d,e,near]=sc,r=Math.min(2,devicePixelRatio||1),w=Math.round(innerWidth*r),h=Math.round(gate.clientHeight*r);if(c.width!=w||c.height!=h){c.width=w;c.height=h}
+   draw(now){if(!sc)return;const [ar,k,fx,fy,a,b,d,e,ob,kind,gr,li]=sc,r=Math.min(2,devicePixelRatio||1),w=Math.round(innerWidth*r),h=Math.round(gate.clientHeight*r);if(c.width!=w||c.height!=h){c.width=w;c.height=h}
     gl.viewport(0,0,w,h);const A=w/h,win=A>ar?[1,ar/A]:[A/ar,1],off=[Math.max(0,Math.min(1-win[0],fx-win[0]*.5)),(1-win[1])*.62];
-    const n=t0?Math.min(1,(now-t0)/(SHOW+FADE*2)):0,gain=Math.min(1.75,.95/(k+.12))*(win[0]<.6?.8:1),z=(sc==G[1]||i2(sc)%3==1?1-n:n)*.17*gain,x=(n-.5)*.052*dir*gain*(win[0]<.6?.6:1);
-    gl.uniform3f(u.cam,x+look[0]*gain*win[0],look[1]*gain,z);gl.uniform2f(u.foc,fx,fy);gl.uniform2f(u.win,win[0],win[1]);gl.uniform2f(u.off,off[0],off[1]);gl.uniform1f(u.S,1.03);
-    const lay=(q,bx,K,ch,ov)=>{gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,T[q]);gl.uniform4f(u.box,...bx);gl.uniform1f(u.K,K);gl.uniform1f(u.ch,ch);gl.uniform1f(u.ov,ov);gl.drawElements(gl.TRIANGLES,ix.length,gl.UNSIGNED_SHORT,0)};
-    gl.clearColor(.1,.09,.08,1);gl.clear(gl.COLOR_BUFFER_BIT);lay(0,[0,0,1,1],-1,0,.07);if(near)lay(1,[0,0,1,1],-1,1,.0);lay(2,[a,b,d,e],k,0,0)},
+    const n=t0?Math.min(1,(now-t0)/(SHOW+FADE*2)):0,gain=Math.min(1.75,.95/(k+.12))*(win[0]<.6?.8:1),z=(sc==G[1]||i2(sc)%3==1?1-n:n)*.2*gain,x=(n-.5)*.074*dir*gain*(win[0]<.6?.6:1);
+    const cam=[x+look[0]*gain*win[0],look[1]*gain,z],tm=now/1000%900,use=q=>{gl.useProgram(q.P);gl.uniform3f(q.cam,...cam);gl.uniform2f(q.foc,fx,fy);gl.uniform2f(q.win,win[0],win[1]);gl.uniform2f(q.off,off[0],off[1]);gl.uniform1f(q.S,1.03)};
+    const lay=(q,bx,K,ov,op,g)=>{gl.bindTexture(gl.TEXTURE_2D,T[q]);gl.uniform4f(u.box,...bx);gl.uniform1f(u.K,K);gl.uniform1f(u.ov,ov);gl.uniform1f(u.op,op);gl.uniform1f(u.gr,g);gl.drawElements(gl.TRIANGLES,ix.length,gl.UNSIGNED_SHORT,0)};
+    const flat=()=>{use(u);gl.bindBuffer(gl.ARRAY_BUFFER,VB);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0)},bits=(from,cnt,k0,k1)=>{use(up);gl.bindBuffer(gl.ARRAY_BUFFER,PB);gl.vertexAttribPointer(0,4,gl.FLOAT,false,0,0);gl.uniform2f(up.kr,k0,k1);gl.uniform4f(up.face,(a+d)/2,b+Math.min(hd*.3,.13),wd*.62,Math.max(.12,Math.min(hd*.36,.2)));for(const [n,v] of [['t',tm],['tf',tm],['kind',kind],['kf',kind],['hpx',h],['gr',gr]])gl.uniform1f(up[n],v);gl.drawArrays(gl.POINTS,from,cnt)};
+    const N=[[60,16],[118,22],[15,4]][kind],wd=d-a,hd=e-b,sx=li*.012*gain-cam[0]*.25,sy=.008,ks=k*.62;
+    gl.activeTexture(gl.TEXTURE0);gl.clearColor(.1,.09,.08,1);gl.clear(gl.COLOR_BUFFER_BIT);flat();lay(0,[0,0,1,1],-1,.07,1,0);bits(0,N[0],k*.15,k*.92);flat();
+    lay(1,[a-wd*.14+sx,b-hd*.14+sy,d+wd*.14+sx,e+hd*.14+sy],ks,0,.5,0);lay(2,[a,b,d,e],k,0,1,0);
+    if(ob){const sw=Math.min(1.25,ob[3]*(A<1?1.75:1)),w_=win[0]*sw,h_=w_*ar/fgr,X0=off[0]+win[0]*(ob[2]=='l'?-.12:1.12-sw)+Math.sin(tm*.5)*.003,Y0=ob[1]=='t'?off[1]-h_*.02:off[1]+win[1]-h_*.72;lay(4,ob[4]?[X0+w_,Y0,X0,Y0+h_]:[X0,Y0,X0+w_,Y0+h_],ob[5],0,.94,gr)}
+    bits(N[0],N[1],1.05,1.7)},
    end(){const x=gl.getExtension('WEBGL_lose_context');x&&x.loseContext()}}}
- const i2=sc=>G.indexOf(sc),files=i=>Promise.all([img(nn(i)+'b.webp'),G[i][8]?img(nn(i)+'f.webp'):null,img(nn(i)+'p.webp'),img(nn(i)+'d.png')]);
+ const i2=sc=>G.indexOf(sc),files=i=>Promise.all([img(nn(i)+'b.webp'),img(nn(i)+'s.png'),img(nn(i)+'p.webp'),img(nn(i)+'d.png'),G[i][8]?img('e4/'+G[i][8][0]+'.webp'):null]);
  let live=[];
  async function film(){const A=Screen(),B=A&&Screen();if(!A||!B)throw 0;live=[A,B];self.film3=live;let cur=null,next=files(Q[0]);
   (function tick(n){if(started&&!gate.isConnected){A.end();B.end();return}for(const i of [0,1])look[i]+=(to[i]-look[i])*.06;if(!document.hidden)for(const s of live)if(s.c.isConnected)s.draw(n);requestAnimationFrame(tick)})(performance.now());
@@ -632,22 +647,21 @@ function openGrid(al,ov){if(ov)$(ov).classList.remove('on');openAlbum({...al,gri
 function buildHome(){const app=$('#app'),go=h=>{app.classList.toggle('home',h);if(h&&level!='world')goWorld()};
  $('#gohome').onclick=()=>go(true);$('[data-go=map]').onclick=()=>go(false);
  $('[data-go=new]').onclick=()=>openGrid({title:'Nuevas del álbum',sub:D.nuevas.sub,photos:D.nuevas.photos});
- // each heading carries photos; people change at random, one face after another
- const [bM,bP,bA,bN]=[...document.querySelectorAll('#home button')],rnd=L=>L[Math.random()*L.length|0],awake=()=>atHome()&&!document.hidden&&!AL&&!document.querySelector('.ov.on');
+ // each heading carries one photo, chosen at random on every visit; no names or places here
+ const [bM,bP,bA,bN]=[...document.querySelectorAll('#home button')],rnd=L=>L[Math.random()*L.length|0];
  // frame photo n inside its panel; with a face box [x,y,w,h] in %, frame around it, never beyond what the scan holds
- async function put(b,n,box,label,close){const p=D.photos[n],u=await imgURL(p.big),m=new Image();m.alt='';m.src=u;await m.decode();const W=b.clientWidth*(innerWidth>860?1.45:1),H=b.clientHeight,vw=b.clientWidth;
+ async function put(b,n,box,close){const p=D.photos[n],u=await imgURL(p.big),m=new Image();m.alt='';m.src=u;await m.decode();const W=b.clientWidth*(innerWidth>860?1.45:1),H=b.clientHeight,vw=b.clientWidth;
   let k=Math.max(W/p.w,H/p.h),fx=p.w/2,fy=p.h*.42;if(box){fx=(box[0]+box[2]/2)/100*p.w;fy=(box[1]+box[3]/2)/100*p.h;if(close)k=Math.max(k,Math.min(1.25,Math.min(vw*.36/(box[2]/100*p.w),H*.5/(box[3]/100*p.h))))}
   const w=p.w*k,h=p.h*k,x=Math.min(0,Math.max(W-w,vw/2-fx*k)),y=Math.min(0,Math.max(H-h,H*(innerWidth>860?.4:.46)-fy*k)),d=document.createElement('div');d.className='pic';m.style.cssText=`width:${w}px;height:${h}px;left:${x}px;top:${y}px`;
-  d.append(m);b.prepend(d);const old=[...b.querySelectorAll('.pic')].filter(q=>q!=d);b.append(d);d.getBoundingClientRect();d.classList.add('on');b.querySelector('small').textContent=label||'';setTimeout(()=>old.forEach(q=>q.remove()),950)}
+  d.append(m);b.prepend(d);const old=[...b.querySelectorAll('.pic')].filter(q=>q!=d);b.append(d);d.getBoundingClientRect();d.classList.add('on');setTimeout(()=>old.forEach(q=>q.remove()),950)}
  const big=n=>{const t=D.photos[n].tags.slice().sort((a,c)=>c[3]-a[3])[0];return t?t.slice(1,5):null};
  // photos that fill a panel well: somebody in them, or the same orientation as the panel
  const fit_=L=>{const tall=innerWidth>860,c=L.filter(n=>{const p=D.photos[n];return p.tags.length||(tall?p.h>p.w:p.w>p.h*1.2)&&p.folder!='Carrete 4'});return rnd(c.length?c:L)};
  const F=[];D.people.filter(p=>!p.locked&&p.name).forEach(p=>{const c=p.photos.filter(n=>D.photos[n]).map(n=>[n,D.photos[n].tags.find(t=>t[0]==p.id)]).filter(([n,t])=>t&&t[3]/100*D.photos[n].w>105);if(c.length)F.push([p,c])});
- let lp=null;const face=async()=>{let f;do f=rnd(F);while(f==lp&&F.length>1);lp=f;const [n,t]=rnd(f[1]);await put(bP,n,t.slice(1,5),f[0].name,true)};
- let yi=Math.random()*D.decades.length|0;const year=async()=>{const Y=D.decades.filter(d=>/\d/.test(d.name)),d=Y[yi++%Y.length],n=fit_(d.photos);await put(bA,n,big(n),d.name.replace('Años ','los '))};
- const place=async()=>{const p=rnd(D.places),n=fit_(p.photos);await put(bM,n,big(n),p.name)},fresh_=async()=>{const n=fit_(D.nuevas.photos.filter(n=>D.photos[n].tags.length));await put(bN,n,big(n),D.nuevas.sub.replace('subidas el ','').replace(/ de (...).*/,innerWidth>860?'$&':' $1.'))};
- const loop=async(f,ms,d)=>{await new Promise(r=>setTimeout(r,d));for(;;){if(awake())try{await f()}catch(_){}await new Promise(r=>setTimeout(r,ms))}};
- loop(place,9000,0);loop(face,2000,60);loop(year,4500,120);loop(fresh_,7000,180)}
+ const face=async()=>{const f=rnd(F);const [n,t]=rnd(f[1]);await put(bP,n,t.slice(1,5),true)};
+ const year=async()=>{const Y=D.decades.filter(d=>/\d/.test(d.name)),d=rnd(Y),n=fit_(d.photos);await put(bA,n,big(n))};
+ const place=async()=>{const p=rnd(D.places),n=fit_(p.photos);await put(bM,n,big(n))},fresh_=async()=>{const n=fit_(D.nuevas.photos.filter(n=>D.photos[n].tags.length));await put(bN,n,big(n))};
+ for(const f of [place,face,year,fresh_])f().catch(()=>{})}
 
 /* ---------- overlays ---------- */
 /* how much of the archive is up, and the sign-up for the "new photos" email */
