@@ -21,8 +21,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .serif{font-family:'Cormorant Garamond',Georgia,serif}
 
 /* ---------- landing ---------- */
+#pgal{position:absolute;inset:0;overflow:hidden}
+#pgal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 2.2s ease}
+#pgal img.on{opacity:1}
+#gate:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.6s;background:linear-gradient(rgba(18,14,10,.6),rgba(18,14,10,.52) 38%,rgba(18,14,10,.1) 66%,rgba(18,14,10,.16))}
+#gate.lit:before{opacity:1}
+body #gate{place-items:start center}#gate .g-in{position:relative;z-index:2;max-width:820px;margin-top:clamp(8px,6.5vh,70px)}#gate .g-in h1{margin:16px 0 6px}#gate .g-form{margin-top:clamp(18px,3.6vh,36px)}
+#gate.lit .g-in,#gate.lit .g-in .k,#gate.lit .g-in .hand,#gate.lit .g-form input{color:#fbf6ea;text-shadow:0 1px 14px rgba(10,7,4,.55);transition:color 1.2s}
+#gate.lit .g-form{border-color:#fbf6ea}#gate.lit .g-form input::placeholder{color:rgba(251,246,234,.94)}#gate.lit .g-msg{color:#ffd9cd;text-shadow:0 1px 8px rgba(10,7,4,.8)}
 #gate{position:fixed;inset:0;z-index:60;background:var(--paper);display:grid;place-items:center;transition:opacity 1s}
-#gate.out{opacity:0;pointer-events:none}
+#gate.out{transform:translateY(102%);transition:transform 1.25s cubic-bezier(.7,0,.25,1);pointer-events:none;box-shadow:0 -18px 40px rgba(30,20,10,.35)}
+@media(prefers-reduced-motion:reduce){#gate.out{transform:none;opacity:0;transition:opacity .4s}}
 .g-in{text-align:center;padding:24px;max-width:560px;animation:up 1.4s ease both}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .g-in .k{color:var(--soft)}
@@ -310,6 +319,7 @@ body:not(.cmok) .ask{display:none}[data-cm]{display:none!important}.cmok [data-c
 </head>
 <body>
 <div id="gate">
+  <div id="pgal" aria-hidden="true"></div>
   <div class="g-in">
     <div class="mono k">Archivo familiar · diapositivas</div>
     <h1>Esteban Greciet</h1>
@@ -321,14 +331,6 @@ body:not(.cmok) .ask{display:none}[data-cm]{display:none!important}.cmok [data-c
     <div class="g-msg mono" id="gm"></div>
   </div>
 </div>
-<section id="intro">
-  <div class="in-wrap">
-    <div class="in-ph"><div class="pf"><div class="ph" id="inph" style="aspect-ratio:3/2"><img alt="Esteban Greciet"></div><svg class="pl" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="-4" y1="4" x2="104" y2="3.4" vector-effect="non-scaling-stroke"/><line x1="96" y1="-4" x2="96.6" y2="104" vector-effect="non-scaling-stroke"/><line x1="104" y1="96" x2="-3" y2="96.6" vector-effect="non-scaling-stroke"/><line x1="4" y1="104" x2="3.4" y2="-4" vector-effect="non-scaling-stroke"/></svg></div>
-      <p class="hand in-cap">Esteban en Santiago de Chile · nº 148</p></div>
-    <div class="in-txt"><div class="mono k">I. El abuelo</div><h2>Esteban Greciet</h2><div id="inbio"></div>
-      <button class="btn" id="openbox">Abrir la caja →</button></div>
-  </div>
-</section>
 <div id="app">
   <svg id="map" xmlns="http://www.w3.org/2000/svg"></svg>
   <div class="top"><div class="brand">Esteban Greciet<small class="mono">los lugares de sus diapositivas</small></div>
@@ -369,7 +371,7 @@ async function dec(name){const r=await fetch('a/'+name+'.bin'+(name=='d'?'?v=88c
 function imgURL(name){if(!cache[name])cache[name]=dec(name).then(b=>URL.createObjectURL(new Blob([b],{type:'image/jpeg'})));return cache[name]}
 async function tryPw(pw){KEY=await derive(pw.trim().toUpperCase());D=JSON.parse(new TextDecoder().decode(await dec('d')))}
 const gf=document.getElementById('gf'),gm=document.getElementById('gm');
-gf.onsubmit=async e=>{e.preventDefault();const pw=document.getElementById('pw').value;if(!pw)return;gm.textContent='abriendo la caja…';
+gf.onsubmit=async e=>{e.preventDefault();const pw=document.getElementById('pw').value;if(!pw)return;gm.textContent='abriendo el cajón…';
  try{await tryPw(pw);try{localStorage.setItem('eg',pw)}catch(_){};start()}catch(_){gm.textContent='No es esa contraseña';gf.classList.remove('shake');void gf.offsetWidth;gf.classList.add('shake')}};
 (async()=>{let s=null;try{s=localStorage.getItem('eg')}catch(_){};if(s){try{await tryPw(s);document.getElementById('pw').value='•••••••';}catch(_){KEY=null;D=null}}})();
 // with a remembered key the landing still shows; the button opens straight away
@@ -378,11 +380,19 @@ gf.addEventListener('submit',e=>{if(D){e.stopImmediatePropagation();e.preventDef
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pad=n=>String(n).padStart(3,'0');
 const $=s=>document.querySelector(s);
+/* entrance gallery: a shuffled set of photos cross-fading behind the password; it starts with a different one on each visit.
+   [file, horizontal focus] keeps the subject in view on tall phone screens */
 let started=false;
-function start(){if(started)return;started=true;$('#gate').classList.add('out');setTimeout(()=>$('#gate').remove(),1200);
- const ip=D.photos[148];$('#inph').style.aspectRatio=ip.w+'/'+ip.h;imgURL(ip.big).then(u=>{const im=$('#inph img');im.src=u;im.onload=()=>im.classList.add('on')});
- $('#inbio').innerHTML=D.bio.map(t=>`<p>${esc(t)}</p>`).join('');$('#intro').classList.add('on');buildCm();
- $('#openbox').onclick=()=>{$('#intro').classList.add('out');setTimeout(()=>$('#intro').remove(),1100);$('#app').classList.add('on');buildMap();buildOverlays()}}
+(()=>{const G=[[1,14],[2,55],[3,40],[4,30],[5,33],[6,66],[7,55],[8,45],[9,72],[10,50],[11,64],[12,50],[13,30],[14,66],[15,22],[16,45],[17,45],[18,60]],g=$('#pgal'),gate=$('#gate');
+ for(let i=G.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[G[i],G[j]]=[G[j],G[i]]}
+ try{if(+localStorage.getItem('eg1')==G[0][0])G.push(G.shift());localStorage.setItem('eg1',G[0][0])}catch(_){}
+ const load=([f,x])=>new Promise((ok,no)=>{const m=new Image();m.alt='';m.style.objectPosition=x+'% 50%';m.onload=()=>(m.decode?m.decode():Promise.resolve()).then(()=>ok(m),()=>ok(m));m.onerror=no;m.src='p/'+String(f).padStart(2,'0')+'.jpg'});
+ const wait=t=>new Promise(r=>setTimeout(r,t));let cur=null;
+ (async()=>{for(let i=0;!started;i=(i+1)%G.length){let m;try{[m]=await Promise.all([load(G[i]),wait(cur?5200:0)])}catch(_){await wait(1500);continue}
+  if(started)return;while(document.hidden)await wait(500);g.append(m);m.getBoundingClientRect();m.classList.add('on');gate.classList.add('lit');const old=cur;cur=m;await wait(2300);if(old)old.remove();
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return}})()})();
+function start(){if(started)return;started=true;$('#gate').classList.add('out');setTimeout(()=>$('#gate').remove(),1350);
+ $('#app').classList.add('on');buildCm();buildMap();buildOverlays()}
 
 /* ---------- map ---------- */
 const GROUPS={es:{name:'España',ids:['cuenca','mancha','covadonga','salamir','oviedo','leon','madrid']},it:{name:'Italia',ids:['roma','florencia','pisa','padua','venecia']},sa:{name:'Argentina y Chile',ids:['buenosaires','mendoza','andes','santiago']},eu:{name:'Europa',ids:['cuenca','mancha','covadonga','roma','florencia','pisa','padua','venecia']}};
