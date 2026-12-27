@@ -35,6 +35,7 @@ Guía de trabajo y registro. La lee la tarea semanal de los lunes antes de tocar
 - Comprobado: 94 páginas sin títulos ni descripciones repetidos ni enlaces internos rotos; tráileres disponibles; 5 páginas en dos idiomas a 390 y 1440 px sin errores.
 - Buscador distinto de Google, 6 búsquedas: iyanrojo.com no salió, tampoco por el nombre de la sección. Search Console: ningún correo nuevo desde el 13 de diciembre.
 - Sin tocar el texto de los artículos.
+- Indexación solicitada en Search Console desde otro chat con el Chrome de Iyán, según nos dice él (27 de diciembre). Se propusieron al menos /es/, la portada de cine y La bola negra; falta confirmar la lista exacta y ver los datos de Rendimiento e Indexación.
 
 ### 26 de diciembre de 2026
 - Portada: el nombre de la cabecera (y del pie en Radio) enlazaba a `index.html`, una segunda dirección de la portada, desde 92 páginas; la dirección buena (`/` y `/es/`) solo recibía el enlace de idioma. Ahora todas enlazan a `./`. No volver a escribir `href="index.html"`. Puede explicar parte del aviso «Página alternativa con etiqueta canónica», sin confirmar: el correo no dice qué páginas son.
