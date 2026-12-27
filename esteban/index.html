@@ -194,6 +194,19 @@ body:not(.cmok) .ask{display:none}[data-cm]{display:none!important}.cmok [data-c
 
 .foot{display:flex;flex-direction:column;gap:18px}
 @media(min-width:861px){.foot{order:-1}.side .spacer{display:none}.side .head,.side .cap{order:-2}.side>div:first-of-type{order:-3}.side .x{order:-4}}
+/* index: the first thing after the password */
+#home{position:absolute;inset:0;z-index:4;background:var(--paper);display:grid;place-content:center;justify-items:center;padding:90px 20px 80px;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s;overflow:auto}
+#app.home #home{opacity:1;visibility:visible;transition:opacity .6s}
+#home button{font:300 clamp(46px,8.4vh,92px)/1.02 'Cormorant Garamond',serif;letter-spacing:-.012em;padding:.13em .3em;display:flex;align-items:center;gap:.28em;white-space:nowrap;color:var(--ink);transition:color .25s}
+@media(hover:hover){#home button:hover{color:var(--red)}}#home button:focus-visible{outline:1.5px solid var(--ink);outline-offset:-4px}
+#hface{position:relative;display:block;width:.86em;height:1.06em;overflow:hidden;background:var(--paper2);box-shadow:0 10px 20px -12px rgba(40,30,20,.6);flex:none}
+#hface img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s;filter:sepia(.12)}#hface img.on{opacity:1}
+#app.home .nav,#app.home .hint,#app.home .back,#app.home .brand small{display:none}
+/* a folder among the people */
+.fold .stk{position:relative;aspect-ratio:4/5}
+.fold .stk .ph{position:absolute;inset:7% 9% 7% 3%;aspect-ratio:auto!important;border:5px solid #f7f2e6;box-shadow:0 6px 14px -8px rgba(30,20,10,.65);filter:none!important;background:var(--paper2)}
+.fold .stk .ph:nth-child(1){transform:rotate(-5deg)}.fold .stk .ph:nth-child(2){transform:rotate(4deg) translateX(5%)}.fold .stk .ph:nth-child(3){transform:rotate(-1deg)}
+.fold .stk .ph img{width:100%;height:100%;object-fit:cover}
 /* gallery drawer */
 #gal{position:fixed;top:0;right:0;bottom:0;width:min(760px,100vw);z-index:25;background:var(--paper);border-left:1px solid var(--line);transform:translateX(102%);transition:transform .55s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;box-shadow:-30px 0 60px -40px rgba(0,0,0,.5)}
 #gal.on{transform:none}
@@ -244,6 +257,7 @@ body:not(.cmok) .ask{display:none}[data-cm]{display:none!important}.cmok [data-c
   .top{flex-direction:column;gap:11px}.nav{width:100%}.nav button{flex-grow:1;white-space:nowrap}
   /* phone: just the percentage, top right; the rest opens on tap */
   .pend{left:auto;right:14px;width:auto;top:calc(1px + env(safe-area-inset-top));padding:8px 0 8px 22px;border:0;background:none;backdrop-filter:none;z-index:6}.pend .r1,.pend .pl2,.pend .pt{display:none}.pend .r2{font-size:16px}
+  #home{padding:70px 16px 90px}#home button{font-size:clamp(40px,12.4vw,58px);padding:.2em .2em}.nav{justify-content:flex-start}.nav #gohome{flex-grow:0;padding:8px 12px;font-size:12px}
   .cmb{right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}#app .back{left:14px;right:auto;top:88px;bottom:auto}#cms{place-items:start center;padding:12px}#cms form{padding:20px 18px}#cms h3{font-size:29px}
   .brand{font-size:21px;line-height:1}.brand small{display:none}
   .nav{flex-wrap:nowrap;gap:5px}.nav button{padding:7px 8px;font-size:10.5px;letter-spacing:.04em}
@@ -331,10 +345,11 @@ body:not(.cmok) .ask{display:none}[data-cm]{display:none!important}.cmok [data-c
     <div class="g-msg mono" id="gm"></div>
   </div>
 </div>
-<div id="app">
+<div id="app" class="home">
   <svg id="map" xmlns="http://www.w3.org/2000/svg"></svg>
   <div class="top"><div class="brand">Esteban Greciet<small class="mono">los lugares de sus diapositivas</small></div>
-    <nav class="nav mono"><button id="lal">Las fotos de tía Lalín</button><button data-ov="ov-ppl">Personas</button><button data-ov="ov-loose" id="nloose">Por años</button></nav></div>
+    <nav class="nav mono"><button id="gohome">← Inicio</button></nav></div>
+  <nav id="home" aria-label="Inicio"><button data-go="map">El mapa</button><button data-ov="ov-ppl">Personas<span id="hface" aria-hidden="true"></span></button><button data-ov="ov-loose">Años</button><button data-go="new">Nuevas del álbum</button></nav>
   <button class="pend mono" data-ov="ov-pend" id="pend"></button>
   <button class="back mono" id="back">← Todo el mapa</button>
   <div class="hint"><span class="hand" id="hinttxt">Pulsa un lugar para abrir sus fotos</span></div>
@@ -347,14 +362,14 @@ body:not(.cmok) .ask{display:none}[data-cm]{display:none!important}.cmok [data-c
 <div id="infc"><div><h3>Infancia</h3><p>Aquí irán las fotos del abuelo de niño y de adolescente. Todavía no hay ninguna.</p><button class="btn" id="infx">Volver al mapa</button></div></div>
 <div id="gal"><header><div class="gh"><div id="galf"></div><div><div class="mono" style="color:var(--soft)" id="galsub"></div><h3 id="galt"></h3></div></div><button class="mono" id="galx">Cerrar ✕</button></header><div class="grid" id="galg"></div></div>
 
-<div class="ov" id="ov-ppl"><button class="x mono">Volver al mapa ✕</button><h2>Personas</h2><p class="lead mono">Pulsa una cara para ver todas sus fotos</p><div id="pplbody"></div>
+<div class="ov" id="ov-ppl"><button class="x mono">Volver ✕</button><h2>Personas</h2><p class="lead mono">Pulsa una cara para ver todas sus fotos</p><div id="pplbody"></div>
   <div class="ask"><p>¿Reconoces a alguien? Dime su número (P1, P2…) y su nombre, y lo iré poniendo en todas sus fotos.</p><button class="btn" data-cm>Añadir un comentario</button></div></div>
-<div class="ov" id="ov-pend"><button class="x mono">Volver al mapa ✕</button><h2>Estar pendiente</h2><div class="pbox"><div id="pbig"></div>
+<div class="ov" id="ov-pend"><button class="x mono">Volver ✕</button><h2>Estar pendiente</h2><div class="pbox"><div id="pbig"></div>
   <p class="tx" id="ptx"></p>
   <form class="g-form" id="pf" hidden><input id="pm" type="email" required autocomplete="email" placeholder="tu correo" aria-label="Tu correo"><button type="submit">Enviar →</button></form><div class="st mono" id="pst" role="status"></div></div></div>
 <div class="ov" id="ov-caj"><button class="x mono">Volver al mapa ✕</button><h2 id="cjt"></h2><div class="pbox"><p class="hand cjq" id="cjq"></p>
   <form class="g-form" id="cjf" autocomplete="off"><input id="cji" type="text" placeholder="tu respuesta" aria-label="Tu respuesta" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="submit">Abrir →</button></form><div class="st mono" id="cjs" role="status"></div></div></div>
-<div class="ov" id="ov-loose"><button class="x mono">Volver al mapa ✕</button><h2>Por años</h2><p class="lead mono">Todas las fotos, con lugar o sin él · las fechas son aproximadas</p><div class="loose" id="loosebody"></div></div>
+<div class="ov" id="ov-loose"><button class="x mono">Volver ✕</button><h2>Años</h2><p class="lead mono">Todas las fotos, con lugar o sin él · las fechas son aproximadas</p><div class="loose" id="loosebody"></div></div>
 
 <div id="cms" role="dialog" aria-modal="true" aria-labelledby="cmt"><form id="cmf"><button type="button" class="cx" aria-label="Cerrar">✕</button><h3 id="cmt">Añadir un comentario</h3><div class="mono on2" id="cmo"></div>
   <div id="cml"></div><div id="cmi"><label class="mono" for="cmx">¿Qué hay que cambiar o añadir?</label><textarea id="cmx" required maxlength="2000" placeholder="Quién sale, dónde es, qué año, un error…"></textarea>
@@ -366,7 +381,7 @@ let KEY=null,D=null;const cache={};
 async function derive(pw){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
  return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(SALT),iterations:ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt'])}
 let DKEY=null;const LOCK=new Set();
-async function dec(name){const r=await fetch('a/'+name+'.bin'+(name=='d'?'?v=93f6b286':''));if(!r.ok)throw 0;const buf=new Uint8Array(await r.arrayBuffer());
+async function dec(name){const r=await fetch('a/'+name+'.bin'+(name=='d'?'?v=6fbe22ab':''));if(!r.ok)throw 0;const buf=new Uint8Array(await r.arrayBuffer());
  return crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},LOCK.has(name)?DKEY:KEY,buf.slice(12))}
 function imgURL(name){if(!cache[name])cache[name]=dec(name).then(b=>URL.createObjectURL(new Blob([b],{type:'image/jpeg'})));return cache[name]}
 async function tryPw(pw){KEY=await derive(pw.trim().toUpperCase());D=JSON.parse(new TextDecoder().decode(await dec('d')))}
@@ -392,7 +407,7 @@ let started=false;
   if(started)return;while(document.hidden)await wait(500);g.append(m);m.getBoundingClientRect();m.classList.add('on');gate.classList.add('lit');const old=cur;cur=m;await wait(1200);if(old)old.remove();
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return}})()})();
 function start(){if(started)return;started=true;$('#gate').classList.add('out');setTimeout(()=>$('#gate').remove(),1350);
- $('#app').classList.add('on');buildCm();buildMap();buildOverlays()}
+ $('#app').classList.add('on');buildCm();buildMap();buildOverlays();buildHome()}
 
 /* ---------- map ---------- */
 const GROUPS={es:{name:'España',ids:['cuenca','mancha','covadonga','gijon','segovia','leon','madrid']},it:{name:'Italia',ids:['roma','florencia','pisa','padua','venecia']},sa:{name:'Argentina y Chile',ids:['buenosaires','mendoza','andes','santiago']},eu:{name:'Europa',ids:['cuenca','mancha','covadonga','roma','florencia','pisa','padua','venecia']}};
@@ -523,7 +538,7 @@ async function show(){const n=AL.photos[cur],p=D.photos[n];cmBadge();
   <div class="row"><button class="btn" id="opengal">Ver todas (${AL.photos.length}) →</button></div></div>
 `;
  side.querySelectorAll('[data-f]').forEach(el=>imgURL(el.dataset.f).then(u=>el.style.backgroundImage=`url(${u})`));
- side.querySelector('.x').onclick=closeAlbum;side.querySelector('#opengal').onclick=()=>$('#gal').classList.add('on');side.querySelector('.x').textContent=AL.back||'Volver al mapa ✕';
+ side.querySelector('.x').onclick=closeAlbum;side.querySelector('#opengal').onclick=()=>$('#gal').classList.add('on');side.querySelector('.x').textContent=AL.back||(atHome()?'Volver ✕':'Volver al mapa ✕');
  const dt=side.querySelector('.ppls');if(dt)dt.ontoggle=()=>pplOpen=dt.open;
  side.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>openPerson(+b.dataset.p));
  $('#galg').querySelectorAll('figure').forEach((f,i)=>f.classList.toggle('cur',i==cur));
@@ -537,7 +552,7 @@ function fillGallery(){$('#galt').textContent=AL.title;$('#galsub').textContent=
  $('#galg').innerHTML=AL.photos.map((n,i)=>{const p=D.photos[n];return `<figure data-i="${i}"><div class="box">${phHTML(p)}</div><figcaption><b>${pad(n)}</b>${esc(p.cap||'')}</figcaption></figure>`}).join('');
  lazy($('#galg'));$('#galg').querySelectorAll('figure').forEach(f=>f.onclick=()=>{cur=+f.dataset.i;AL.picked=true;show();$('#gal').classList.remove('on')})}
 $('#infx').onclick=()=>{$('#infc').classList.remove('on');goWorld()};
-const closeGal=()=>{if(AL&&AL.face&&!AL.picked)closeAlbum();else $('#gal').classList.remove('on')};$('#galx').onclick=closeGal;
+const closeGal=()=>{if(AL&&(AL.face||AL.grid)&&!AL.picked)closeAlbum();else $('#gal').classList.remove('on')};$('#galx').onclick=closeGal;
 const mv=d=>{if(!AL)return;cur=(cur+d+AL.photos.length)%AL.photos.length;show()};
 $('.pv').onclick=()=>{stopPlay();mv(-1)};$('.nx').onclick=()=>{stopPlay();mv(1)};
 document.addEventListener('keydown',e=>{if(e.key=='Escape'){if($('#gal').classList.contains('on'))closeGal();else if(vw.classList.contains('full'))setFull(false);else if(AL)closeAlbum();else document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'))}
@@ -574,6 +589,18 @@ function openPerson(id){const pp=person(id),ovp=$('#ov-ppl').classList.contains(
  openAlbum({pid:id,face:pp.face,note:pp.name?pp.note:'sin nombre todavía',title:pp.name||('Persona '+pp.code),sub:'todas sus fotos',photos:pp.photos,back:prev?'← Volver a la foto':'Volver ✕',
   onClose:()=>{if(prev)openAlbum(prev,pi);else if(ovp)$('#ov-ppl').classList.add('on')}});
  $('#gal').classList.add('on')}
+
+/* ---------- index ---------- */
+const atHome=()=>$('#app').classList.contains('home');
+function openGrid(al,ov){if(ov)$(ov).classList.remove('on');openAlbum({...al,grid:true,back:'Volver ✕',onClose:()=>{if(ov)$(ov).classList.add('on')}});$('#gal').classList.add('on')}
+function buildHome(){const app=$('#app'),go=h=>{app.classList.toggle('home',h);if(h&&level!='world')goWorld()};
+ $('#gohome').onclick=()=>go(true);$('[data-go=map]').onclick=()=>go(false);
+ $('[data-go=new]').onclick=()=>openGrid({title:'Nuevas del álbum',sub:D.nuevas.sub,photos:D.nuevas.photos});
+ // Personas: one face after another, at random
+ const F=D.people.filter(p=>!p.locked&&p.name),box=$('#hface');let last=null,cur=null;
+ (async()=>{for(;;){if(atHome()&&!document.hidden&&!AL&&!document.querySelector('.ov.on')){let p;do p=F[Math.random()*F.length|0];while(p==last&&F.length>1);
+   try{const u=await imgURL(p.face),m=new Image();m.alt='';m.src=u;await m.decode();box.append(m);m.getBoundingClientRect();m.classList.add('on');last=p;const old=cur;cur=m;setTimeout(()=>old&&old.remove(),750)}catch(_){}}
+  await new Promise(r=>setTimeout(r,1900))}})()}
 
 /* ---------- overlays ---------- */
 /* how much of the archive is up, and the sign-up for the "new photos" email */
@@ -628,7 +655,7 @@ function where(){const on=q=>$(q)&&$(q).classList.contains('on'),ov=document.que
  if($('#gal').classList.contains('on')&&AL)return{p:'Álbum: '+AL.title};
  if(on('#vw')&&AL){const n=AL.photos[cur];return{p:'Foto '+String(n).padStart(3,'0')+' · '+AL.title,n}}
  const I=$('#intro');if(I&&!I.classList.contains('out'))return{p:'Biografía de Esteban'};
- return{p:'Mapa'}}
+ return{p:atHome()?'Inicio':'Mapa'}}
 /* the mailbox keeps only encrypted text; name, photo and comment are readable just inside this page */
 let CK;const b64e=u=>{let t='';for(const x of u)t+=String.fromCharCode(x);return btoa(t)};
 const box_=o=>fetch(D.buzon.u,{method:'POST',body:JSON.stringify({k:D.buzon.k,...o})}).then(r=>r.json());
@@ -655,12 +682,13 @@ function buildOverlays(){
  buildPend();buildCaj();
  document.querySelectorAll('[data-ov]').forEach(b=>b.onclick=()=>{const o=document.getElementById(b.dataset.ov);o.classList.add('on');lazy(o);0});
  document.querySelectorAll('.ov .x').forEach(b=>b.onclick=()=>b.parentElement.classList.remove('on'));
- $('#lal').onclick=()=>openAlbum({title:D.lalin.name,sub:D.lalin.sub,photos:D.lalin.photos});
  const P=D.people.filter(p=>!p.locked),named=P.filter(p=>p.name),multi=P.filter(p=>!p.name&&p.photos.length>1),one=P.filter(p=>!p.name&&p.photos.length==1);
  const card=p=>`<button class="card" data-p="${p.id}"><div class="ph" data-k="${p.face}"><img alt=""></div><div class="nm ${p.name?'':'unk'}">${esc(p.name||p.code)}</div>${p.note?`<div class="ct">${esc(p.note)}</div>`:''}<div class="ct">${p.photos.length} foto${p.photos.length>1?'s':''}</div></button>`;
- $('#pplbody').innerHTML=(named.length?`<div class="ppl named">${named.map(card).join('')}</div>`:'')+
+ const L=D.lalin,fold=`<button class="card fold" id="lal"><div class="stk">${[3,1,0].map(i=>phHTML(D.photos[L.photos[i]])).join('')}</div><div class="nm">${esc(L.name)}</div><div class="ct">carpeta · ${L.photos.length} fotos</div></button>`;
+ $('#pplbody').innerHTML=`<div class="ppl named">${fold}${named.map(card).join('')}</div>`+
   `<div class="sec mono">Salen en varias fotos · por identificar</div><div class="ppl">${multi.map(card).join('')}</div>`+
   `<div class="sec mono">Salen una sola vez</div><div class="ppl">${one.map(card).join('')}</div>`;
+ $('#lal').onclick=()=>openGrid({title:L.name,sub:L.sub,photos:L.photos},'#ov-ppl');
  $('#pplbody').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>openPerson(+b.dataset.p));
  $('#loosebody').innerHTML=D.decades.map((l,i)=>`<button data-l="${i}">${phHTML(D.photos[l.photos[0]])}<h3>${esc(l.name)}</h3><div class="mono" style="color:var(--soft);margin-top:6px">${esc(l.sub)} · ${l.photos.length} fotos</div></button>`).join('');
  $('#loosebody').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const l=D.decades[+b.dataset.l];$('#ov-loose').classList.remove('on');openAlbum({title:l.name,sub:l.sub,photos:l.photos,onClose:()=>{$('#ov-loose').classList.add('on')}})});
