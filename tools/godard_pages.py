@@ -68,6 +68,11 @@ def named(e):
     a = [f for f in e["films"] if f[0][1].lower() in text] or e["films"][:1]
     return a, [f for f in e["films"] if f not in a]
 
+def subjects(e):
+    """The main film, and the others with a question or a place of their own in the title, headings or description: links on the front page."""
+    text = " ".join([e["title"][1], e["seo_title"][1], e["seo"][1]] + [b[2] for b in e["body"] if b[0] == "h"]).lower()
+    return [f for k, f in enumerate(e["films"]) if k == 0 or (f[0][1].lower() in text and f in named(e)[0])]
+
 def about(e):
     """Visible line under the byline: film, director and year."""
     fs = named(e)[0][:3]
@@ -133,7 +138,7 @@ def index(eps):
     shape = ["r1", "", "", "r2", "", "r3", "", "", "r4", "", "r1", ""]; tiles = []; k = 0
     for r in rows:
         for _ in range(r): tiles.append(tile(rest[k], ("w3 " if r == 4 else "w4 ") + shape[k % len(shape)])); k += 1
-    films = " ".join('<a href="%s.html">%s</a>.' % (e["slug"], t(*e["films"][0][0])) for e in eps)
+    films = " ".join('<a href="%s.html">%s</a>.' % (e["slug"], t(*f[0])) for e in eps for f in subjects(e))
     hero = '<header class="hero"><h1><span>Mamá,</span> <span>¿quién es</span> <span>Godard?</span></h1><img src="photos/gd-hero-1600.webp" srcset="photos/gd-hero-900.webp 900w, photos/gd-hero-1600.webp 1600w" sizes="(max-width:860px) 100vw, 52vw" width="1600" height="1796" fetchpriority="high" alt="%s"><div><p>%s</p><nav><a href="#films">%s</a><a href="work.html">%s</a><a href="contact.html">%s</a></nav></div></header>' % (
         t("Jean-Luc Godard looking through a film camera, with two red beams coming out of his glasses", "Jean-Luc Godard mira por una cámara de cine y de sus gafas salen dos haces de luz roja"),
         t("Every Thursday, <b>Iyán Rojo</b> talks about cinema on Samira Hidalgo’s programme <em>Muy Nuestro</em>, on Onda Occidental.",

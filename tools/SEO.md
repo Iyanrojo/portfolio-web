@@ -26,6 +26,16 @@ Guía de trabajo y registro. La lee la tarea semanal de los lunes antes de tocar
 
 ## Registro (lo más reciente, arriba)
 
+### 27 de diciembre de 2026 (sección de cine)
+- Revisados los 23 artículos (título, descripción, preguntas, enlaces entrantes, tráileres). Cambios en 11: Tierra/Melancolía, Caro diario, Perlov, Pauline en la playa, Segunda temporada, Adrover, Perfect Days, Varda, Her, La cocina y Jim Carrey. Las descripciones eran anteriores a la reescritura del día 25 y hablaban en general («una luz que no miente»); ahora dicen qué preguntas responde cada artículo.
+- Títulos nuevos en 7: «final explicado» en Melancolía y Perfect Days (el texto lo responde), «Querido diario (Caro diario)», que es como la llaman SensaCine y eCartelera, «Segunda temporada (Filmin)» y Man on the Moon por delante de Jim Carrey.
+- Portada de la sección: la lista «Películas» enlazaba 23 títulos, uno por artículo. Ahora 37: también los que tienen pregunta o sitio propio en el título o la descripción (`subjects` en `godard_pages.py`), como Los Soprano, Apocalypse Now o Melancolía.
+- Artículos relacionados repartidos: Memento, La bola negra, Adrover y Segunda temporada solo recibían un enlace desde otro artículo; ahora todos reciben dos o más.
+- Man on the Moon es la película principal del programa 46 (antes, Como Dios) y Megalópolis entra en la ficha del 38.
+- Comprobado: 94 páginas sin títulos ni descripciones repetidos ni enlaces internos rotos; tráileres disponibles; 5 páginas en dos idiomas a 390 y 1440 px sin errores.
+- Buscador distinto de Google, 6 búsquedas: iyanrojo.com no salió, tampoco por el nombre de la sección. Search Console: ningún correo nuevo desde el 13 de diciembre.
+- Sin tocar el texto de los artículos.
+
 ### 26 de diciembre de 2026
 - Portada: el nombre de la cabecera (y del pie en Radio) enlazaba a `index.html`, una segunda dirección de la portada, desde 92 páginas; la dirección buena (`/` y `/es/`) solo recibía el enlace de idioma. Ahora todas enlazan a `./`. No volver a escribir `href="index.html"`. Puede explicar parte del aviso «Página alternativa con etiqueta canónica», sin confirmar: el correo no dice qué páginas son.
 - Golf Santa Marina: el vídeo bajaba 11,55 MB al abrir la página, también en el móvil. Copia de 1280 px (3,1 MB) hasta 860 px de ancho; en ordenador sigue el original, que se conserva.
