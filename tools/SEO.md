@@ -26,6 +26,17 @@ Guía de trabajo y registro. La lee la tarea semanal de los lunes antes de tocar
 
 ## Registro (lo más reciente, arriba)
 
+### 29 de diciembre de 2026 (sección de cine)
+- Sin programa nuevo (el más reciente sigue siendo el 46). Revisados cinco artículos que no se tocaron en la ronda del 27: La bola negra, Backrooms, Uno de los nuestros/Los Soprano, El gran Lebowski y Memento.
+- Título y descripción nuevos, en los dos idiomas, en los cuatro primeros. Solo prometen lo que el texto ya responde: dónde se rodó La bola negra y qué dejó escrito Lorca; qué son los backrooms y si da miedo; los patos de Tony Soprano; quién inspiró al Nota. Memento se queda igual: su título ya dice lo que se busca.
+- Versión de `site.css` actualizada en las páginas que lo usan (47 archivos): la hoja había cambiado sin volver a ejecutar `build_es.py` y quien ya la tenía guardada podía ver la anterior.
+- Buscador distinto de Google, 11 búsquedas: iyanrojo.com no salió en las 10 sobre películas. En «dónde se rodó La bola negra» mandan guías de viajes; en Backrooms, JustWatch y SensaCine con el final explicado; sobre los patos de Los Soprano casi todo está en inglés.
+- Tráileres y canciones de los cinco, disponibles (oembed). Peso en el móvil: 1,1 MB de YouTube con un tráiler y 2,3 MB con dos; lo propio, unos 15 KB. Sigue pendiente la decisión del reproductor al pulsar.
+- Enlaces entrantes desde el texto: ninguno a La bola negra, Backrooms, Memento ni Lebowski (sí dos o tres desde «relacionados»).
+- Search Console: ningún correo nuevo desde el 13 de diciembre.
+- Propuestas a la espera del visto bueno de Iyán, sin publicar: «¿Es una historia real?» en La bola negra y «¿Existen los backrooms de verdad?» en Backrooms. No usar «The Black Ball» como título de la película en inglés: el BFI la llama La bola negra.
+- Sin tocar el texto de los artículos.
+
 ### 27 de diciembre de 2026 (sección de cine)
 - Revisados los 23 artículos (título, descripción, preguntas, enlaces entrantes, tráileres). Cambios en 11: Tierra/Melancolía, Caro diario, Perlov, Pauline en la playa, Segunda temporada, Adrover, Perfect Days, Varda, Her, La cocina y Jim Carrey. Las descripciones eran anteriores a la reescritura del día 25 y hablaban en general («una luz que no miente»); ahora dicen qué preguntas responde cada artículo.
 - Títulos nuevos en 7: «final explicado» en Melancolía y Perfect Days (el texto lo responde), «Querido diario (Caro diario)», que es como la llaman SensaCine y eCartelera, «Segunda temporada (Filmin)» y Man on the Moon por delante de Jim Carrey.
