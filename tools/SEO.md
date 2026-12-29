@@ -93,6 +93,7 @@ Guía de trabajo y registro. La lee la tarea semanal de los lunes antes de tocar
 - Dato de Search Console (correo del 13 de diciembre): 10 clics desde Google en 28 días.
 
 ### Pendiente
+- ARBÓREA en el móvil: pequeño salto al cargar (0,14 en local con red lenta; las otras 23 páginas medidas, por debajo de 0,05). Mirarlo en la próxima ronda.
 - Fichas con muy poco texto propio: Golf Santa Marina, Remesal, TIERRA, EUROsociAL+, Retratos, Street Photography. Hacen falta datos de Iyán.
 - Ver en Search Console qué páginas están excluidas y pedir la indexación de portada, Copias, Encargos y los artículos de cine.
 - Validar el producto de Copias en la prueba de resultados enriquecidos de Google. Faltan política de devoluciones y países de envío (los tiene que dar Iyán).
