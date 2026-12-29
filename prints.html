@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Hanken+Grotesk:wght@500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=2c226ec0">
+<link rel="stylesheet" href="css/site.css?v=2c80c2ab">
 <script>(function(){try{var t=localStorage.getItem("site-theme")}catch(e){}if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t==="dark")document.documentElement.setAttribute("data-theme","dark")})();</script>
 <script src="js/stats.js?v=f78453dc"></script>
 </head>
@@ -180,7 +180,7 @@
     document.getElementById('shop-close').focus();
   }
   function close(){ panel.classList.remove('open'); document.documentElement.style.overflow=''; }
-  function sceneSrc(){ if(!cur) return; var s=(size&&size.id==='medium')?'m-':'s-'; document.getElementById('scene-img').src=R+'photos/mock/'+s+cur.f; }
+  function sceneSrc(){ if(!cur) return; var s=(size&&size.id==='medium')?'m-':'s-'; document.getElementById('scene-img').src=R+'photos/mock/'+s+cur.f+'?v=2'; }
   function side(v){ var m=document.getElementById('mock'), sc=document.getElementById('scene-img'); m.style.display = v==='scene' ? 'none' : ''; sc.style.display = v==='scene' ? '' : 'none';
     m.classList.toggle('flip', v==='back');
     [].forEach.call(document.querySelectorAll('.mock-toggle button'),function(b){ b.classList.toggle('on', b.getAttribute('data-side')===v); }); }

@@ -1177,3 +1177,6 @@ body.pi-page .back{color:var(--muted)}
 .case-video{display:block;width:100%;height:auto;aspect-ratio:2.4/1;margin:0 0 28px;background:#000}
 
 @media (max-width:600px){header nav ul{gap:8px 11px}header nav a{letter-spacing:.03em}}
+
+/* The sleeve is sealed on the back: no flap on the front view */
+.mock-front .mock-flap{display:none}
