@@ -1180,3 +1180,12 @@ body.pi-page .back{color:var(--muted)}
 
 /* The sleeve is sealed on the back: no flap on the front view */
 .mock-front .mock-flap{display:none}
+
+/* Shipping destination: Spain or abroad */
+.shop-dest{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:0;margin:0 0 18px;padding:0;min-width:0}
+.shop-dest legend{padding:0;margin:0 0 8px;font:700 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.dest-opt{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;border:1px solid var(--rule);cursor:pointer;font-size:14px}
+.dest-opt.on{border-color:var(--ink)}
+.dest-opt:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.dest-opt input{position:absolute;opacity:0;pointer-events:none}
+.dest-opt .pr{white-space:nowrap}

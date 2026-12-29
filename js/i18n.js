@@ -848,7 +848,7 @@ var ES = {
   "Printing": "Impresión",
   "Shipping": "Envío",
   "Fine art print on Hahnemühle Photo Rag cotton paper, from the original negative scan. Signed and numbered by hand on the front, with a certificate of authenticity on the back.": "Copia fine art en papel de algodón Hahnemühle Photo Rag, a partir del escaneo del negativo original. Firmada y numerada a mano en el frente, con certificado de autenticidad en el dorso.",
-  "Each print is packed by hand in a protective sleeve and a rigid envelope and shipped from Cantabria. Shipping: 5 €. If a print arrives damaged, write to me and I will replace it.": "Cada copia se prepara a mano en una funda protectora y un sobre rígido y se envía desde Cantabria. Envío: 5 €. Si una copia llega dañada, escríbeme y la repongo.",
+  "Each print is packed by hand in a protective sleeve and a rigid envelope and shipped from Cantabria. Shipping: 5 € within Spain, 12 € to other countries. If a print arrives damaged, write to me and I will replace it.": "Cada copia se prepara a mano en una funda protectora y un sobre rígido y se envía desde Cantabria. Envío: 5 € a España y 12 € a otros países. Si una copia llega dañada, escríbeme y la repongo.",
   "Cover of the photographic series 2 Amigos": "Portada de la serie fotográfica 2 Amigos",
   "Cover of the photographic series Tierra de Nadie": "Portada de la serie fotográfica Tierra de Nadie",
   "Cover of the photographic series Calima": "Portada de la serie fotográfica Calima",

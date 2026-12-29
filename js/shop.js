@@ -6,10 +6,13 @@
    A size with no link shows "Coming soon" instead of the buy button. */
 window.SHOP = {
   currency: "€",
-  shipping: 5,   // shown next to the price; charged by the Stripe shipping rate
+  // Shipping shown in the shop; Stripe charges it. Each size has two links: "link" (Stripe accepts addresses in Spain only)
+  // and "link_intl" (every other country). To change an amount, change the shipping rate in Stripe too.
+  shipping: 5,
+  shipping_intl: 12,
   sizes: [
-    { id: "small",  en: "Small",  es: "Pequeña", dims: "10 × 10 cm", price: 35, link: "https://buy.stripe.com/aFa3coaTm2Gm68x7WpdQQ02" },
-    { id: "medium", en: "Medium", es: "Mediana", dims: "21 × 29.7 cm (A4)", dims_es: "21 × 29,7 cm (A4)", price: 65, link: "https://buy.stripe.com/aFa3co9Pi94K9kJccFdQQ03" }
+    { id: "small",  en: "Small",  es: "Pequeña", dims: "10 × 10 cm", price: 35, link: "https://buy.stripe.com/aFa3coaTm2Gm68x7WpdQQ02", link_intl: "https://buy.stripe.com/5kQ00c5z24OucwVfoRdQQ05" },
+    { id: "medium", en: "Medium", es: "Mediana", dims: "21 × 29.7 cm (A4)", dims_es: "21 × 29,7 cm (A4)", price: 65, link: "https://buy.stripe.com/aFa3co9Pi94K9kJccFdQQ03", link_intl: "https://buy.stripe.com/14A5kw1iM6WC7cB7WpdQQ04" }
   ],
   // Leave empty to offer every photo in the gallery; or list the references on sale, e.g. ["02","19","53"].
   only: [],
