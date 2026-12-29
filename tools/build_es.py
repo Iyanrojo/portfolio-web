@@ -202,6 +202,17 @@ def _crumbs(page, lang, parent, parent_es, name):
         {"@type": "ListItem", "position": 2, "name": pn[0], "item": url(pn[1], lang)},
         {"@type": "ListItem", "position": 3, "name": name, "item": url(page, lang)}]}
 GODARD = {}
+OWN_PHOTOS = ("calima.html", "tierra-de-nadie.html", "dos-amigos.html", "street-photography.html", "portraits.html")   # only photographs by Iyán
+def photo_credits(page, lang):
+    """Author and copyright of each photograph, for Google Images. Posters are left out."""
+    es_ = {**json.load(open("tools/alt_es.json", encoding="utf-8")), **dict(json.load(open("tools/photo_alts.json", encoding="utf-8")).values())}
+    out = []
+    for i in BeautifulSoup(open(page, encoding="utf-8").read(), "html.parser").select('main .pp-photos img[src^="photos/"]'):
+        if "poster" in i["src"]: continue
+        a = i.get("alt", "")
+        out.append({"@type": "ImageObject", "contentUrl": D + "/" + i["src"], "caption": es_.get(a, a) if lang == "es" else a,
+                    "creator": {"@id": ME["@id"], "@type": "Person", "name": ME["name"]}, "creditText": "Iyán Rojo", "copyrightNotice": "© Iyán Rojo Greciet"})
+    return out
 def project_ld(page, lang):
     g = godard_pages.ld(page, lang, GODARD, url, ME)
     if g: return g
@@ -310,6 +321,7 @@ def project_ld(page, lang):
         work = {"@type": kind, "@id": u + "#work", "name": name, "url": u, "inLanguage": L, "description": SEO[page][3 if es else 1],
                 "image": D + "/" + SEO[page][4], "creator": ME}
         work.update({k: v for k, v in extra.items() if v})
+        if page in OWN_PHOTOS: work["associatedMedia"] = photo_credits(page, lang)
         return [work, _crumbs(page, lang, *parent, name)]
     return None
 

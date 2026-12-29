@@ -37,6 +37,17 @@ Guía de trabajo y registro. La lee la tarea semanal de los lunes antes de tocar
 - Propuestas a la espera del visto bueno de Iyán, sin publicar: «¿Es una historia real?» en La bola negra y «¿Existen los backrooms de verdad?» en Backrooms. No usar «The Black Ball» como título de la película en inglés: el BFI la llama La bola negra.
 - Sin tocar el texto de los artículos.
 
+### 29 de diciembre de 2026
+- Primera foto de cada página: ahora se pide al momento y antes que las demás (en Encargos, Birle Cup y la tienda estaba marcada para cargarse la última). Las fotos de abajo que se bajaban siempre, solo al acercarse. Lo hace `order()` en `tools/responsive.py`, en todas las páginas. Medido a 390 px con red móvil lenta simulada (1,6 Mb/s, 150 ms), aparición de la imagen principal, mediana de 3: Encargos 3,14 s → 2,42; Films 2,85 → 2,68; TIERRA 1,54 → 1,29; Nueva Vida 1,56 → 1,42; EUROsociAL+ 1,55 → 1,42; Bienvenido al futuro, igual.
+- Copias: en español se bajaban los dos certificados (inglés y español, 285 KB); ahora solo el de la página, y en el móvil solo si hace falta.
+- Google Imágenes: autor, crédito y copyright de cada foto en los datos estructurados de Calima, Tierra de nadie, 2 amigos, Street Photography y Retratos (`photo_credits` en `build_es.py`). ARBÓREA (colectivo) y los carteles, fuera. La etiqueta «Con licencia» de Google pide además una página de condiciones de uso: propuesta a Iyán.
+- TIERRA: enlace al artículo de cine que cuenta cómo se hizo, con la misma pregunta que ya lleva el artículo. No existía ningún enlace entre las dos páginas. El de vuelta (en la lista «Películas» del artículo) toca un artículo firmado: propuesto.
+- Auditoría en vivo: 94 páginas con respuesta 200, sin enlaces rotos, repetidos ni textos alternativos vacíos (salvo los visores, que se rellenan al abrir). 24 títulos de 61 a 66 caracteres, casi todos de cine: aceptado, lo que se corta es el nombre. Privadas con `noindex`.
+- Recomprimir los originales a calidad 85 solo ahorra un 8 % en total: no compensa.
+- Comprobado: 21 páginas, dos idiomas, 390 y 1440 px: imágenes en el mismo sitio que antes (en TIERRA, una línea más en el móvil por el enlace) y sin errores.
+- Search Console: ningún correo nuevo desde el 13 de diciembre. Sin Chrome.
+- Buscador distinto de Google, 7 búsquedas (nombre, copias en Cantabria, vídeo para ONG, productora en Cantabria, Godard, Perfect Days, Free Tour): iyanrojo.com no salió. En Cantabria manda bodas.net, cuyas fichas dan precio, preguntas frecuentes, lugar y opiniones. En «Free Tour de la Trata», Maldita.es tiene una ficha de la campaña.
+
 ### 27 de diciembre de 2026 (sección de cine)
 - Revisados los 23 artículos (título, descripción, preguntas, enlaces entrantes, tráileres). Cambios en 11: Tierra/Melancolía, Caro diario, Perlov, Pauline en la playa, Segunda temporada, Adrover, Perfect Days, Varda, Her, La cocina y Jim Carrey. Las descripciones eran anteriores a la reescritura del día 25 y hablaban en general («una luz que no miente»); ahora dicen qué preguntas responde cada artículo.
 - Títulos nuevos en 7: «final explicado» en Melancolía y Perfect Days (el texto lo responde), «Querido diario (Caro diario)», que es como la llaman SensaCine y eCartelera, «Segunda temporada (Filmin)» y Man on the Moon por delante de Jim Carrey.
@@ -84,5 +95,6 @@ Guía de trabajo y registro. La lee la tarea semanal de los lunes antes de tocar
 - Fichas con muy poco texto propio: Golf Santa Marina, Remesal, TIERRA, EUROsociAL+, Retratos, Street Photography. Hacen falta datos de Iyán.
 - Ver en Search Console qué páginas están excluidas y pedir la indexación de portada, Copias, Encargos y los artículos de cine.
 - Validar el producto de Copias en la prueba de resultados enriquecidos de Google. Faltan política de devoluciones y países de envío (los tiene que dar Iyán).
+- Encargos: no dice en texto visible qué servicios ofrece ni dónde (solo títulos de proyecto). Párrafo propuesto a Iyán el 29 de diciembre; no publicarlo sin su visto bueno.
 - Artículos de cine con solo dos enlaces entrantes (La cocina, La bola negra, Adrover, Memento...): los textos son firmados, proponerlo antes.
 - Tráileres de los artículos de cine: YouTube descarga unos 2,5 MB por artículo en el móvil. Se puede cargar el reproductor solo al pulsar, pero cambia un poco el aspecto: proponerlo antes.

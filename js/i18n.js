@@ -260,6 +260,7 @@ var ES = {
   "300K+ organic views": "Más de 300.000 visualizaciones orgánicas",
   "4M+ views across platforms": "Más de 4 millones de visualizaciones entre plataformas",
   "Watch on YouTube ↗": "Ver en YouTube ↗",
+  "Who was the schoolteacher of Sahelices del Río? →": "¿Quién fue el maestro de Sahelices del Río? →",
   "Watch on Instagram ↗": "Ver en Instagram ↗",
   "Direction: Rebeca Saavedra": "Dirección: Rebeca Saavedra",
   "Director of photography: Iyán Rojo": "Dirección de fotografía: Iyán Rojo",

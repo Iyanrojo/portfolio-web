@@ -78,7 +78,7 @@
         </div>
         <div class="mock-face mock-back" aria-hidden="true">
           <div class="mock-paper mock-paper-back" id="mock-back">
-            <div class="cert-label"><img class="cert-img" id="cert-img" src="assets/cert-en.png" alt="Certificate of authenticity, typed and filled in by hand, signed by Iyán Rojo" width="1182" height="956"></div>
+            <div class="cert-label"><img class="cert-img" id="cert-img" loading="lazy" src="assets/cert-en.png" alt="Certificate of authenticity, typed and filled in by hand, signed by Iyán Rojo" width="1182" height="956"></div>
           </div>
           <div class="mock-sleeve" aria-hidden="true"><span class="mock-flap"></span><span class="mock-glare"></span></div>
         </div>
@@ -119,10 +119,10 @@
   var list=(window.PHOTOS||[]).filter(function(p){ var r=p.f.replace('.jpg',''); return (!only.length || only.indexOf(r)>-1) && ex.indexOf(r)<0; });
   function altOf(p){ var a=photoAlt(p.f); return (a?a+' · ':'')+'IR-'+p.f.replace('.jpg',''); }
   var grid=document.getElementById('shop-grid');
-  list.forEach(function(p){
+  list.forEach(function(p,i){
     var b=document.createElement('button'); b.type='button'; b.className='shop-item';
     var ref='IR-'+p.f.replace('.jpg','');
-    b.innerHTML='<span class="shop-thumb"><img loading="lazy"></span><span class="shop-cap small">'+ref+'</span>';
+    b.innerHTML='<span class="shop-thumb"><img'+(i?' loading="lazy"':' fetchpriority="high"')+'></span><span class="shop-cap small">'+ref+'</span>';
     var im=b.querySelector('img'), d=PHOTO_DATA[p.f].p; im.alt=altOf(p); im.width=d[d.length-2]; im.height=d[d.length-1]; im.sizes='(max-width:420px) 94vw, 280px'; im.srcset=photoSet(p.f,true); im.src=R+'photos/print/'+p.f;
     b.addEventListener('click',function(){ open(p); });
     grid.appendChild(b);

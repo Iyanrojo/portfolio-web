@@ -69,6 +69,22 @@ def sizes(img, width):
         return FULL if wide else "(max-width:760px) 94vw, 49vw"
     return FULL
 
+def order(body):
+    """The first photograph of the page is the one people see first: load it at once and before the rest (unless a video
+    comes before it). From the third on, only when it comes near. Comments and scripts are left alone."""
+    seen = {"img": 0, "video": False}
+    def rep(m):
+        tag = m.group(0)
+        if tag.startswith("<video"): seen["video"] = True
+        if not re.match(r'<img\b[^>]*\ssrc="(?:photos/|assets/portrait)', tag): return tag
+        seen["img"] += 1
+        if seen["img"] == 1 and not seen["video"]:
+            tag = re.sub(r'\s(?:loading|fetchpriority)="[^"]*"', "", tag).replace("<img ", '<img fetchpriority="high" ', 1)
+        elif seen["img"] > 2 and " loading=" not in tag:
+            tag = tag.replace("<img ", '<img loading="lazy" ', 1)
+        return tag
+    return re.sub(r"<!--.*?-->|<script.*?</script>|<video\b[^>]*>|<img\b[^>]*>", rep, body, flags=re.S)
+
 def add_srcset(s):
     """Write srcset and sizes in every <img src="photos/…"> of the page. Safe to repeat."""
     imgs = iter([i for i in BeautifulSoup(s, "html.parser").find_all("img")])
@@ -89,7 +105,8 @@ def add_srcset(s):
     for _ in range(n): next(imgs)
     body, end, tail = rest.partition("</main>")
     parts = re.split(r"(<!--.*?-->|<script.*?</script>)", body, flags=re.S)       # examples inside comments are not images
-    return head + main + "".join(p if i % 2 else re.sub(r"<img\b[^>]*>", rep, p) for i, p in enumerate(parts)) + end + tail
+    body = "".join(p if i % 2 else re.sub(r"<img\b[^>]*>", rep, p) for i, p in enumerate(parts))
+    return head + main + order(body) + end + tail
 
 def data(src):
     """[width of each copy…, width and height of the original], for js/photo-data.js."""
