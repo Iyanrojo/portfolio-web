@@ -454,6 +454,7 @@ def build():
             for attr in ("src", "href", "data-cover", "poster"):
                 v = tag.get(attr)
                 if isinstance(v, str) and v.startswith(ASSET_PREFIXES):
+                    v = v.replace("assets/cert-en.png", "assets/cert-es.png")   # the certificate in Spanish
                     tag[attr] = "../" + v
             if tag.get("srcset"):
                 tag["srcset"] = re.sub(r"(^|, )(?=%s)" % "|".join(map(re.escape, ASSET_PREFIXES)), r"\1../", tag["srcset"])

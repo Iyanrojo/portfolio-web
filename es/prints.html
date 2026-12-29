@@ -55,7 +55,7 @@
 <div class="sec-top"><h1>Copias</h1><p>Copias fine art firmadas y numeradas</p></div>
 <p class="shop-intro">Cada fotografía pertenece a una edición limitada de 15 ejemplares. Selecciona una imagen para descubrir los formatos disponibles, visualizar la copia y adquirirla.</p>
 <p class="shop-intro shop-frame">Para otros tamaños, <a href="contact.html?tema=size#escribeme">ponte en contacto conmigo</a>.</p>
-<div class="shop-grid" id="shop-grid"></div>
+<div class="shop-grid" id="shop-grid" style="min-height:100vh"></div>
 <div class="shop-info">
 <div><h2 class="case-h">Impresión</h2><p>Copia fine art en papel de algodón Hahnemühle Photo Rag, a partir del escaneo del negativo original. Firmada y numerada a mano en el frente, con certificado de autenticidad en el dorso.</p></div>
 <div><h2 class="case-h">Envío</h2><p>Cada copia se prepara a mano en una funda protectora y un sobre rígido y se envía desde Cantabria. Envío: 5 €. Si una copia llega dañada, escríbeme y la repongo.</p></div>
@@ -76,7 +76,7 @@
 </div>
 <div aria-hidden="true" class="mock-face mock-back">
 <div class="mock-paper mock-paper-back" id="mock-back">
-<div class="cert-label"><img alt="Certificado de autenticidad mecanografiado, rellenado a mano y firmado por Iyán Rojo" class="cert-img" height="956" id="cert-img" loading="lazy" src="../assets/cert-en.png" width="1182"/></div>
+<div class="cert-label"><img alt="Certificado de autenticidad mecanografiado, rellenado a mano y firmado por Iyán Rojo" class="cert-img" height="956" id="cert-img" loading="lazy" src="../assets/cert-es.png" width="1182"/></div>
 </div>
 <div aria-hidden="true" class="mock-sleeve"><span class="mock-flap"></span><span class="mock-glare"></span></div>
 </div>
@@ -123,6 +123,7 @@
     b.addEventListener('click',function(){ open(p); });
     grid.appendChild(b);
   });
+  grid.style.minHeight='';   // it only kept the room while the photos were being listed
   // Notices to Iyán's inbox (via FormSubmit): someone enters the shop, opens a photo, presses Buy, completes a payment.
   // Visits from Iyán's own devices are skipped: open the shop once with ?yo to mark this device (?yo=0 to undo).
   var NOTIFY=(function(){
