@@ -37,8 +37,8 @@ Guía de trabajo y registro. La lee la tarea semanal de los lunes antes de tocar
 - Buscador distinto de Google, 10 búsquedas: iyanrojo.com no salió. En «final explicado» de Fue la mano de Dios sale Auralcrave; en Climax, casi todo en inglés; en el rodaje de Apocalypse Now, el reportaje de la BBC repetido en muchos medios, eldiario.es y SensaCine.
 - Tráileres y canciones de los cinco, disponibles (oembed). Comprobadas seis páginas en dos idiomas a 390 y 1440 px, sin errores.
 - Search Console: ningún correo nuevo desde el 13 de diciembre.
-- Propuestas a la espera del visto bueno de Iyán, sin publicar: «¿Es "Climax" una historia real?» (Noé, en RogerEbert.com, 27 de febrero de 2019: adaptación libre de un hecho de 1996) y, en Fitzcarraldo, cómo y en cuánto tiempo subieron el barco (DGA Quarterly, otoño de 2007).
-- Sin tocar el texto de los artículos.
+- Aprobado por Iyán el mismo día («sí a todo») y publicado, en los dos idiomas: apartados nuevos «¿Es "Climax" una historia real?», «¿Es "La bola negra" una historia real?» y «¿Existen los "backrooms" de verdad?», y una frase en Fitzcarraldo sobre cómo subieron el barco. Descripciones (y título de La bola negra) ajustados a lo que ahora se responde. Con esto quedan cerradas también las dos propuestas del día 29.
+- Fuentes: RogerEbert.com, Hotpress y Vice (Climax); DGA Quarterly (Fitzcarraldo); DOD Magazine, El Plural, Demócrata y Granada Digital (La bola negra); WTAQ, Wisconsin Frights y Know Your Meme (Backrooms). No se publicó que al grupo real de Climax le echaran LSD: solo lo dice Wikipedia.
 
 ### 29 de diciembre de 2026 (sección de cine)
 - Sin programa nuevo (el más reciente sigue siendo el 46). Revisados cinco artículos que no se tocaron en la ronda del 27: La bola negra, Backrooms, Uno de los nuestros/Los Soprano, El gran Lebowski y Memento.
