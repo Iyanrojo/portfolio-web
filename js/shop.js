@@ -11,7 +11,9 @@ window.SHOP = {
   shipping: 5,
   shipping_intl: 12,
   sizes: [
-    { id: "small",  en: "Small",  es: "Pequeña", dims: "10 × 10 cm", price: 35, link: "https://buy.stripe.com/aFa3coaTm2Gm68x7WpdQQ02", link_intl: "https://buy.stripe.com/5kQ00c5z24OucwVfoRdQQ05" },
+    { id: "small",  en: "Small",  es: "Pequeña", dims: "18 × 18 cm or 21 × 14 cm", dims_es: "18 × 18 cm o 21 × 14 cm", price: 35, link: "https://buy.stripe.com/aFa3coaTm2Gm68x7WpdQQ02", link_intl: "https://buy.stripe.com/5kQ00c5z24OucwVfoRdQQ05",
+      // Sale sizes, square and rectangular photos (long side first); the lab paper, trimmed, is about 18.6 × 18.6 and 21.3 × 14.3. The shop shows the one of each photo.
+      square: [18, 18], rect: [21, 14] },
     { id: "medium", en: "Medium", es: "Mediana", dims: "21 × 29.7 cm (A4)", dims_es: "21 × 29,7 cm (A4)", price: 65, link: "https://buy.stripe.com/aFa3co9Pi94K9kJccFdQQ03", link_intl: "https://buy.stripe.com/14A5kw1iM6WC7cB7WpdQQ04" }
   ],
   // Leave empty to offer every photo in the gallery; or list the references on sale, e.g. ["02","19","53"].
