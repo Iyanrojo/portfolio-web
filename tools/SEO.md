@@ -26,6 +26,20 @@ Guía de trabajo y registro. La lee la tarea semanal de los lunes antes de tocar
 
 ## Registro (lo más reciente, arriba)
 
+### 30 de diciembre de 2026 (sección de cine)
+- Sin programa nuevo (el más reciente sigue siendo el 46). Revisados cinco artículos que faltaban por trabajar: Sorrentino, Gaspar Noé, rodajes (Apocalypse Now y Fitzcarraldo), Soy Cuba y Deseando amar. Quedan sin revisar a fondo Godard y Días del cielo.
+- Sorrentino: el título no decía qué responde el texto. Ahora «Fue la mano de Dios, de Sorrentino: la historia real», que es lo que cuentan las páginas que salen para esa película y lo que contesta el primer apartado.
+- Rodajes: el título solo nombraba los documentales. Ahora lleva «El rodaje de Apocalypse Now y el barco de Fitzcarraldo», que son dos de sus preguntas. La descripción anterior prometía lo que costó Fitzcarraldo, y el artículo no lo dice: corregido.
+- Gaspar Noé: título igual; la descripción dice ahora qué se responde (rodaje, coste, de qué va Vortex).
+- Orden de `films` en los tres: la línea «Sobre…» solo enseña las tres primeras y se dejaba fuera películas con apartado propio (Un hombre de más, Vortex, Burden of Dreams). Cambia también en los datos estructurados y en la lista de la portada.
+- Soy Cuba y Deseando amar se quedan igual: su título ya coincide con lo que se busca y el texto lo responde.
+- Versión de `site.css` puesta al día en las páginas que lo usan: había cambiado el 29 con los envíos de Copias sin volver a ejecutar `build_es.py`.
+- Buscador distinto de Google, 10 búsquedas: iyanrojo.com no salió. En «final explicado» de Fue la mano de Dios sale Auralcrave; en Climax, casi todo en inglés; en el rodaje de Apocalypse Now, el reportaje de la BBC repetido en muchos medios, eldiario.es y SensaCine.
+- Tráileres y canciones de los cinco, disponibles (oembed). Comprobadas seis páginas en dos idiomas a 390 y 1440 px, sin errores.
+- Search Console: ningún correo nuevo desde el 13 de diciembre.
+- Propuestas a la espera del visto bueno de Iyán, sin publicar: «¿Es "Climax" una historia real?» (Noé, en RogerEbert.com, 27 de febrero de 2019: adaptación libre de un hecho de 1996) y, en Fitzcarraldo, cómo y en cuánto tiempo subieron el barco (DGA Quarterly, otoño de 2007).
+- Sin tocar el texto de los artículos.
+
 ### 29 de diciembre de 2026 (sección de cine)
 - Sin programa nuevo (el más reciente sigue siendo el 46). Revisados cinco artículos que no se tocaron en la ronda del 27: La bola negra, Backrooms, Uno de los nuestros/Los Soprano, El gran Lebowski y Memento.
 - Título y descripción nuevos, en los dos idiomas, en los cuatro primeros. Solo prometen lo que el texto ya responde: dónde se rodó La bola negra y qué dejó escrito Lorca; qué son los backrooms y si da miedo; los patos de Tony Soprano; quién inspiró al Nota. Memento se queda igual: su título ya dice lo que se busca.
