@@ -26,6 +26,21 @@ Guía de trabajo y registro. La lee la tarea semanal de los lunes antes de tocar
 
 ## Registro (lo más reciente, arriba)
 
+### 1 de enero de 2027 (sección de cine)
+- Sin programa nuevo (el canal no publica nada desde el 17 de diciembre; el más reciente sigue siendo el 46). Revisados los dos artículos que faltaban, Godard y Días del cielo, y una segunda lectura de Varda, Her y Perfect Days. Con esto, los 23 han pasado por una ronda: a partir de ahora, repasar por datos de Search Console o por actualidad, no por turno.
+- Godard: el título preguntaba «¿quién fue?» y el artículo no es una biografía; responde sobre Al final de la escapada (cortes, rodaje, coste). Ahora «Al final de la escapada, de Godard: crítica y rodaje». «¿Quién es Godard?» sigue en el titular visible. En inglés, «review and jump cuts explained». La descripción conserva À vendredi, Robinson porque de ella depende su enlace en la lista de la portada (`subjects`).
+- Días del cielo: título igual; la descripción dice ahora las cuatro cosas que responde el texto (de qué va, hora mágica, coste, langostas y fuego).
+- Relacionados: Godard lleva ahora a Varda, que solo recibía un enlace así, y La cocina lleva a Soy Cuba. Ningún artículo baja de dos enlaces entrantes.
+- Varda, Her y Perfect Days se quedan igual. Her no lleva «final explicado» en el título porque el texto dice expresamente que no lo cuenta.
+- Buscador distinto de Google, 12 búsquedas (10 sobre estas películas): iyanrojo.com no salió. En Al final de la escapada salen SensaCine, Espinof y RogerEbert.com, y varias páginas sobre Nouvelle Vague, la película de Linklater sobre ese rodaje; en Días del cielo, Espinof y revistas universitarias; en Her y Perfect Days, los finales explicados casi todos en inglés.
+- Tráileres y canciones de los 23 artículos, disponibles (oembed). Excepción: la canción de Her (Melon Diesel) enlaza a una búsqueda de YouTube, no a un vídeo; no se encontró el oficial.
+- Peso propio de los cinco: 33-44 KB (Días del cielo, 109, por su ilustración), sin contar tipografías ni YouTube. Comprobadas seis páginas en dos idiomas a 390 y 1440 px, sin errores.
+- Search Console: ningún correo nuevo desde el 13 de diciembre.
+- Propuestas a la espera del visto bueno de Iyán, sin publicar:
+  1. Perfect Days, último apartado, en lugar de «y creo que Yakusho tampoco lo tenía decidido»: «Yakusho contó a The Hollywood Reporter que no sabía cómo iba a salir lo de reír y llorar a la vez. Según él, Hirayama acaba de ver a su hermana y siente que le espera algo mejor, pero deja que lo decida el público. Wenders recuerda que el cámara, sentado a su lado, lloraba como un niño». Fuentes: uk.news.yahoo.com/perfect-days-star-koji-yakusho-220000760.html (THR) y newsletter.oscars.org/news/post/wim-wenders-koji-yakusho-perfect-days-interview.
+  2. Godard, apartado del rodaje: «Richard Linklater ha hecho una película sobre este rodaje, Nouvelle Vague (2025), con Guillaume Marbeck como Godard y Zoey Deutch como Jean Seberg. Se estrenó en España el 9 de enero de 2026 y después llegó a Filmin». Fuentes: sensacine.com/noticias/cine/noticia-1000184183 y Espinof (1 de mayo de 2026). Comprobar que sigue en Filmin y no decir que Iyán la ha visto.
+- Sin tocar el texto de los artículos.
+
 ### 30 de diciembre de 2026 (sección de cine)
 - Sin programa nuevo (el más reciente sigue siendo el 46). Revisados cinco artículos que faltaban por trabajar: Sorrentino, Gaspar Noé, rodajes (Apocalypse Now y Fitzcarraldo), Soy Cuba y Deseando amar. Quedan sin revisar a fondo Godard y Días del cielo.
 - Sorrentino: el título no decía qué responde el texto. Ahora «Fue la mano de Dios, de Sorrentino: la historia real», que es lo que cuentan las páginas que salen para esa película y lo que contesta el primer apartado.
